@@ -10,6 +10,8 @@ their whites and grays together.** Free, for Windows 11. [Türkçe](#türkçe)
 - The app speaks English, German, Spanish and Turkish.
 - One button takes the correction back. So does uninstalling.
 
+**[Download for Windows](https://github.com/Kaanahmet070/monimatch/releases/latest)** (free; the file is not signed yet, so Windows may warn)
+
 ## How it works
 
 1. Press **Match the colors** and scan the code with the iPhone.
