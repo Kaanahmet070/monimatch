@@ -53,6 +53,8 @@ Please report problems with Monimatch here, not there.
 **Yan yana iki monitörden biri mavimsi, diğeri sarımsı mı? Monimatch ikisine iPhone kamerasıyla bakar, beyazlarını ve
 grilerini birbirine yaklaştırır.** Windows 11 için, ücretsiz.
 
+**[Windows için indir](https://github.com/Kaanahmet070/monimatch/releases/latest)** (dosya henüz imzalı değil, Windows uyarabilir)
+
 1. **Renkleri eşitle**'ye bas, çıkan kodu iPhone ile okut. Telefona bir şey kurulmaz.
 2. Işıkları kapat, iki ekranı birden kareye al.
 3. Monimatch ölçer, düzeltir, yeniden ölçer. En iyi sonuç Windows'a yüklenir; tek düğmeyle geri alınır.
