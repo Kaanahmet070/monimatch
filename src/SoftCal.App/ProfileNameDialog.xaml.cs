@@ -1,3 +1,4 @@
+using SoftCal.App.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using SoftCal.App.Services;
@@ -29,8 +30,8 @@ public partial class ProfileNameDialog : Window
     /// <summary>A new profile's name (null: cancelled); it starts from the current monitor settings.</summary>
     public static string? AskNew(Window owner, IReadOnlyList<string> taken, string suggested)
     {
-        var dialog = new ProfileNameDialog(taken, null) { Owner = owner, Title = "New profile" };
-        dialog.Explanation.Text = "It starts from the current monitor settings.";
+        var dialog = new ProfileNameDialog(taken, null) { Owner = owner, Title = Loc.T("Code_NewProfile") };
+        dialog.Explanation.Text = Loc.T("Code_NewProfileExplanation");
         dialog.NameBox.Text = suggested;
         return dialog.ShowDialog() == true ? dialog.ProfileName : null;
     }
@@ -38,9 +39,9 @@ public partial class ProfileNameDialog : Window
     /// <summary>A new name for profile <paramref name="current"/> (null: cancelled).</summary>
     public static string? AskRename(Window owner, IReadOnlyList<string> taken, string current)
     {
-        var dialog = new ProfileNameDialog(taken, current) { Owner = owner, Title = "Rename profile" };
-        dialog.Heading.Text = "Rename profile";
-        dialog.Explanation.Text = "Earlier measurements keep the old name.";
+        var dialog = new ProfileNameDialog(taken, current) { Owner = owner, Title = Loc.T("Code_RenameProfile") };
+        dialog.Heading.Text = Loc.T("Code_RenameProfile");
+        dialog.Explanation.Text = Loc.T("Code_RenameProfileExplanation");
         dialog.NameBox.Text = current;
         dialog.OkButton.Content = "Rename";
         return dialog.ShowDialog() == true ? dialog.ProfileName : null;

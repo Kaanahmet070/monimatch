@@ -107,6 +107,9 @@ internal static class CalibrationInstaller
         return records;
     }
 
+    /// <summary>How many displays have a record, readable or not: a damaged one still stands for a correction on a screen.</summary>
+    public static int RecordCount => Directory.Exists(RecordsFolder) ? Directory.GetFiles(RecordsFolder, "*.json").Length : 0;
+
     /// <summary>The installed profile's curves as a GPU ramp; null when SoftCal's copy of the profile is missing.</summary>
     public static GammaRamp? Ramp(InstalledCalibration record)
     {

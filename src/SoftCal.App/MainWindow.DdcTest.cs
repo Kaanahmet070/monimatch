@@ -1,3 +1,4 @@
+using SoftCal.App.Localization;
 using System.Windows;
 using SoftCal.App.Services;
 using SoftCal.Windows.Ddc;
@@ -21,7 +22,7 @@ public partial class MainWindow
         _applying = new CancellationTokenSource();
         TestDdcButton.IsEnabled = false;
         ReadDdcButton.IsEnabled = false;
-        DdcStatus.Text = "Watch the monitor: its brightness changes for 2 seconds…";
+        DdcStatus.Text = Loc.T("Code_DdcWatch");
         UpdateNavigation();
         var channels = DdcCiChannel.Open(monitor);
         try
@@ -38,8 +39,8 @@ public partial class MainWindow
             var result = await DdcTest.RunAsync(channels[0], AppSafety.Journal, DdcTestHold, _applying.Token);
             var seen = result.Outcome == DdcTestOutcome.Changed && MessageBox.Show(
                 this,
-                $"Did the monitor get {(result.Darker ? "darker" : "brighter")} for 2 seconds, then go back?",
-                "Test DDC/CI",
+                Loc.T(result.Darker ? "Code_DdcAskDarker" : "Code_DdcAskBrighter"),
+                Loc.T("Code_DdcTestTitle"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question,
                 MessageBoxResult.Yes) == MessageBoxResult.Yes;
@@ -49,8 +50,8 @@ public partial class MainWindow
         catch (Exception ex)
 #pragma warning restore CA1031
         {
-            DdcStatus.Text = "Test failed.";
-            _profileNote = ("The DDC/CI test stopped: " + ex.Message, true);
+            DdcStatus.Text = Loc.T("Code_DdcTestFailed");
+            _profileNote = (Loc.F("Code_DdcTestStopped", ex.Message), true);
         }
         finally
         {
@@ -70,25 +71,25 @@ public partial class MainWindow
     /// <summary>The test's answer: short beside the buttons, what to do under the table.</summary>
     private void Say(DdcTestOutcome outcome, bool seen)
     {
-        const string ByHand = "SoftCal still works: it tells you each value to set in the monitor's menu.";
+        var byHand = Loc.T("Code_DdcByHand");
         (DdcStatus.Text, _profileNote) = outcome switch
         {
-            DdcTestOutcome.Changed when seen => ("DDC/CI works.", ("DDC/CI works: SoftCal can set this monitor's settings itself.", false)),
+            DdcTestOutcome.Changed when seen => (Loc.T("Code_DdcWorksShort"), (Loc.T("Code_DdcWorks"), false)),
             DdcTestOutcome.Changed => (
-                "DDC/CI: no visible change.",
-                ("The monitor took the new brightness but the screen did not change. A picture mode may lock it (sRGB, ECO, a light sensor): choose a Standard or User mode and test again. " + ByHand, true)),
+                Loc.T("Code_DdcNoVisibleShort"),
+                (Loc.T("Code_DdcNoVisible") + " " + byHand, true)),
             DdcTestOutcome.NoAnswer => (
                 "DDC/CI: no answer.",
-                ("The monitor did not answer over DDC/CI. Turn DDC/CI on in its menu (often under Setup or System) and test again. Some docks, adapters and KVM switches do not pass it: try a direct cable. " + ByHand, true)),
+                (Loc.T("Code_DdcNoAnswer") + " " + byHand, true)),
             DdcTestOutcome.Unsupported => (
-                "DDC/CI: no brightness control.",
-                ("The monitor answers over DDC/CI but does not report its brightness. " + ByHand, true)),
+                Loc.T("Code_DdcNoBrightnessShort"),
+                (Loc.T("Code_DdcNoBrightness") + " " + byHand, true)),
             DdcTestOutcome.Refused => (
-                "DDC/CI: change refused.",
-                ("The monitor refused the new brightness. A picture mode may lock it (sRGB, ECO, a light sensor): choose a Standard or User mode and test again. " + ByHand, true)),
+                Loc.T("Code_DdcRefusedShort"),
+                (Loc.T("Code_DdcRefused") + " " + byHand, true)),
             _ => (
-                "DDC/CI: not put back.",
-                ("SoftCal could not put the brightness back: set it in the monitor's menu. SoftCal tries again when it closes.", true)),
+                Loc.T("Code_DdcNotPutBackShort"),
+                (Loc.T("Code_DdcNotPutBack"), true)),
         };
     }
 }

@@ -1,6 +1,6 @@
-# Soft Color Calibrator for Windows: builds the solution and runs its tests on every push and pull request. Tests that
+# Monimatch for Windows: builds the solution and runs its tests on every push and pull request. Tests that
 # need a real display, webcam or network skip themselves here; they run only on a PC with SOFTCAL_HARDWARE=1 or
-# SOFTCAL_NETWORK=1 (CONTRIBUTING.md). The phone apps are not in the solution: ios.yml checks the iOS one.
+# SOFTCAL_NETWORK=1 (CONTRIBUTING.md). The phone apps are not in the solution.
 name: Windows app
 
 on:

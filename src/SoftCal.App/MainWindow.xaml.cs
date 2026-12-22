@@ -1,3 +1,4 @@
+using SoftCal.App.Localization;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -29,6 +30,7 @@ public partial class MainWindow : Window
     private const int ResultIndex = 3;
     private const int ReportIndex = 4;
     private const int CalibrateIndex = 5;
+    private const int PhotoIndex = 6;
 
     /// <summary>The steps of the main flow (the advanced screens come after them).</summary>
     private const int MainSteps = 4;
@@ -65,11 +67,12 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        _steps = [MonitorStep, CameraStep, MeasureStep, ResultStep, ReportStep, CalibrateStep];
+        _steps = [MonitorStep, CameraStep, MeasureStep, ResultStep, ReportStep, CalibrateStep, PhotoStep];
         _monitors = DisplayEnumerator.List();
         MonitorList.ItemsSource = MonitorNames(_monitors);
         MonitorList.SelectedIndex = DefaultMonitor();
         PresetBox.ItemsSource = PresetChoices;
+        PrepareExpander.IsExpanded = !File.Exists(PrepareSeenPath);
         _blockerTimer = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => LookForBlockers(), Dispatcher);
         Closing += OnClosing;
 
@@ -96,7 +99,11 @@ public partial class MainWindow : Window
         RestoreCameraChoice();
 
         // Step 1 reads the monitor (await): only once the window runs, so the reply comes back on the UI thread.
-        Loaded += (_, _) => OnEnter(MonitorIndex);
+        Loaded += (_, _) =>
+        {
+            OnEnter(MonitorIndex);
+            ShowPairUndo();
+        };
     }
 
     /// <summary>The display measured last (its saved settings are the newest), else the one that is not the main
@@ -126,8 +133,12 @@ public partial class MainWindow : Window
 
     private DisplayMonitor? SelectedMonitor => MonitorList.SelectedIndex >= 0 && MonitorList.SelectedIndex < _monitors.Count ? _monitors[MonitorList.SelectedIndex] : null;
 
+    /// <summary>The monitor's name, or "Built-in display" for a laptop panel that reports none, else its device name.</summary>
+    private static string DisplayLabel(DisplayMonitor m) =>
+        m.FriendlyName ?? (m.OutputTechnology is "Internal" or "DisplayPort (embedded)" ? Loc.T("Code_BuiltInDisplay") : m.DeviceName);
+
     private static List<string> MonitorNames(IReadOnlyList<DisplayMonitor> monitors) =>
-        [.. monitors.Select(m => $"{m.FriendlyName ?? m.DeviceName} — {m.Bounds.Width}×{m.Bounds.Height}{(m.IsPrimary ? " (main display)" : string.Empty)}")];
+        [.. monitors.Select(m => $"{DisplayLabel(m)} — {m.Bounds.Width}×{m.Bounds.Height}{(m.IsPrimary ? Loc.T("Code_MainDisplaySuffix") : string.Empty)}")];
 
     /// <summary>Closing while SoftCal measures or changes settings asks first, then stops the run and closes once it has
     /// put back what it changed (closing at once would leave that to the guardian, or leave an install half done).</summary>
@@ -138,7 +149,7 @@ public partial class MainWindow : Window
             e.Cancel = true;
             if (!_closeWhenIdle && MessageBox.Show(
                     this,
-                    "SoftCal is measuring or changing settings. Stop and close? It puts back what it changed first.",
+                    Loc.T("Code_CloseWhileBusy"),
                     Title,
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Question,
@@ -157,6 +168,9 @@ public partial class MainWindow : Window
         StopPreview();
         CloseAim();
         ClosePhone();
+        CloseLink();
+        ClosePair();
+        ClosePreviews();
     }
 
     /// <summary>Raised on a system thread: noted here, and the list is read again on the next look (see
@@ -216,7 +230,7 @@ public partial class MainWindow : Window
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                _profileNote = ("The settings of the display left could not be saved: " + ex.Message, true);
+                _profileNote = (Loc.F("Code_ProfileNotSaved", ex.Message), true);
             }
         }
 
@@ -255,10 +269,10 @@ public partial class MainWindow : Window
             var index = ReferenceList.SelectedIndex;
             if (Simulated)
             {
-                return index == 0 ? (null, "the reference screen") : (null, null);
+                return index == 0 ? (null, Loc.T("Code_TheReferenceScreen")) : (null, null);
             }
 
-            return index >= 0 && index < _references.Count ? (_references[index], _references[index].FriendlyName ?? _references[index].DeviceName) : (null, null);
+            return index >= 0 && index < _references.Count ? (_references[index], DisplayLabel(_references[index])) : (null, null);
         }
     }
 
@@ -268,8 +282,8 @@ public partial class MainWindow : Window
     {
         var previous = ReferenceList.SelectedItem as string;
         _references = Simulated ? [] : [.. _monitors.Where(m => m.DeviceName != SelectedMonitor?.DeviceName)];
-        List<string> names = Simulated ? ["The simulator's reference screen"] : [.. _references.Select(m => m.FriendlyName ?? m.DeviceName)];
-        names.Add("Don't change the white");
+        List<string> names = Simulated ? [Loc.T("Code_SimulatorReferenceScreen")] : [.. _references.Select(DisplayLabel)];
+        names.Add(Loc.T("Code_DontChangeWhite"));
         ReferenceList.ItemsSource = names;
         ReferenceList.SelectedIndex = previous is null ? 0 : Math.Max(0, names.IndexOf(previous));
     }
@@ -326,6 +340,7 @@ public partial class MainWindow : Window
         _showingStep = false;
         ReportNavButton.Tag = step == ReportIndex ? "Current" : null;
         CalibrationNavButton.Tag = step == CalibrateIndex ? "Current" : null;
+        PhotoNavButton.Tag = step == PhotoIndex ? "Current" : null;
         UpdateNavigation();
     }
 
@@ -357,6 +372,7 @@ public partial class MainWindow : Window
 
         ReportNavButton.IsEnabled = !busy;
         CalibrationNavButton.IsEnabled = !busy;
+        PhotoNavButton.IsEnabled = !busy;
         SimulatedCheck.IsEnabled = !busy;
         StartButton.IsEnabled = !busy && !BlockedHere;
 
@@ -375,16 +391,16 @@ public partial class MainWindow : Window
         var formError = step == MonitorIndex ? ValidateMonitorForm() : null;
         why = step switch
         {
-            MonitorIndex when SelectedMonitor is null && !Simulated => "Choose a display.",
-            MonitorIndex when !Simulated && _preflight?.Findings.Any(BlocksMeasuring) == true => "Fix what is shown above first.",
+            MonitorIndex when SelectedMonitor is null && !Simulated => Loc.T("Code_ChooseDisplay"),
+            MonitorIndex when !Simulated && _preflight?.Findings.Any(BlocksMeasuring) == true => Loc.T("Code_FixAboveFirst"),
             MonitorIndex when formError is not null => formError,
-            MonitorIndex when _profileDiffers is { } profile => $"{profile} differs from the monitor: load it or save to it first.",
-            CameraIndex when BlockedHere => "Turn off what is shown above first.",
+            MonitorIndex when _profileDiffers is { } profile => Loc.F("Code_ProfileDiffers", profile),
+            CameraIndex when BlockedHere => Loc.T("Code_TurnOffAboveFirst"),
             CameraIndex when !Simulated && _monitors.Count < 2 => SecondScreenNeeded,
-            CameraIndex when !Simulated && UsePhone && MeasuringPhone is null => "Connect the phone first: open SoftCal Camera on it and type the code it shows.",
-            CameraIndex when !Simulated && !UsePhone && _cameras.Count == 0 => "No USB camera was found (virtual cameras are not used). A phone can be used instead.",
-            CameraIndex when !Simulated && CameraReadyCheck.IsChecked != true => "Place the camera, then tick 'The camera is in place'.",
-            MeasureIndex when _result is null => "Click Start to measure.",
+            CameraIndex when !Simulated && UsePhone && MeasuringPhone is null => Loc.T("Code_ConnectPhoneFirst"),
+            CameraIndex when !Simulated && !UsePhone && _cameras.Count == 0 => Loc.T("Code_NoUsbCamera"),
+            CameraIndex when !Simulated && CameraReadyCheck.IsChecked != true => Loc.T("Code_PlaceCameraThenTick"),
+            MeasureIndex when _result is null => Loc.T("Code_ClickStart"),
             _ => null,
         };
         return why is null;
@@ -518,6 +534,9 @@ public partial class MainWindow : Window
             case CalibrateIndex:
                 PrepareCalibration();
                 break;
+            case PhotoIndex:
+                PreparePhoto();
+                break;
         }
 
         UpdateNavigation();
@@ -591,7 +610,7 @@ public partial class MainWindow : Window
         _blockers = Simulated ? [] : WindowsColorStateProbe.ReadMeasuringBlockers();
         var blocked = BlockedHere;
         BlockerList.ItemsSource = blocked
-            ? _blockers.Select(f => new PreflightItem($"{f.Message}{(f.Fix is null ? string.Empty : " " + f.Fix)}", f.Action)).ToList()
+            ? _blockers.Select(f => new PreflightItem($"{Loc.FromEnglish(f.Message)}{(f.Fix is null ? string.Empty : " " + Loc.FromEnglish(f.Fix))}", f.Action)).ToList()
             : null;
         BlockerBanner.Visibility = blocked ? Visibility.Visible : Visibility.Collapsed;
         if (blocked != wasBlocked)
@@ -656,7 +675,7 @@ public partial class MainWindow : Window
         TestDdcButton.Visibility = ReadDdcButton.Visibility;
         if (Simulated)
         {
-            DdcStatus.Text = "Simulator: type any values.";
+            DdcStatus.Text = Loc.T("Code_SimulatorAnyValues");
         }
         else if (DdcStatus.Text.StartsWith("Simulator", StringComparison.Ordinal))
         {
@@ -673,6 +692,7 @@ public partial class MainWindow : Window
             // Nothing is measured on the simulator, so nothing on this PC needs fixing for it.
             _preflight = null;
             FindingList.ItemsSource = null;
+            PrepareList.ItemsSource = PrepareChecklist.Build(null);
             UpdateNavigation();
             return;
         }
@@ -681,17 +701,36 @@ public partial class MainWindow : Window
         var items = _preflight.Findings
             .Where(f => BlocksMeasuring(f) || f.Severity == FindingSeverity.Warning)
             .OrderByDescending(f => f.Severity)
-            .Select(f => new PreflightItem($"{f.Message}{(f.Fix is null ? string.Empty : " " + f.Fix)}", f.Action))
+            .Select(f => new PreflightItem($"{Loc.FromEnglish(f.Message)}{(f.Fix is null ? string.Empty : " " + Loc.FromEnglish(f.Fix))}", f.Action))
             .ToList();
         if (Redirected is { } package)
         {
             items.Insert(0, new PreflightItem(
-                $"This copy runs inside another app ({package}): measuring works, installing a calibration does not. Start SoftCal from Explorer or the Start menu.",
+                Loc.F("Code_RunsInsideAnotherApp", package),
                 null));
         }
 
         FindingList.ItemsSource = items;
+        PrepareList.ItemsSource = PrepareChecklist.Build(_preflight.Findings);
         UpdateNavigation();
+    }
+
+    /// <summary>Marks the "before you start" list as read: it starts folded from then on (a file in SoftCal's own
+    /// folder, nothing in Windows). Unfolding it again is one click.</summary>
+    private static string PrepareSeenPath => System.IO.Path.Combine(AppPaths.Root, "prepare-seen.txt");
+
+    private void PrepareDone_Click(object sender, RoutedEventArgs e)
+    {
+        PrepareExpander.IsExpanded = false;
+        try
+        {
+            Directory.CreateDirectory(AppPaths.Root);
+            File.WriteAllText(PrepareSeenPath, DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Only a convenience: the list simply opens again next time.
+        }
     }
 
     /// <summary>Opens where the user fixes a finding; SoftCal changes nothing there itself.</summary>
@@ -715,7 +754,7 @@ public partial class MainWindow : Window
         }
         catch (System.ComponentModel.Win32Exception ex)
         {
-            MessageBox.Show(this, $"Could not open it ({ex.Message}). Open it from the Start menu instead.", Title);
+            MessageBox.Show(this, Loc.F("Code_CouldNotOpenStartMenu", ex.Message), Title);
         }
     }
 
@@ -724,7 +763,7 @@ public partial class MainWindow : Window
     {
         public Visibility ActionVisibility => Action is null ? Visibility.Collapsed : Visibility.Visible;
 
-        public string? ActionLabel => Action?.Label;
+        public string? ActionLabel => Action is null ? null : Loc.FromEnglish(Action.Label);
     }
 
     /// <summary>The full display report (Advanced): the Quick plan, about 3 minutes.</summary>
@@ -737,7 +776,7 @@ public partial class MainWindow : Window
 
         if (!Simulated && (!HasCamera || CameraReadyCheck.IsChecked != true))
         {
-            ReportTitle.Text = "Place the camera first (step 2), then come back here.";
+            ReportTitle.Text = Loc.T("Code_PlaceCameraFirst");
             return;
         }
 
@@ -746,7 +785,7 @@ public partial class MainWindow : Window
         CancelButton.IsEnabled = true;
         UpdateNavigation();
         BusyBar.Visibility = Visibility.Visible;
-        ReportTitle.Text = "Measuring… (about 3 minutes)";
+        ReportTitle.Text = Loc.T("Code_MeasuringAbout3");
         LogBox.Clear();
         var progress = new Progress<string>(line => LogBox.AppendText(line + Environment.NewLine));
         var request = new MeasurementRequest(SelectedMonitor, MeasuringWebcam, Simulated, TnPanelCheck.IsChecked == true, CurrentProfileName, Phone: MeasuringPhone);
@@ -760,19 +799,19 @@ public partial class MainWindow : Window
         }
         catch (OperationCanceledException)
         {
-            ReportTitle.Text = "Cancelled. Everything that was changed has been restored.";
+            ReportTitle.Text = Loc.T("Code_CancelledRestored");
         }
         catch (Exception ex) when (ex is MeasurementStoppedException or SoftCal.Core.Measurement.MeasurementException)
         {
-            ReportTitle.Text = "Stopped: " + ex.Message;
+            ReportTitle.Text = Loc.F("Code_Stopped", ex.Message);
         }
 #pragma warning disable CA1031 // An async void handler must never let an error crash the app; it is shown and logged.
         catch (Exception ex)
 #pragma warning restore CA1031
         {
             var log = AppPaths.WriteErrorLog(ex);
-            ReportTitle.Text = $"Stopped by an unexpected error: {ex.GetType().Name}: {ex.Message}";
-            LogBox.AppendText($"Details: {log}{Environment.NewLine}Everything that was changed is restored by the guardian.{Environment.NewLine}");
+            ReportTitle.Text = Loc.F("Code_StoppedUnexpected", ex.GetType().Name, ex.Message);
+            LogBox.AppendText(Loc.F("Code_DetailsGuardian", log, Environment.NewLine));
         }
         finally
         {
@@ -809,10 +848,11 @@ public partial class MainWindow : Window
         File.WriteAllText(System.IO.Path.Combine(folder, stamp + ".measurement.json"), ReportWriter.MeasurementToJson(outcome.Measurement));
         File.WriteAllText(System.IO.Path.Combine(folder, stamp + ".log.txt"), LogBox.Text);
 
-        var grays = report.Channels.MidGrayTint ?? (report.Channels.Confidence == Confidence.Low ? "not judged" : "neutral");
-        var mode = string.IsNullOrWhiteSpace(report.Profile) ? string.Empty : $" (profile {report.Profile})";
-        ReportTitle.Text = string.Create(CultureInfo.CurrentCulture, $"{report.DisplayName}{mode}: gamma {report.Tone.EffectiveGamma:0.00}, mid-grays {grays}, contrast {report.Contrast}");
-        ReportFindings.ItemsSource = report.Findings.OrderByDescending(f => f.Level).Select(f => $"{f.Level} · {f.Topic}: {f.Message}").ToList();
+        var grays = Loc.FromEnglish(report.Channels.MidGrayTint ?? (report.Channels.Confidence == Confidence.Low ? "not judged" : "neutral"));
+        var name = string.IsNullOrWhiteSpace(report.Profile) ? Loc.FromEnglish(report.DisplayName) : Loc.F("Rep_NameProfile", Loc.FromEnglish(report.DisplayName), report.Profile);
+        ReportTitle.Text = Loc.F("Rep_Title", name, report.Tone.EffectiveGamma.ToString("0.00", CultureInfo.InvariantCulture), grays, Loc.FromEnglish(report.Contrast.ToString()));
+        ReportFindings.ItemsSource = report.Findings.OrderByDescending(f => f.Level)
+            .Select(f => Loc.F("Rep_Finding", Loc.T(f.Level switch { FindingLevel.Problem => "Rep_LevelProblem", FindingLevel.Warning => "Rep_LevelWarning", _ => "Rep_LevelInfo" }), Loc.FromEnglish(f.Topic), Loc.FromEnglish(f.Message))).ToList();
         OpenReportButton.IsEnabled = true;
         ReportCompare.Visibility = Visibility.Visible;
         ReportCharts.Visibility = Visibility.Visible;
@@ -885,7 +925,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or FileNotFoundException)
         {
-            MessageBox.Show(this, $"Could not open it: {ex.Message}", Title);
+            MessageBox.Show(this, Loc.F("Code_CouldNotOpen", ex.Message), Title);
         }
     }
 }

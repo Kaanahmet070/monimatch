@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using SoftCal.App.Localization;
 using SoftCal.App.Services;
 using SoftCal.Instruments.Phone;
 using SoftCal.Instruments.Webcam;
@@ -125,7 +126,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is COMException or InvalidOperationException or UnauthorizedAccessException)
         {
-            _phoneNote = "This PC cannot look for phones on the network (" + ex.Message + "): type the address the phone shows.";
+            _phoneNote = Loc.F("Ph_CannotLook", ex.Message);
         }
 
         ShowPhoneState();
@@ -203,7 +204,7 @@ public partial class MainWindow
         var code = Pairing.Normalize(PhoneCodeBox.Text);
         if (code.Length != 6)
         {
-            _phoneNote = "Type the 6-digit code SoftCal Camera shows on the phone.";
+            _phoneNote = Loc.T("Ph_TypeCode6");
             ShowPhoneState();
             PhoneCodeBox.Focus();
             return;
@@ -212,7 +213,7 @@ public partial class MainWindow
         var endpoints = PhoneEndpoints();
         if (endpoints.Count == 0)
         {
-            _phoneNote = "Choose the phone, or type the address it shows.";
+            _phoneNote = Loc.T("Ph_ChooseOrType");
             ShowPhoneState();
             PhoneList.Focus();
             return;
@@ -246,7 +247,7 @@ public partial class MainWindow
                 }
             }
 
-            _phoneNote = failure ?? "The phone did not answer.";
+            _phoneNote = failure is null ? Loc.T("Ph_NoAnswer") : Loc.FromEnglish(failure);
         }
         finally
         {
@@ -289,7 +290,7 @@ public partial class MainWindow
         }
 
         _phone = null;
-        _phoneNote = "The phone disconnected: " + reason;
+        _phoneNote = Loc.F("Ph_Disconnected", Loc.FromEnglish(reason));
         CameraReadyCheck.IsChecked = false;
         _ = client.DisposeAsync();
         if (_step == CameraIndex)
@@ -308,7 +309,7 @@ public partial class MainWindow
         }
 
         _phone = null;
-        _phoneNote = "Disconnected.";
+        _phoneNote = Loc.T("Ph_DisconnectedShort");
         CameraReadyCheck.IsChecked = false;
         await StopPreviewAsync();
         await phone.DisposeAsync();
@@ -326,18 +327,16 @@ public partial class MainWindow
         string text;
         if (_phone is { IsConnected: true } phone)
         {
-            PhoneTubeRun.Text = string.Create(
-                CultureInfo.InvariantCulture,
-                $"Tape a black paper tube (about {MeasurementSession.PhoneTubeCentimetres(phone.Capabilities):0} cm) around the phone's main camera.");
+            PhoneTubeRun.Text = Loc.F("Ph_Tube", MeasurementSession.PhoneTubeCentimetres(phone.Capabilities).ToString("0", Loc.Culture));
             var cannot = PhoneInstrument.CannotMeasureReason(phone.Capabilities);
             text = cannot is null
-                ? $"Connected to {PhoneInstrument.Name(phone.Phone)}."
-                : $"Connected to {PhoneInstrument.Name(phone.Phone)}, but it cannot measure: {cannot}";
+                ? Loc.F("Ph_Connected", PhoneInstrument.Name(phone.Phone))
+                : Loc.F("Ph_ConnectedCannot", PhoneInstrument.Name(phone.Phone), Loc.FromEnglish(cannot));
             color = (Brush)FindResource(cannot is null ? "GoodBrush" : "WarnBrush");
         }
         else if (_connectingPhone)
         {
-            text = "Connecting…";
+            text = Loc.T("Ph_Connecting");
             color = (Brush)FindResource("TextDimBrush");
         }
         else if (_phoneNote is { } note)
@@ -348,8 +347,8 @@ public partial class MainWindow
         else
         {
             text = _foundPhones.Count == 0
-                ? "Open SoftCal Camera on the phone (same Wi-Fi): it appears here, or type its address."
-                : "Type the code the phone shows, then Connect.";
+                ? Loc.T("Ph_OpenApp")
+                : Loc.T("Ph_TypeCodeThenConnect");
             color = (Brush)FindResource("TextDimBrush");
         }
 

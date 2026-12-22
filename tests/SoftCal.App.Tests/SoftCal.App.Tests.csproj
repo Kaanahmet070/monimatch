@@ -12,6 +12,14 @@
     <PackageReference Include="xunit.v3" />
   </ItemGroup>
 
+  <!-- The photo tests' in-memory camera and DNG writer. -->
+  <ItemGroup>
+    <Compile Include="..\SoftCal.Imaging.Tests\SyntheticPhoto.cs" Link="Imaging\SyntheticPhoto.cs" />
+    <Compile Include="..\SoftCal.Imaging.Tests\PixelFixtures.cs" Link="Imaging\PixelFixtures.cs" />
+    <Compile Include="..\SoftCal.Imaging.Tests\SyntheticPair.cs" Link="Imaging\SyntheticPair.cs" />
+    <Compile Include="..\SoftCal.Imaging.Tests\Fixtures.cs" Link="Imaging\Fixtures.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\src\SoftCal.App\SoftCal.App.csproj" />
   </ItemGroup>

@@ -1,3 +1,4 @@
+using SoftCal.App.Localization;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,7 +21,7 @@ public partial class MainWindow
 {
     /// <summary>SoftCal's window cannot share the screen the camera rests on: the outlined area's window covers all of
     /// it, and the camera's view, the prompts and Next would be out of reach.</summary>
-    private const string SecondScreenNeeded = "Connect a second screen: SoftCal's window moves there while the camera rests on this one.";
+    private static string SecondScreenNeeded => Loc.T("Code_SecondScreenNeeded");
 
     private CancellationTokenSource? _preview;
     private Task _previewTask = Task.CompletedTask;
@@ -63,7 +64,7 @@ public partial class MainWindow
         catch (Exception ex) when (ex is COMException or InvalidOperationException)
         {
             _cameras = [];
-            PreviewStatus.Text = "The cameras could not be listed: " + ex.Message;
+            PreviewStatus.Text = Loc.F("Code_CamerasNotListed", ex.Message);
         }
 
         var index = 0;
@@ -118,7 +119,7 @@ public partial class MainWindow
         {
             PreviewImage.Source = null;
             PreviewLevel.Clear();
-            PreviewStatus.Text = "Simulator: there is no camera to show.";
+            PreviewStatus.Text = Loc.T("Code_SimulatorNoCamera");
             return;
         }
 
@@ -131,7 +132,7 @@ public partial class MainWindow
             {
                 PreviewImage.Source = null;
                 PreviewLevel.Clear();
-                PreviewStatus.Text = "Connect the phone (on the right) to see its camera.";
+                PreviewStatus.Text = Loc.T("Code_ConnectPhoneToSee");
                 return;
             }
 
@@ -162,7 +163,7 @@ public partial class MainWindow
 
         if (SelectedMonitor is not { } monitor)
         {
-            PreviewStatus.Text = "Choose a display first.";
+            PreviewStatus.Text = Loc.T("Code_ChooseDisplayFirst");
             return;
         }
 
@@ -188,7 +189,7 @@ public partial class MainWindow
         {
             if (ReferenceEquals(_preview, cts))
             {
-                PreviewStatus.Text = "Camera view closed.";
+                PreviewStatus.Text = Loc.T("Code_CameraViewClosed");
             }
         }
 #pragma warning disable CA1031 // An async void handler must never let an error crash the app; it is shown (and logged when unexpected).
@@ -202,7 +203,7 @@ public partial class MainWindow
 
             if (ReferenceEquals(_preview, cts))
             {
-                PreviewStatus.Text = "The camera view stopped: " + ex.Message;
+                PreviewStatus.Text = Loc.F("Code_CameraViewStopped", ex.Message);
             }
         }
         finally
@@ -376,11 +377,11 @@ public partial class MainWindow
     /// <summary>The camera's placement in words, for the camera step and the camera moves of a measurement (the level
     /// over the picture shows the same).</summary>
     private static string PlacementText(PlacementView view) => !view.Found
-        ? "The outlined area is not in view: rest the camera on it."
+        ? Loc.T("Code_AreaNotInView")
         : view.Square switch
         {
-            true => "On the area ✓  ·  Straight ✓",
-            false => "On the area ✓  ·  Tilted: press the side nearest the dot toward the screen.",
-            null => "On the area ✓  ·  Move it a little to check it is straight.",
+            true => Loc.T("Code_OnAreaStraight"),
+            false => Loc.T("Code_OnAreaTilted"),
+            null => Loc.T("Code_OnAreaMove"),
         };
 }

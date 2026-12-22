@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for helping. Problem reports are the most useful contribution: open an
-[issue](https://github.com/alexandrewillame/soft-color-calibrator/issues) with the run's log (the issue form says
+[issue](https://github.com/Kaanahmet070/monimatch/issues) with the run's log (the issue form says
 where it is). For a larger change, open an issue first so we can agree on the approach.
 
 ## Build and run
@@ -48,11 +48,6 @@ The phone apps are built apart: `build-phone.bat` for Android, `build-ios.sh` (o
 - **Comments say why**, in plain sentences.
 - Tests use xUnit v3 and AwesomeAssertions; the simulator (`SoftCal.Instruments.Simulated`) stands in for a display
   and a camera.
-
-## Project page and privacy policy
-
-GitHub Pages publishes `docs/`: the project page (`index.html`, whose pictures the README shows too) and the phone
-apps' privacy policy (`privacy.html`), which Google Play and the App Store require at a public address.
 
 ## License
 

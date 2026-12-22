@@ -5,9 +5,10 @@ using SoftCal.Windows.Safety;
 namespace SoftCal.App;
 
 /// <summary>
-/// Entry point. Four invocations never show UI: the elevated helper (<c>--elevated</c>, allowlisted tasks only), the
+/// Entry point. Five invocations never show UI: the elevated helper (<c>--elevated</c>, allowlisted tasks only), the
 /// guardian (<c>guardian --parent …</c>), which waits for the app to exit and restores anything it left changed, and
-/// SoftCal's calibration loader (<c>--load-calibrations</c>) and its stop request (<c>--stop-loader</c>).
+/// SoftCal's calibration loader (<c>--load-calibrations</c>), its stop request (<c>--stop-loader</c>) and the
+/// uninstaller's cleanup (<c>--remove-calibrations</c>).
 /// </summary>
 internal static class Program
 {
@@ -35,11 +36,28 @@ internal static class Program
             return CalibrationLoaderProcess.Stop(TimeSpan.FromSeconds(10)) ? 0 : 1;
         }
 
+        if (args.Length > 0 && args[0] == UninstallCleanup.Verb)
+        {
+            return UninstallCleanup.Run();
+        }
+
+        if (args.Length > 0 && args[0] == UninstallCleanup.CheckVerb)
+        {
+            return UninstallCleanup.Check();
+        }
+
+        // The installer waits for this to go before it replaces or removes the app's files.
+        using var running = new Mutex(false, "SoftColorCalibrator.App");
+
         // Whatever an earlier run left behind (it crashed, or the machine lost power) is put back first.
         AppSafety.RecoverDeadRuns();
 
         // An installed calibration's loader runs again if a rebuild (or the user) stopped it.
         CalibrationLoaderProcess.EnsureRunning();
+
+        Localization.Loc.Initialize(
+            Environment.GetEnvironmentVariable("SOFTCAL_LANG"),
+            System.IO.Path.Combine(AppPaths.Root, "language.txt"));
 
         var app = new App();
         app.InitializeComponent();
@@ -60,8 +78,8 @@ internal static class Program
             try
             {
                 System.Windows.MessageBox.Show(
-                    $"Something went wrong: {e.Exception.Message}{Environment.NewLine}{Environment.NewLine}The details are in {log}.",
-                    "Soft Color Calibrator",
+                    Localization.Loc.F("Code_SomethingWentWrong", e.Exception.Message, Environment.NewLine, log),
+                    Localization.Loc.ProductName,
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error);
                 e.Handled = true;

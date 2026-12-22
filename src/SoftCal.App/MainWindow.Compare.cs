@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using SoftCal.App.Localization;
 using SoftCal.App.Services;
 using SoftCal.Core.Analysis;
 
@@ -43,7 +44,7 @@ public partial class MainWindow
             ?? earlier.FirstOrDefault();
         if (earlier.Count == 0)
         {
-            ComparisonTable.ItemsSource = new[] { new ComparisonItem("No earlier report of this monitor yet: measure again after a change to compare.", string.Empty, string.Empty, string.Empty) };
+            ComparisonTable.ItemsSource = new[] { new ComparisonItem(Loc.T("Rep_NoEarlier"), string.Empty, string.Empty, string.Empty) };
         }
     }
 
@@ -84,16 +85,19 @@ public partial class MainWindow
     /// <summary>An earlier report as listed: when, which profile, and its gamma.</summary>
     internal sealed record EarlierReport(DisplayReport Report)
     {
-        public override string ToString() => string.Create(
-            CultureInfo.CurrentCulture,
-            $"{Report.CreatedUtc.ToLocalTime():yyyy-MM-dd HH:mm}{(string.IsNullOrWhiteSpace(Report.Profile) ? string.Empty : " — " + Report.Profile)} — gamma {Report.Tone.EffectiveGamma:0.00}");
+        public override string ToString() => Loc.F(
+            "Rep_EarlierItem",
+            Report.CreatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+                + (string.IsNullOrWhiteSpace(Report.Profile) ? string.Empty : " — " + Report.Profile),
+            Report.Tone.EffectiveGamma.ToString("0.00", CultureInfo.InvariantCulture));
     }
 
-    private static ComparisonItem ToItem(ComparisonRow row) => new(row.Quantity, row.Before, row.After, row.Verdict switch
+    /// <summary>A comparison row as shown: the engine's English (K7) in the chosen language.</summary>
+    private static ComparisonItem ToItem(ComparisonRow row) => new(Loc.FromEnglish(row.Quantity), Loc.FromEnglish(row.Before), Loc.FromEnglish(row.After), row.Verdict switch
     {
-        ComparisonVerdict.Better => "better ✓",
-        ComparisonVerdict.Worse => "worse ✗",
-        ComparisonVerdict.Same => "same",
+        ComparisonVerdict.Better => Loc.T("Rep_Better"),
+        ComparisonVerdict.Worse => Loc.T("Rep_Worse"),
+        ComparisonVerdict.Same => Loc.T("Rep_Same"),
         _ => string.Empty,
     });
 

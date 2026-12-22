@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Windows;
+using SoftCal.App.Localization;
 using SoftCal.App.Services;
 using SoftCal.Core.Analysis;
 using SoftCal.Core.Calibration;
@@ -61,11 +62,14 @@ public partial class MainWindow
             return true;
         }
 
-        Log($"Not done: this copy of SoftCal runs inside another app ({package}), and Windows keeps its settings changes inside that app, so Windows would not see them. Close SoftCal and start it from Explorer (run.bat) or the Start menu.");
+        Log(Loc.F("Cal_NotDoneRedirected", package));
         return false;
     }
 
     private string CalibratedDisplayName => Simulated ? "Simulated display" : SelectedMonitor?.FriendlyName ?? SelectedMonitor?.DeviceName ?? "display";
+
+    /// <summary>The display's name in messages (the file name keeps <see cref="CalibratedDisplayName"/>).</summary>
+    private string ShownDisplayName => Simulated ? Loc.T("Cal_SimulatedDisplay") : SelectedMonitor?.FriendlyName ?? SelectedMonitor?.DeviceName ?? Loc.T("Cal_Display");
 
     private string? InstallKey => Simulated ? null : SelectedDisplayKey ?? SelectedMonitor?.DeviceName;
 
@@ -93,17 +97,17 @@ public partial class MainWindow
         if (_calibration is not null && _calibrationFor != CalibrationIdentity)
         {
             DiscardCalibration();
-            Log("The curves created earlier were for another display, profile or the simulator, so they were dropped.");
+            Log(Loc.T("Cal_CurvesDropped"));
         }
 
         var reusable = Reusable(CalibrationRequest());
         CalibrationBaseText.Text = Simulated
-            ? "Simulator: a demo display; nothing on this PC changes."
+            ? Loc.T("Cal_BaseSimulator")
             : !CameraPlaced
-                ? "Place the camera (step 2) to create or verify. Check and Remove work without it."
+                ? Loc.T("Cal_BasePlaceCamera")
             : reusable is { } last
-                ? string.Create(CultureInfo.CurrentCulture, $"Starts from the report measured at {last.At:HH:mm}.")
-                : "Measures the display first (about 2 minutes).";
+                ? Loc.F("Cal_BaseStartsFrom", last.At.ToString("HH:mm", Loc.Culture))
+                : Loc.T("Cal_BaseMeasuresFirst");
         RemeasureCheck.Visibility = reusable is null ? Visibility.Collapsed : Visibility.Visible;
         RefreshInstalled();
     }
@@ -157,15 +161,17 @@ public partial class MainWindow
         _calibration = null;
         _calibrationFor = null;
         ShowCalibrationRows(null);
-        CalibrationBeforeColumn.Header = "Now (no curves)";
-        CalibrationAfterColumn.Header = "With the curves";
+        CalibrationBeforeColumn.Header = Loc.T("Cal_ColNow");
+        CalibrationAfterColumn.Header = Loc.T("Cal_ColWithCurves");
         CalibrateLog.Clear();
         SetCalibrating(true, cancellable: true);
-        var progress = new Progress<string>(Log);
-        Log(string.Create(CultureInfo.CurrentCulture, $"Target: {Describe(target)}, for {CalibratedDisplayName}{(request.Profile is { } profile ? $", profile {profile}" : string.Empty)}."));
+        var progress = new Progress<string>(LogEngine);
+        Log(request.Profile is { } profile
+            ? Loc.F("Cal_TargetForProfile", Loc.FromEnglish(Describe(target)), ShownDisplayName, profile)
+            : Loc.F("Cal_TargetFor", Loc.FromEnglish(Describe(target)), ShownDisplayName));
         if (before is not null)
         {
-            Log(string.Create(CultureInfo.CurrentCulture, $"Starting from the measurement made at {before.At:HH:mm}."));
+            Log(Loc.F("Cal_StartingFrom", before.At.ToString("HH:mm", Loc.Culture)));
         }
 
         try
@@ -177,23 +183,23 @@ public partial class MainWindow
             _calibrationFor = identity;
             _calibrationTarget = target;
             ShowCalibration(run, target);
-            Log("Done, and the graphics card's curves are back as they were. Install puts these curves in Windows; Discard drops them.");
+            Log(Loc.T("Cal_CreateDone"));
             SaveCalibrationFiles(run);
         }
         catch (OperationCanceledException)
         {
-            Log("Cancelled. The graphics card's curves and everything else that was changed are back as they were.");
+            Log(Loc.T("Cal_CreateCancelled"));
         }
         catch (Exception ex) when (ex is MeasurementStoppedException or MeasurementException)
         {
-            Log("Stopped: " + ex.Message);
+            Log(Loc.F("Code_Stopped", Loc.FromEnglish(ex.Message)));
         }
 #pragma warning disable CA1031 // An async void handler must never let an error crash the app; it is shown and logged.
         catch (Exception ex)
 #pragma warning restore CA1031
         {
             var log = AppPaths.WriteErrorLog(ex);
-            Log($"Stopped by an unexpected error: {ex.GetType().Name}: {ex.Message}{Environment.NewLine}Details: {log}{Environment.NewLine}Everything that was changed is restored by the guardian.");
+            Log(Loc.F("Code_StoppedUnexpected", ex.GetType().Name, ex.Message) + Environment.NewLine + Loc.F("Code_DetailsGuardian", log, Environment.NewLine).TrimEnd());
         }
         finally
         {
@@ -215,7 +221,7 @@ public partial class MainWindow
         var targetGamma = target.Tone == ToneTarget.KeepNative ? run.BeforeReport.Tone.EffectiveGamma : target.Gamma;
         var rows = ReportComparison.Compare(run.BeforeReport, run.AfterReport, targetGamma).Select(ToItem).ToList();
         rows.Add(new ComparisonItem(
-            "Levels kept (red / green / blue, of 256)",
+            Loc.T("Cal_LevelsKept"),
             "256 / 256 / 256",
             string.Create(CultureInfo.InvariantCulture, $"{run.Curves.LevelsKept(0)} / {run.Curves.LevelsKept(1)} / {run.Curves.LevelsKept(2)}"),
             string.Empty));
@@ -255,7 +261,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Log("The log could not be saved: " + ex.Message);
+            Log(Loc.F("Cal_LogNotSaved", ex.Message));
         }
     }
 
@@ -270,7 +276,7 @@ public partial class MainWindow
         if (_calibrationFor != CalibrationIdentity)
         {
             DiscardCalibration();
-            Log("Not installed: these curves were made for another display, profile or the simulator. Create them again for this one.");
+            Log(Loc.T("Cal_NotInstalledOther"));
             return;
         }
 
@@ -285,11 +291,11 @@ public partial class MainWindow
                 Directory.CreateDirectory(CalibrationInstaller.ProfilesFolder);
                 var path = System.IO.Path.Combine(CalibrationInstaller.ProfilesFolder, fileName);
                 File.WriteAllBytes(path, IccWriter.Write(profile));
-                Log($"Simulator: the color profile was written to {path}, not installed.");
+                Log(Loc.F("Cal_SimWritten", path));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                Log("The color profile could not be written: " + ex.Message);
+                Log(Loc.F("Cal_ProfileNotWritten", ex.Message));
             }
 
             SaveCalibrationLog();
@@ -305,7 +311,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException or System.Security.SecurityException)
         {
-            Log("Not installed: " + ex.Message);
+            Log(Loc.F("Cal_NotInstalled", ex.Message));
             return;
         }
 
@@ -316,13 +322,13 @@ public partial class MainWindow
             var (record, log) = await CalibrationInstaller.InstallAsync(monitor, key, mode, profile, fileName, run.Curves, Describe(target), _calibrationStamp, CancellationToken.None);
             foreach (var line in log)
             {
-                Log(line);
+                LogEngine(line);
             }
 
             if (record is not null)
             {
-                Log(CalibrationInstaller.Check(record, monitor).Message);
-                Log($"Installed, as the profile {mode}'s calibration. SoftCal's loader keeps the curves loaded from now on; click Check at any time, and Verify to measure the result.");
+                LogEngine(CalibrationInstaller.Check(record, monitor).Message);
+                Log(Loc.F("Cal_Installed", mode));
                 _calibration = null;
 
                 // The profile keeps it: applying the profile later makes Windows use it again.
@@ -334,20 +340,18 @@ public partial class MainWindow
                     }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
                     {
-                        Log($"The profile {mode} could not keep it ({ex.Message}): applying the profile later would not bring it back.");
+                        Log(Loc.F("Cal_ProfileCouldNotKeep", mode, ex.Message));
                     }
                 }
             }
             else
             {
-                Log("Not installed. Nothing else was changed.");
+                Log(Loc.T("Cal_NotInstalledNothing"));
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException or IccFormatException or System.Security.SecurityException)
         {
-            Log("Install stopped: " + ex.Message + (CalibrationInstaller.Current(key) is null
-                ? " Nothing was recorded, so Remove cannot undo it: check the display's profile in Settings › System › Display › Color profile."
-                : " Use Remove to put back what was done so far."));
+            Log(Loc.F(CalibrationInstaller.Current(key) is null ? "Cal_InstallStoppedNothing" : "Cal_InstallStoppedRemove", ex.Message));
         }
         finally
         {
@@ -367,27 +371,27 @@ public partial class MainWindow
         var advanced = DisplayConfigAdvancedColorDevice.For(monitor)?.Read() is { } state && AdvancedColorSwitches.From(state).AnyOn;
         var text = string.Join(
             Environment.NewLine,
-            $"Install this calibration for {CalibratedDisplayName}, profile {mode}?",
+            Loc.F("Cal_ConfirmInstall", ShownDisplayName, mode),
             string.Empty,
-            $"• Adds {fileName} to Windows' color profiles ({ColorProfileStore.ColorDirectory()}).",
-            $"• Makes it this display's default profile for your user (now: {previous ?? "none"}), and turns on 'Use my settings for this device' so Windows uses it rather than the system's ({system ?? "none"}).",
-            "• Adds SoftCal's loader to your startup apps (Task Manager › Startup apps): it loads the curves at every sign-in and puts them back whenever Windows resets them. No administrator prompt.",
+            Loc.F("Cal_ConfirmAdds", fileName, ColorProfileStore.ColorDirectory()),
+            Loc.F("Cal_ConfirmDefault", previous ?? Loc.T("Cal_None"), system ?? Loc.T("Cal_None")),
+            Loc.T("Cal_ConfirmLoader"),
             windowsLoaderBack
-                ? "• Turns 'Use Windows display calibration' back off, as it was before SoftCal: it cannot load the curves here (Windows asks for administrator permission once)."
+                ? Loc.T("Cal_ConfirmWindowsLoaderOff")
                 : string.Empty,
-            "• Loads the curves in the graphics card now.",
+            Loc.T("Cal_ConfirmLoadsNow"),
             string.Empty,
             advanced
-                ? "Note: HDR or Auto Color Management is on for this display, and Windows ignores calibration curves while it is. Turn it off in Settings › System › Display to use them."
+                ? Loc.T("Cal_ConfirmHdrNote")
                 : string.Empty,
-            $"Remove puts all of it back. The curves fit the profile {mode} only: applying another profile in step 1 switches to that one's calibration, or removes this one.");
+            Loc.F("Cal_ConfirmRemoveNote", mode));
         return MessageBox.Show(this, text, Title, MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel) == MessageBoxResult.OK;
     }
 
     private void Discard_Click(object sender, RoutedEventArgs e)
     {
         DiscardCalibration();
-        Log("Discarded: nothing was installed.");
+        Log(Loc.T("Cal_Discarded"));
         SaveCalibrationLog();
     }
 
@@ -401,7 +405,7 @@ public partial class MainWindow
         try
         {
             var check = CalibrationInstaller.Check(record, monitor);
-            Log(check.Message);
+            LogEngine(check.Message);
             if (check.Fixes.Count == 0 || !CanChangeWindows() || !ConfirmRepair(check.Fixes))
             {
                 return;
@@ -414,10 +418,10 @@ public partial class MainWindow
                 var (repaired, log) = await CalibrationInstaller.RepairAsync(record, monitor, CancellationToken.None);
                 foreach (var line in log)
                 {
-                    Log(line);
+                    LogEngine(line);
                 }
 
-                Log(CalibrationInstaller.Check(repaired, monitor).Message);
+                LogEngine(CalibrationInstaller.Check(repaired, monitor).Message);
             }
             finally
             {
@@ -428,7 +432,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or IccFormatException or UnauthorizedAccessException or System.Security.SecurityException or System.ComponentModel.Win32Exception)
         {
-            Log("Could not check: " + ex.Message);
+            Log(Loc.F("Cal_CouldNotCheck", ex.Message));
         }
     }
 
@@ -438,11 +442,11 @@ public partial class MainWindow
         string.Join(
             Environment.NewLine,
             [
-                "Check found something to fix (see the log). Fix it now?",
+                Loc.T("Cal_RepairQuestion"),
                 string.Empty,
-                .. fixes.Select(f => "• " + f),
+                .. fixes.Select(f => "• " + Loc.FromEnglish(f)),
                 string.Empty,
-                "Remove puts all of it back.",
+                Loc.T("Cal_RemovePutsBack"),
             ]),
         Title,
         MessageBoxButton.OKCancel,
@@ -471,23 +475,23 @@ public partial class MainWindow
             await StopPreviewAsync();
             CalibrateLog.Clear();
             var check = CalibrationInstaller.Check(record, monitor);
-            Log(check.Message);
+            LogEngine(check.Message);
             if (!check.Loaded)
             {
-                Log("Verify measures what Windows shows with the calibration loaded, so it would not tell anything now.");
+                Log(Loc.T("Cal_VerifyNeedsLoaded"));
                 return;
             }
 
             StepAside(null);
             var request = CalibrationRequest() with { KeepCurves = true };
             var (before, trial) = TrialReports(record, request);
-            var outcome = await MeasurementSession.VerifyAsync(request, new Progress<string>(Log), calibrating.Token);
+            var outcome = await MeasurementSession.VerifyAsync(request, new Progress<string>(LogEngine), calibrating.Token);
             var now = outcome.Report;
             var targetGamma = record.Target.StartsWith("own tone", StringComparison.Ordinal) && before is not null ? before.Tone.EffectiveGamma : 2.2;
             if (before is not null)
             {
-                CalibrationBeforeColumn.Header = "Before calibrating (no curves)";
-                CalibrationAfterColumn.Header = string.Create(CultureInfo.CurrentCulture, $"Now, calibrated ({now.CreatedUtc.ToLocalTime():HH:mm})");
+                CalibrationBeforeColumn.Header = Loc.T("Cal_ColBefore");
+                CalibrationAfterColumn.Header = Loc.F("Cal_ColNowCalibrated", now.CreatedUtc.ToLocalTime().ToString("HH:mm", Loc.Culture));
                 ShowCalibrationRows(ReportComparison.Compare(before, now, targetGamma).Select(ToItem).ToList());
             }
 
@@ -495,33 +499,37 @@ public partial class MainWindow
             if (trial is not null)
             {
                 drift = Math.Abs(HalfCode(now) - HalfCode(trial));
-                Log(string.Create(
-                    CultureInfo.CurrentCulture,
-                    $"Trial at {trial.CreatedUtc.ToLocalTime():HH:mm}: gamma {trial.Tone.EffectiveGamma:0.00}, half of white at code {HalfCode(trial):0.0}. Now: gamma {now.Tone.EffectiveGamma:0.00}, half of white at code {HalfCode(now):0.0}."));
+                Log(Loc.F(
+                    "Cal_TrialVsNow",
+                    trial.CreatedUtc.ToLocalTime().ToString("HH:mm", Loc.Culture),
+                    trial.Tone.EffectiveGamma.ToString("0.00", CultureInfo.InvariantCulture),
+                    HalfCode(trial).ToString("0.0", CultureInfo.InvariantCulture),
+                    now.Tone.EffectiveGamma.ToString("0.00", CultureInfo.InvariantCulture),
+                    HalfCode(now).ToString("0.0", CultureInfo.InvariantCulture)));
             }
 
             Log(drift switch
             {
-                null => "Done.",
-                <= 1.5 => "Done: the display shows what the trial measured, so the installed calibration works as intended.",
-                _ => "Done, but the display differs from the trial by more than a code: the monitor (or the camera's position) changed since. Create the calibration again if it stays so.",
+                null => Loc.T("Cal_VerifyDone"),
+                <= 1.5 => Loc.T("Cal_VerifyMatches"),
+                _ => Loc.T("Cal_VerifyDiffers"),
             });
             SaveVerification(outcome);
         }
         catch (OperationCanceledException)
         {
-            Log("Cancelled. Nothing was changed.");
+            Log(Loc.T("Cal_CancelledNothing"));
         }
         catch (Exception ex) when (ex is MeasurementStoppedException or MeasurementException)
         {
-            Log("Stopped: " + ex.Message);
+            Log(Loc.F("Code_Stopped", Loc.FromEnglish(ex.Message)));
         }
 #pragma warning disable CA1031 // An async void handler must never let an error crash the app; it is shown and logged.
         catch (Exception ex)
 #pragma warning restore CA1031
         {
             var log = AppPaths.WriteErrorLog(ex);
-            Log($"Stopped by an unexpected error: {ex.GetType().Name}: {ex.Message}{Environment.NewLine}Details: {log}");
+            Log(Loc.F("Code_StoppedUnexpected", ex.GetType().Name, ex.Message) + Environment.NewLine + Loc.F("Cal_Details", log));
         }
         finally
         {
@@ -603,7 +611,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Log("Could not read the installed calibration: " + ex.Message);
+            Log(Loc.F("Cal_CouldNotRead", ex.Message));
             return;
         }
 
@@ -617,17 +625,17 @@ public partial class MainWindow
         var lastOne = CalibrationInstaller.All().Count <= 1;
         var text = string.Join(
             Environment.NewLine,
-            $"Remove SoftCal's calibration from {CalibratedDisplayName}?",
+            Loc.F("Cal_ConfirmRemove", ShownDisplayName),
             string.Empty,
-            $"• Removes {record.ProfileFile} from the display and from Windows' color profiles.",
-            $"• Makes {record.PreviousDefault ?? "no profile"} your default again{(record.PerUserWasOn ? string.Empty : ", and turns 'Use my settings for this device' back off (Windows then uses the system's profile, as before)")}.",
-            "• Sets the graphics card's curves back to linear.",
+            Loc.F("Cal_RemoveFile", record.ProfileFile),
+            Loc.F(record.PerUserWasOn ? "Cal_RemoveDefault" : "Cal_RemoveDefaultPerUserOff", record.PreviousDefault ?? Loc.T("Cal_NoProfile")),
+            Loc.T("Cal_RemoveLinear"),
             lastOne
-                ? "• Removes SoftCal's loader from your startup apps and stops it."
-                : "• Keeps SoftCal's loader for the other calibrated display.",
+                ? Loc.T("Cal_RemoveLoader")
+                : Loc.T("Cal_KeepLoader"),
             restoreLoader
-                ? $"• Turns 'Use Windows display calibration' back {(record.LoaderSwitchWasOn ? "on" : "off")}, as it was (administrator prompt)."
-                : "• Leaves 'Use Windows display calibration' as it is now.");
+                ? Loc.T(record.LoaderSwitchWasOn ? "Cal_WindowsLoaderBackOn" : "Cal_WindowsLoaderBackOff")
+                : Loc.T("Cal_WindowsLoaderLeft"));
         if (MessageBox.Show(this, text, Title, MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel) != MessageBoxResult.OK)
         {
             return;
@@ -639,7 +647,7 @@ public partial class MainWindow
         {
             foreach (var line in await CalibrationInstaller.RevertAsync(record, monitor, restoreLoader, CancellationToken.None))
             {
-                Log(line);
+                LogEngine(line);
             }
 
             // Its profile does not keep it either: applying that profile no longer brings it back.
@@ -651,15 +659,15 @@ public partial class MainWindow
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
                 {
-                    Log($"The profile {owner} still names it ({ex.Message}).");
+                    Log(Loc.F("Cal_ProfileStillNames", owner, ex.Message));
                 }
             }
 
-            Log("Removed.");
+            Log(Loc.T("Cal_Removed"));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException or System.Security.SecurityException)
         {
-            Log("Remove stopped: " + ex.Message);
+            Log(Loc.F("Cal_RemoveStopped", ex.Message));
         }
         finally
         {
@@ -674,19 +682,7 @@ public partial class MainWindow
     /// when the EDID is missing.</summary>
     private RgbPrimaries Primaries()
     {
-        if (!Simulated && SelectedMonitor?.Edid is { } bytes)
-        {
-            try
-            {
-                return Edid.Parse(bytes).Chromaticities;
-            }
-            catch (EdidFormatException)
-            {
-                // Fall through to sRGB.
-            }
-        }
-
-        return RgbPrimaries.Srgb;
+        return !Simulated && SelectedMonitor is { } monitor ? PrimariesOf(monitor) : RgbPrimaries.Srgb;
     }
 
     private void RefreshInstalled()
@@ -694,12 +690,11 @@ public partial class MainWindow
         var record = InstallKey is { } key ? CalibrationInstaller.Current(key) : null;
         var owner = record is null ? null : OwnerOf(record);
         InstalledText.Text = Simulated
-            ? "Simulator: nothing is installed on this PC."
+            ? Loc.T("Cal_InstalledSimulator")
             : record is null
-                ? "No SoftCal calibration installed."
-                : string.Create(
-                    CultureInfo.CurrentCulture,
-                    $"Installed: {(owner is null ? "no profile's" : owner + "'s")} calibration ({record.Target}, {record.InstalledAt.LocalDateTime:g}).{(!string.Equals(owner, CurrentProfileName, StringComparison.OrdinalIgnoreCase) ? $" Not {CurrentProfileName}'s: load {CurrentProfileName} in step 1 to switch." : string.Empty)}");
+                ? Loc.T("Cal_NoneInstalled")
+                : Loc.F(owner is null ? "Cal_InstalledNoProfile" : "Cal_InstalledOwner", Loc.FromEnglish(record.Target), record.InstalledAt.LocalDateTime.ToString("g", Loc.Culture), owner)
+                    + (!string.Equals(owner, CurrentProfileName, StringComparison.OrdinalIgnoreCase) ? " " + Loc.F("Cal_InstalledNotThis", CurrentProfileName) : string.Empty);
         RestoreLoaderCheck.Visibility = record is { UsesSoftCalLoader: false } ? Visibility.Visible : Visibility.Collapsed;
         UpdateCalibrationButtons();
     }
@@ -729,7 +724,7 @@ public partial class MainWindow
         var busy = _calibrating is not null;
         CalibrateStartButton.IsEnabled = !busy && CameraPlaced && !BlockedHere;
         InstallButton.IsEnabled = !busy && _calibration is not null;
-        InstallButton.Content = Simulated ? "Save the file" : "Install…";
+        InstallButton.Content = Simulated ? Loc.T("Cal_SaveFile") : Loc.T("Cal_Install");
         DiscardButton.IsEnabled = !busy && _calibration is not null;
         var installed = !busy && InstallKey is { } key && CalibrationInstaller.Current(key) is not null && SelectedMonitor is not null;
         CheckCalibrationButton.IsEnabled = installed;
@@ -753,6 +748,9 @@ public partial class MainWindow
         UpdateCalibrationButtons();
         UpdateNavigation();
     }
+
+    /// <summary>A line from the measurement or the installer (English, K7): shown in the chosen language.</summary>
+    private void LogEngine(string line) => Log(Loc.FromEnglishSentences(line));
 
     private void Log(string line)
     {

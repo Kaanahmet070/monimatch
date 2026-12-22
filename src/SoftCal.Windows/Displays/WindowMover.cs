@@ -54,6 +54,14 @@ public static class WindowMover
         PInvoke.SetWindowPos(handle, HWND.Null, x, y, 0, 0, SET_WINDOW_POS_FLAGS.SWP_NOSIZE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER | SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE);
     }
 
+    /// <summary>Makes the window cover the whole monitor, above other windows (a full-screen test card).</summary>
+    public static void Cover(nint hwnd, DisplayMonitor monitor)
+    {
+        ArgumentNullException.ThrowIfNull(monitor);
+        var b = monitor.Bounds;
+        PInvoke.SetWindowPos((HWND)hwnd, (HWND)(nint)(-1), b.X, b.Y, b.Width, b.Height, SET_WINDOW_POS_FLAGS.SWP_SHOWWINDOW);
+    }
+
     /// <summary>Puts the window back where it was. A window that was maximized goes back to its screen at its normal
     /// size and is maximized there, so restoring it later gives its normal size back (not the screen's).</summary>
     public static void Restore(nint hwnd, WindowSpot spot)

@@ -1,0 +1,113 @@
+﻿; The Windows installer. Build it with installer\build.ps1 (Inno Setup 6). Per user, no administrator: the app itself
+; never needs one to start, and what it changes on a screen is per user too.
+#define AppName "Monimatch"
+#ifndef AppVersion
+  #error Build with installer\build.ps1, which passes the version from Directory.Build.props.
+#endif
+#define AppExe "SoftColorCalibrator.exe"
+
+[Setup]
+; Never change AppId: it is how an update finds the version before it.
+AppId={{0C3C0C52-6E0B-4B0B-9C5E-5B7A3C1E7D21}
+AppName={#AppName}
+AppVersion={#AppVersion}
+AppVerName={#AppName} {#AppVersion}
+AppPublisher={#AppName}
+VersionInfoVersion={#AppVersion}
+DefaultDirName={localappdata}\Programs\Monimatch
+DisableProgramGroupPage=yes
+DisableWelcomePage=no
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0.22000
+AppMutex=SoftColorCalibrator.App
+CloseApplications=no
+WizardStyle=modern
+SetupIconFile=..\src\SoftCal.App\Assets\logo.ico
+UninstallDisplayIcon={app}\{#AppExe}
+OutputDir=..\artifacts\installer
+OutputBaseFilename=Monimatch-Kurulum-{#AppVersion}
+Compression=lzma2/max
+SolidCompression=yes
+
+[Languages]
+; The two languages the app speaks. Windows' own language is preselected.
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl"
+
+[CustomMessages]
+tr.Remains=Renk düzeltmesi yüklü bir ekran şu anda bağlı değil ya da kaydı okunamıyor.%n%nKaldırma şimdi sürerse o ekrandaki düzeltme kalır. Ekranı bağlayıp yeniden denemek için Hayır de. Yine de kaldırılsın mı?
+en.Remains=A corrected screen is not connected now, or its record cannot be read.%n%nIf you go on, that screen keeps its correction. To connect it and try again, answer No. Uninstall anyway?
+tr.NotAll=Bir ekranın renk düzeltmesi tamamen geri alınamadı. Renkler farklı kalırsa oturumu kapatıp aç; olmazsa Windows ayarlarında Renk yönetimi bölümünden profili kaldır.
+en.NotAll=The color correction of a screen could not be taken back completely. If its colors stay different, sign out and in; if that does not help, remove the profile under Color management in Windows settings.
+tr.Busy=Monimatch'in arka plandaki parçası kapanmadı. Bilgisayarı yeniden başlatıp kurulumu tekrar aç.
+en.Busy=Monimatch's background part did not close. Restart the PC and open this installer again.
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
+
+[InstallDelete]
+; Shortcuts of the trial build that carried an earlier name.
+Type: files; Name: "{autodesktop}\Renkdaş.lnk"
+Type: files; Name: "{autoprograms}\Renkdaş.lnk"
+; An update replaces the whole program folder: a file dropped from the app must not stay beside newer ones.
+Type: files; Name: "{app}\*.dll"
+
+[Files]
+Source: "..\artifacts\app\*"; DestDir: "{app}"; Excludes: "*.pdb,createdump.exe"; Flags: ignoreversion recursesubdirs
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
+
+[Icons]
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// The loader runs from the program folder and keeps its files in use.
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Code: Integer;
+begin
+  Result := '';
+  if FileExists(ExpandConstant('{app}\{#AppExe}')) then
+    if Exec(ExpandConstant('{app}\{#AppExe}'), '--stop-loader', '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code <> 0) then
+      Result := CustomMessage('Busy');
+end;
+
+// The app opens in the language chosen here, unless one was chosen before.
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Folder: String;
+begin
+  if CurStep = ssPostInstall then
+  begin
+    Folder := ExpandConstant('{localappdata}\SoftColorCalibrator');
+    if not FileExists(Folder + '\language.txt') and ForceDirectories(Folder) then
+      SaveStringToFile(Folder + '\language.txt', ActiveLanguage(), False);
+  end;
+end;
+
+function App(Verb: String): Boolean;
+var
+  Code: Integer;
+begin
+  Result := Exec(ExpandConstant('{app}\{#AppExe}'), Verb, '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0);
+end;
+
+// Nothing is changed yet here: Windows' own "are you sure" question comes after this one.
+function InitializeUninstall(): Boolean;
+begin
+  Result := App('--can-remove-calibrations') or
+    (SuppressibleMsgBox(CustomMessage('Remains'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDYES) = IDYES);
+end;
+
+// Takes the corrections back after the user said yes, while the app that can do it is still here.
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if (CurUninstallStep = usUninstall) and not App('--remove-calibrations') then
+    SuppressibleMsgBox(CustomMessage('NotAll'), mbInformation, MB_OK, IDOK);
+end;

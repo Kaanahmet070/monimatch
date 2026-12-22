@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>SoftCal.Imaging</RootNamespace>
+    <Description>Photo import: recognises a phone photo (JPEG, PNG, TIFF, DNG, HEIC) by its bytes, reads its capture
+      settings, says whether it can be measured, and reads its pixels (Windows codecs for JPEG/PNG/TIFF, its own DNG
+      reader), finds a photo card in it and works out the screen's tone curve and gray balance from it.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SoftCal.Core\SoftCal.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SoftCal.Imaging.Tests" />
+    <InternalsVisibleTo Include="SoftCal.App.Tests" />
+  </ItemGroup>
+
+</Project>

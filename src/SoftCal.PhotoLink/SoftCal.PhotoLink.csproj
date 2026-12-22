@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SoftCal.PhotoLink</RootNamespace>
+    <Description>Takes photos from a phone's browser over the local network: a small web server, its address and its QR code.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SoftCal.PhotoLink.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -44,7 +44,8 @@ public static class DisplayEnumerator
                 IsPrimary = primary,
                 DpiX = (int)dpiX,
                 DpiY = (int)dpiY,
-                FriendlyName = path?.FriendlyName,
+                // Built-in panels often report an empty name: null lets callers fall back to another one.
+                FriendlyName = string.IsNullOrWhiteSpace(path?.FriendlyName) ? null : path.FriendlyName,
                 MonitorDevicePath = path?.DevicePath,
                 OutputTechnology = path?.OutputTechnology,
                 RefreshRateHz = path?.RefreshRate,

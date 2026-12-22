@@ -1,3 +1,4 @@
+using SoftCal.App.Localization;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -25,11 +26,11 @@ public partial class MainWindow
     /// <summary>The color temperature choices: the user mode (Red, Green and Blue set by hand), a preset, or not sure.
     /// Not read over DDC/CI: what monitors report for it differs by brand (the BenQ XL2720 reports "6500 K" in its user
     /// mode, the ViewSonic VX2770 the same for "Native").</summary>
-    private static readonly string[] PresetChoices =
+    private static string[] PresetChoices =>
     [
-        "User (R, G, B by hand)",
-        "A preset (6500 K, Warm…)",
-        "Not sure",
+        Loc.T("Code_PresetUser"),
+        Loc.T("Code_PresetPreset"),
+        Loc.T("Code_PresetNotSure"),
     ];
 
     private readonly HashSet<string> _ddcReadFor = new(StringComparer.Ordinal);
@@ -120,7 +121,7 @@ public partial class MainWindow
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                _profileNote = ("Saved settings unreadable: " + ex.Message, true);
+                _profileNote = (Loc.F("Code_SavedSettingsUnreadable", ex.Message), true);
             }
 
             Fill(current ?? new MonitorSettings());
@@ -160,7 +161,7 @@ public partial class MainWindow
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                _profileNote = ("Profiles unreadable: " + ex.Message, true);
+                _profileNote = (Loc.F("Code_ProfilesUnreadable", ex.Message), true);
             }
 
             var name = chosen?.Name ?? MonitorProfileStore.DefaultName;
@@ -257,7 +258,7 @@ public partial class MainWindow
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                _profileNote = ("Not saved: " + ex.Message, true);
+                _profileNote = (Loc.F("Code_NotSaved", ex.Message), true);
             }
         }
     }
@@ -299,23 +300,23 @@ public partial class MainWindow
             var text = box.Text.Trim();
             if (text.Length == 0)
             {
-                return required ? $"Enter the {name} the monitor's menu shows." : null;
+                return required ? Loc.F("Code_EnterValue", Loc.T(name)) : null;
             }
 
             return int.TryParse(text, NumberStyles.None, CultureInfo.CurrentCulture, out var v) && v <= max
                 ? null
-                : string.Create(CultureInfo.CurrentCulture, $"{char.ToUpperInvariant(name[0])}{name[1..]} must be a whole number from 0 to {max}.");
+                : Loc.F("Code_WholeNumber", Loc.Capitalized(Loc.T(name)), max);
         }
 
         var boostMax = int.TryParse(BoostMaxBox.Text.Trim(), NumberStyles.None, CultureInfo.CurrentCulture, out var bm) ? bm : 100;
-        return Check(BrightnessBox, "brightness", _brightnessMax ?? 100, required: true)
-            ?? Check(ContrastBox, "contrast", _contrastMax ?? 100, required: true)
-            ?? Check(RedGainBox, "red", 255)
-            ?? Check(GreenGainBox, "green", 255)
-            ?? Check(BlueGainBox, "blue", 255)
-            ?? Check(BoostMaxBox, "shadow boost's highest value", 100)
-            ?? Check(BoostValueBox, "shadow boost's value", boostMax)
-            ?? (BoostValueBox.Text.Trim().Length > 0 && string.IsNullOrWhiteSpace(BoostNameBox.Text) ? "Give the shadow boost's name as the menu shows it (More settings)." : null);
+        return Check(BrightnessBox, "Field_Brightness", _brightnessMax ?? 100, required: true)
+            ?? Check(ContrastBox, "Field_Contrast", _contrastMax ?? 100, required: true)
+            ?? Check(RedGainBox, "Field_Red", 255)
+            ?? Check(GreenGainBox, "Field_Green", 255)
+            ?? Check(BlueGainBox, "Field_Blue", 255)
+            ?? Check(BoostMaxBox, "Field_BoostMax", 100)
+            ?? Check(BoostValueBox, "Field_BoostValue", boostMax)
+            ?? (BoostValueBox.Text.Trim().Length > 0 && string.IsNullOrWhiteSpace(BoostNameBox.Text) ? Loc.T("Code_GiveBoostName") : null);
     }
 
     private void MonitorForm_Changed(object sender, TextChangedEventArgs e)
@@ -359,8 +360,8 @@ public partial class MainWindow
     /// <summary>After a hand edit, the tag only says when a value is still missing.</summary>
     private void Typed(TextBlock tag, bool empty)
     {
-        tag.Text = empty ? "Type it" : string.Empty;
-        tag.ToolTip = empty ? "Type it as the monitor's menu shows it." : null;
+        tag.Text = empty ? Loc.T("Code_TypeIt") : string.Empty;
+        tag.ToolTip = empty ? Loc.T("Code_TypeItAsMenu") : null;
         tag.Foreground = (Brush)FindResource("WarnBrush");
     }
 
@@ -388,7 +389,7 @@ public partial class MainWindow
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
             {
-                _profileNote = ("Not saved: " + ex.Message, true);
+                _profileNote = (Loc.F("Code_NotSaved", ex.Message), true);
             }
         }
 
@@ -426,7 +427,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            _profileNote = ("Not made: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_NotMade", ex.Message), true);
             UpdateNavigation();
             return;
         }
@@ -455,7 +456,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            _profileNote = ("Not renamed: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_NotRenamed", ex.Message), true);
             UpdateNavigation();
             return;
         }
@@ -480,12 +481,12 @@ public partial class MainWindow
         var inUse = installed is not null && string.Equals(profile.Calibration?.File, installed.ProfileFile, StringComparison.OrdinalIgnoreCase);
         if (!ConfirmDialog.Ask(
             this,
-            "Delete profile",
-            $"Delete the profile {current}?",
+            Loc.T("Code_DeleteProfileTitle"),
+            Loc.F("Code_DeleteProfileQuestion", current),
             [],
-            "Delete",
-            note: "The monitor keeps its current settings.",
-            warning: inUse ? "Its calibration, in use now, is removed too." : null))
+            Loc.T("Main_DeleteProfileButton_Content"),
+            note: Loc.T("Code_MonitorKeepsSettings"),
+            warning: inUse ? Loc.T("Code_CalibrationRemovedToo") : null))
         {
             return;
         }
@@ -493,7 +494,7 @@ public partial class MainWindow
         (_profileNote, _undoSave) = (null, null);
         if (inUse && (SelectedMonitor is null || !CanChangeWindows()))
         {
-            _profileNote = ("Not deleted: remove its calibration first (Advanced › Windows calibration file).", true);
+            _profileNote = (Loc.T("Code_NotDeletedCalibration"), true);
             UpdateNavigation();
             return;
         }
@@ -513,7 +514,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or Win32Exception or ArgumentException)
         {
-            _profileNote = ("Not deleted: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_NotDeleted", ex.Message), true);
         }
         finally
         {
@@ -546,12 +547,12 @@ public partial class MainWindow
         var oldCalibration = profile.Calibration is not null && changed;
         if (!ConfirmDialog.Ask(
             this,
-            "Save to profile",
-            $"Save the monitor's settings to {profile.Name}?",
+            Loc.T("Main_SaveToProfile"),
+            Loc.F("Code_SaveToProfileQuestion", profile.Name),
             ProfileComparison.Describe(profile.Settings, settings),
-            "Save",
-            note: empty ? $"{profile.Name} has no settings yet." : null,
-            warning: oldCalibration ? "Its calibration was made with the old settings: measure again afterwards to update it." : null))
+            Loc.T("Code_Save"),
+            note: empty ? Loc.F("Code_ProfileNoSettings", profile.Name) : null,
+            warning: oldCalibration ? Loc.T("Code_OldCalibrationWarning") : null))
         {
             return;
         }
@@ -562,13 +563,13 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            _profileNote = ("Not saved: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_NotSaved", ex.Message), true);
             UpdateNavigation();
             return;
         }
 
         _undoSave = (profile.Name, profile.Settings);
-        _profileNote = (oldCalibration ? "Saved. Measure again to update its calibration." : "Saved.", false);
+        _profileNote = (Loc.T(oldCalibration ? "Code_SavedMeasureAgain" : "Code_Saved"), false);
         UpdateNavigation();
     }
 
@@ -587,7 +588,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _profileNote = ("Not undone: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_NotUndone", ex.Message), true);
         }
 
         UpdateNavigation();
@@ -611,10 +612,10 @@ public partial class MainWindow
         var changes = ProfileComparison.Describe(now, profile.Settings).ToList();
         var unsaved = ValidateMonitorForm() is null
             && !Profiles.List(key).Any(p => !ProfileComparison.IsEmpty(p.Settings) && ProfileComparison.Differences(now, p.Settings).Count == 0);
-        var lost = unsaved ? "The monitor's settings are in no profile: they will be lost (New… keeps them in a profile first)." : null;
+        var lost = unsaved ? Loc.T("Code_SettingsWillBeLost") : null;
         if (Simulated)
         {
-            if (!ConfirmDialog.Ask(this, "Load to the monitor", $"Load {profile.Name} to the monitor?", changes, "Load", warning: lost))
+            if (!ConfirmDialog.Ask(this, Loc.T("Main_LoadToTheMonitor"), Loc.F("Code_LoadQuestion", profile.Name), changes, Loc.T("Code_Load"), warning: lost))
             {
                 return;
             }
@@ -622,7 +623,7 @@ public partial class MainWindow
             // The demo monitor takes the profile's settings as they are.
             (_profileNote, _undoSave) = (null, null);
             ShowLoaded(key, loaded);
-            _profileNote = ("Loaded.", false);
+            _profileNote = (Loc.T("Code_Loaded"), false);
             UpdateNavigation();
             return;
         }
@@ -656,10 +657,10 @@ public partial class MainWindow
 
         if (!ConfirmDialog.Ask(
             this,
-            "Load to the monitor",
-            $"Load {profile.Name} to the monitor?",
+            Loc.T("Main_LoadToTheMonitor"),
+            Loc.F("Code_LoadQuestion", profile.Name),
             changes,
-            "Load",
+            Loc.T("Code_Load"),
             note: plan.ByHand.Count > 0 ? "In the monitor's menu, you then set " + string.Join("; ", plan.ByHand) + "." : null,
             warning: lost))
         {
@@ -668,7 +669,7 @@ public partial class MainWindow
 
         (_profileNote, _undoSave) = (null, null);
         _applying = new CancellationTokenSource();
-        _profileNote = ("Loading…", false);
+        _profileNote = (Loc.T("Code_Loading"), false);
         UpdateNavigation();
         try
         {
@@ -684,7 +685,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or Win32Exception or OperationCanceledException)
         {
-            _profileNote = ("Loading stopped: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_LoadingStopped", ex.Message), true);
         }
         finally
         {
@@ -714,7 +715,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _profileNote = ("Not saved: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_NotSaved", ex.Message), true);
         }
     }
 
@@ -759,7 +760,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _profileNote ??= ("Profiles unreadable: " + ex.Message, true);
+            _profileNote ??= (Loc.F("Code_ProfilesUnreadable", ex.Message), true);
         }
 
         var profile = profiles.FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
@@ -787,7 +788,7 @@ public partial class MainWindow
 
         // Gamma and the shadow boost have rows when the menu has them (More settings) or the profile sets them.
         var boostName = string.IsNullOrWhiteSpace(BoostNameBox.Text) ? saved.BlackBoostName : BoostNameBox.Text.Trim();
-        BoostLabel.Text = string.IsNullOrWhiteSpace(boostName) ? "Shadow boost" : boostName;
+        BoostLabel.Text = string.IsNullOrWhiteSpace(boostName) ? Loc.T("Main_BoostLabel_Text") : boostName;
         ShowRow(HasGammaCheck.IsChecked == true || ProfileComparison.Gamma(saved) is not null, GammaLabel, GammaBox, ProfileGammaText);
         ShowRow(!string.IsNullOrWhiteSpace(BoostNameBox.Text) || ProfileComparison.Boost(saved) is not null, BoostLabel, BoostValueBox, ProfileBoostText);
 
@@ -801,10 +802,10 @@ public partial class MainWindow
             calibrationDiffers = !empty && Redirected is null
                 && (usable ? !string.Equals(installed?.ProfileFile, own!.File, StringComparison.OrdinalIgnoreCase) : installed is not null);
             MonitorCalibrationText.Text = installed is null
-                ? "None"
+                ? Loc.T("Code_None")
                 : profiles.FirstOrDefault(p => string.Equals(p.Calibration?.File, installed.ProfileFile, StringComparison.OrdinalIgnoreCase)) is { } owner ? $"{owner.Name}'s" : "Not a profile's";
             MonitorCalibrationText.ToolTip = installed is null ? null : $"{installed.Target}, installed {installed.InstalledAt.LocalDateTime:g}";
-            Show(ProfileCalibrationText, own is null ? "None" : usable ? $"Made {own.CreatedAt.LocalDateTime:d}" : "File missing", calibrationDiffers);
+            Show(ProfileCalibrationText, own is null ? Loc.T("Code_None") : usable ? Loc.F("Code_MadeOn", own.CreatedAt.LocalDateTime.ToString("d", Loc.Culture)) : Loc.T("Code_FileMissing"), calibrationDiffers);
             ProfileCalibrationText.ToolTip = own?.Target;
         }
 
@@ -825,7 +826,7 @@ public partial class MainWindow
         string brushKey;
         if (key is null)
         {
-            (status, brushKey) = ("No EDID: profiles cannot be kept for this display.", "TextDimBrush");
+            (status, brushKey) = (Loc.T("Code_NoEdid"), "TextDimBrush");
         }
         else if (_profileNote is { } note)
         {
@@ -840,11 +841,11 @@ public partial class MainWindow
         }
         else if (empty)
         {
-            (status, brushKey) = ($"{name} has no settings yet: Save to profile stores the monitor's.", "TextDimBrush");
+            (status, brushKey) = (Loc.F("Code_ProfileEmpty", name), "TextDimBrush");
         }
         else
         {
-            (status, brushKey) = comparison is null ? ($"✓ {name} is on the monitor.", "GoodBrush") : (comparison, "WarnBrush");
+            (status, brushKey) = comparison is null ? (Loc.F("Code_ProfileOnMonitor", name), "GoodBrush") : (comparison, "WarnBrush");
         }
 
         ShowStatus(status, (Brush)FindResource(brushKey), undo: _undoSave is not null && _profileNote is not null);
@@ -870,7 +871,7 @@ public partial class MainWindow
         ProfileStatus.Inlines.Add(new Run(status));
         if (undo)
         {
-            var link = new Hyperlink(new Run("Undo")) { ToolTip = "Puts back the profile's settings from before the Save." };
+            var link = new Hyperlink(new Run(Loc.T("Code_Undo"))) { ToolTip = Loc.T("Code_UndoToolTip") };
             link.Click += UndoSave_Click;
             ProfileStatus.Inlines.Add(new Run(" "));
             ProfileStatus.Inlines.Add(link);
@@ -906,7 +907,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _profileNote = ("Not saved: " + ex.Message, true);
+            _profileNote = (Loc.F("Code_NotSaved", ex.Message), true);
             UpdateNavigation();
         }
     }
@@ -927,7 +928,7 @@ public partial class MainWindow
         }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
         {
-            MessageBox.Show(this, $"No browser could be opened ({ex.Message}). Search the web for: {query}", Title, MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, Loc.F("Code_NoBrowser", ex.Message, query), Title, MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 
@@ -953,9 +954,9 @@ public partial class MainWindow
         {
             (tag.Text, tag.Foreground, tag.ToolTip) = (fromMonitor, empty) switch
             {
-                (true, _) => ("✓ Read", good, "Read from the monitor"),
-                (false, true) => ("Type it", warn, read is null || Simulated ? "Type it as the monitor's menu shows it." : "Not readable over DDC/CI: type it as the monitor's menu shows it."),
-                _ when read is not null && !Simulated => ("Check it", dim, "Not readable over DDC/CI: check it against the monitor's menu."),
+                (true, _) => (Loc.T("Code_ReadMark"), good, Loc.T("Code_ReadFromMonitor")),
+                (false, true) => (Loc.T("Code_TypeIt"), warn, read is null || Simulated ? Loc.T("Code_TypeItAsMenu") : Loc.T("Code_NotReadableType")),
+                _ when read is not null && !Simulated => (Loc.T("Code_CheckIt"), dim, Loc.T("Code_NotReadableCheck")),
                 _ => (string.Empty, dim, (string?)null),
             };
         }
@@ -967,7 +968,7 @@ public partial class MainWindow
 
         // Never read (brands report it differently): only asked for when missing.
         (PresetSource.Text, PresetSource.Foreground, PresetSource.ToolTip) = _presetName is null
-            ? ("Choose it", warn, "As the monitor's menu shows it")
+            ? (Loc.T("Code_ChooseIt"), warn, Loc.T("Code_AsMenuShows"))
             : (string.Empty, dim, (string?)null);
     }
 
@@ -975,14 +976,14 @@ public partial class MainWindow
     {
         if (Simulated || SelectedMonitor is not { } monitor)
         {
-            DdcStatus.Text = Simulated ? "Simulator: type any values." : string.Empty;
+            DdcStatus.Text = Simulated ? Loc.T("Code_SimulatorAnyValues") : string.Empty;
             return;
         }
 
         var version = ++_ddcReadVersion;
         var readKey = SettingsKey ?? monitor.DeviceName;
         ReadDdcButton.IsEnabled = false;
-        DdcStatus.Text = "Reading…";
+        DdcStatus.Text = Loc.T("Code_Reading");
         try
         {
             var reports = await DdcCiProbe.ProbeAsync(monitor, TimeSpan.FromSeconds(2), CancellationToken.None);
@@ -1021,8 +1022,8 @@ public partial class MainWindow
 
             ShowSources(read);
             DdcStatus.Text = read.Overlaps([(byte)0x10, (byte)0x12, (byte)0x16, (byte)0x18, (byte)0x1A])
-                ? string.Create(CultureInfo.CurrentCulture, $"Read at {DateTime.Now:t}")
-                : "No answer: type the values from its menu.";
+                ? Loc.F("Code_ReadAt", DateTime.Now.ToString("t", Loc.Culture))
+                : Loc.T("Code_NoAnswerType");
         }
 #pragma warning disable CA1031 // An async void handler must never let an error crash the app; it is shown.
         catch (Exception ex)
@@ -1030,7 +1031,7 @@ public partial class MainWindow
         {
             if (version == _ddcReadVersion)
             {
-                DdcStatus.Text = "Reading failed: " + ex.Message;
+                DdcStatus.Text = Loc.F("Code_ReadingFailed", ex.Message);
                 ShowSources(new HashSet<byte>());
             }
         }

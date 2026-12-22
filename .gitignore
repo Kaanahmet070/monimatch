@@ -52,3 +52,6 @@ debug.log
 
 # On this PC only, never on GitHub: the release guides and tool, the press kit
 /local/
+
+# Business plan and task board: a private repository of its own
+/ekip/
