@@ -999,6 +999,8 @@
   <data name="Eq_NoBetterText" xml:space="preserve"><value>Ekranların önceki hali duruyor. Işıkları kapat, telefonu aynı yerde tut ve yeniden başlat.</value></data>
   <data name="Eq_NotInstalled" xml:space="preserve"><value>Düzeltme uygulanamadı</value></data>
   <data name="Eq_NotLoaded" xml:space="preserve"><value>Ekran kartı düzeltmeyi kabul etmedi, bu yüzden düzeltme geri alındı. Baştan bir daha dene.</value></data>
+  <data name="Eq_EarlierKept" xml:space="preserve"><value>Önceki düzeltmen yerinde duruyor.</value></data>
+  <data name="Eq_EarlierLost" xml:space="preserve"><value>Önceki düzeltmen de geri konamadı, bu yüzden bir ekran düzeltmesiz kalmış olabilir. Renkleri yeniden eşitle.</value></data>
   <data name="Eq_Undone" xml:space="preserve"><value>Geri alındı: renkler eskisi gibi</value></data>
   <data name="Eq_CouldNotStart" xml:space="preserve"><value>Başlatılamadı: {0}</value></data>
   <data name="Eq_TwoScreens" xml:space="preserve"><value>Bunun için iki ekran bağlı ve ikisi de yatay olmalı.</value></data>

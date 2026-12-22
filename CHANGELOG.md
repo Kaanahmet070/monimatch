@@ -3,6 +3,12 @@
 What changes in each version of Soft Color Calibrator (Windows) and SoftCal Camera (Android, iPhone and iPad). All the
 apps share one version number. The newest version comes first.
 
+## 0.3.1 (Monimatch, Windows 11)
+
+- When a new match cannot be applied, both screens go back to the correction they had, and the screen says why.
+- The corrections stay on after an update, also when the app is not opened from the installer.
+- An update that fails while copying no longer leaves a program that cannot start, and the installer can repair one.
+
 ## 0.3.0 (Monimatch, Windows 11)
 
 - Match two monitors through an iPhone's camera, live in Safari or with photos. One button takes the correction back.

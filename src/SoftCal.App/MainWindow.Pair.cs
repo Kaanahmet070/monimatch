@@ -44,7 +44,7 @@ public partial class MainWindow
     private static string PairFolder => Path.Combine(AppPaths.Root, "eslesme");
 
     private static bool PairFailure(Exception ex) =>
-        ex is SocketException or IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException or System.Security.SecurityException;
+        ex is SocketException or IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException or System.Security.SecurityException or IccFormatException;
 
     private void Pair_Click(object sender, RoutedEventArgs e)
     {
@@ -285,44 +285,41 @@ public partial class MainWindow
         Activate();
     }
 
-    /// <summary>Installs both corrections, or neither; returns why not.</summary>
+    /// <summary>Installs both corrections, or neither: then the screens keep the ones they had. Returns why not.</summary>
     private async Task<string?> InstallTintsAsync(IReadOnlyList<ScreenTint> tints)
+    {
+        var (failure, earlier) = await new PairInstall<InstalledCalibration>(
+            i => CalibrationInstaller.Current(_pairScreens[i].Key),
+            i => InstallTintAsync(i, tints[i]),
+            async (i, record) => (await CalibrationInstaller.InstallSavedAsync(_pairScreens[i].Monitor, record.DisplayKey, record.Profile,
+                record.ProfileFile, record.Target, record.TrialStamp, CancellationToken.None)).Record is not null,
+            (i, record) => CalibrationInstaller.RevertAsync(record, _pairScreens[i].Monitor, restoreLoader: false, CancellationToken.None),
+            PairFailure).RunAsync(tints.Count);
+        return failure is null ? null : earlier switch
+        {
+            EarlierCorrections.Kept => failure + " " + Loc.T("Eq_EarlierKept"),
+            EarlierCorrections.Lost => failure + " " + Loc.T("Eq_EarlierLost"),
+            _ => failure,
+        };
+    }
+
+    private async Task<string?> InstallTintAsync(int screen, ScreenTint tint)
     {
         // Through its curves each screen follows about the usual gamma; the photos compare the screens, not with a standard.
         IReadOnlyList<double> tone = [.. Enumerable.Range(0, 256).Select(i => Math.Pow(i / 255.0, ScreenMatch.TargetGamma))];
-        var installed = false;
-        try
+        var (monitor, _, key) = _pairScreens[screen];
+        var curves = tint.Curves();
+        var now = DateTime.Now;
+        var fileName = CalibrationProfile.FileName(DisplayLabel(monitor), FormattableString.Invariant($"pair {screen + 1} {now:ss}"), now);
+        var profile = IccProfile.ForDisplay(Path.GetFileNameWithoutExtension(fileName), PrimariesOf(monitor), [tone, tone, tone],
+            new VideoCardGamma(curves.Ramp(0), curves.Ramp(1), curves.Ramp(2)), now.ToUniversalTime());
+        var (record, log) = await CalibrationInstaller.InstallAsync(monitor, key, null, profile, fileName, curves, PairTarget, null, CancellationToken.None);
+        if (record is null)
         {
-            for (var i = 0; i < tints.Count; i++)
-            {
-                var (monitor, _, key) = _pairScreens[i];
-                var curves = tints[i].Curves();
-                var now = DateTime.Now;
-                var fileName = CalibrationProfile.FileName(DisplayLabel(monitor), FormattableString.Invariant($"pair {i + 1} {now:ss}"), now);
-                var profile = IccProfile.ForDisplay(Path.GetFileNameWithoutExtension(fileName), PrimariesOf(monitor), [tone, tone, tone],
-                    new VideoCardGamma(curves.Ramp(0), curves.Ramp(1), curves.Ramp(2)), now.ToUniversalTime());
-                var (record, log) = await CalibrationInstaller.InstallAsync(monitor, key, null, profile, fileName, curves, PairTarget, null, CancellationToken.None);
-                if (record is null)
-                {
-                    return log.Count > 0 ? Loc.FromEnglishSentences(log[^1]) : Loc.T("Eq_NotLoaded");
-                }
-
-                if (!CalibrationInstaller.Check(record, monitor).Loaded)
-                {
-                    return Loc.T("Eq_NotLoaded");
-                }
-            }
-
-            installed = true;
-            return null;
+            return log.Count > 0 ? Loc.FromEnglishSentences(log[^1]) : Loc.T("Eq_NotLoaded");
         }
-        finally
-        {
-            if (!installed)
-            {
-                await UndoPairAsync();
-            }
-        }
+
+        return CalibrationInstaller.Check(record, monitor).Loaded ? null : Loc.T("Eq_NotLoaded");
     }
 
     /// <summary>The matched screens connected now, with what was installed on each.</summary>

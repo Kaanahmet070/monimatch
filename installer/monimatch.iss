@@ -23,6 +23,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.22000
 AppMutex=SoftColorCalibrator.App
 CloseApplications=no
+; Files that were already replaced are not brought back, so a cancelled copy would leave a mix of two versions.
+AllowCancelDuringInstall=no
 WizardStyle=modern
 SetupIconFile=..\src\SoftCal.App\Assets\logo.ico
 UninstallDisplayIcon={app}\{#AppExe}
@@ -59,8 +61,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
 ; Shortcuts of the trial build that carried an earlier name.
 Type: files; Name: "{autodesktop}\Renkdaş.lnk"
 Type: files; Name: "{autoprograms}\Renkdaş.lnk"
-; An update replaces the whole program folder: a file dropped from the app must not stay beside newer ones.
-Type: files; Name: "{app}\*.dll"
+; The app's own files are not deleted first: if the copy then failed, nothing would be left to run. A file a newer
+; version dropped stays behind unused (the app loads only what its .deps.json names).
 
 [Files]
 Source: "..\artifacts\app\*"; DestDir: "{app}"; Excludes: "*.pdb,createdump.exe"; Flags: ignoreversion recursesubdirs
@@ -75,15 +77,40 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-// The loader runs from the program folder and keeps its files in use.
+var
+  LoaderStopped: Boolean;
+
+// The loader runs from the program folder and keeps its files in use. Only 1 means "still running": an app that cannot
+// even start (a damaged one) must not keep the installer that would repair it from running.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Code: Integer;
 begin
   Result := '';
   if FileExists(ExpandConstant('{app}\{#AppExe}')) then
-    if Exec(ExpandConstant('{app}\{#AppExe}'), '--stop-loader', '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code <> 0) then
+  begin
+    LoaderStopped := True;
+    if Exec(ExpandConstant('{app}\{#AppExe}'), '--stop-loader', '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 1) then
       Result := CustomMessage('Busy');
+  end;
+end;
+
+// However this ends (done, failed, silent, "launch" unticked), the corrections stay loaded. What is started is what the
+// app put in the startup list, as Windows does at sign-in: that can be another copy, whose loader was stopped as well.
+// A second loader, or one with nothing to load, ends by itself.
+procedure DeinitializeSetup();
+var
+  Command, LoaderExe: String;
+  Code: Integer;
+begin
+  if not LoaderStopped or not RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'SoftColorCalibrator.Loader', Command) then
+    Exit;
+  Code := Pos('" --load-calibrations', Command);
+  if (Code < 3) or (Command[1] <> '"') then
+    Exit;
+  LoaderExe := Copy(Command, 2, Code - 2);
+  if FileExists(LoaderExe) then
+    Exec(LoaderExe, '--load-calibrations', '', SW_HIDE, ewNoWait, Code);
 end;
 
 // The app opens in the language chosen here, unless one was chosen before.

@@ -999,6 +999,8 @@
   <data name="Eq_NoBetterText" xml:space="preserve"><value>Your screens are as they were. Turn the lights off, keep the phone in the same place and start again.</value></data>
   <data name="Eq_NotInstalled" xml:space="preserve"><value>The correction could not be applied</value></data>
   <data name="Eq_NotLoaded" xml:space="preserve"><value>The graphics card did not accept the correction, so it was taken back. Try once more from the start.</value></data>
+  <data name="Eq_EarlierKept" xml:space="preserve"><value>Your earlier correction is in place.</value></data>
+  <data name="Eq_EarlierLost" xml:space="preserve"><value>Your earlier correction could not be put back either, so a screen may be without one. Match the colors again.</value></data>
   <data name="Eq_Undone" xml:space="preserve"><value>Undone: the colors are as before</value></data>
   <data name="Eq_CouldNotStart" xml:space="preserve"><value>It could not start: {0}</value></data>
   <data name="Eq_TwoScreens" xml:space="preserve"><value>This needs two screens connected, both in landscape.</value></data>

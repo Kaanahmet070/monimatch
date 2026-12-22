@@ -999,6 +999,8 @@
   <data name="Eq_NoBetterText" xml:space="preserve"><value>Deine Bildschirme sind wie vorher. Schalte das Licht aus, halte das iPhone an derselben Stelle und starte neu.</value></data>
   <data name="Eq_NotInstalled" xml:space="preserve"><value>Die Korrektur konnte nicht angewendet werden</value></data>
   <data name="Eq_NotLoaded" xml:space="preserve"><value>Die Grafikkarte hat die Korrektur nicht angenommen, deshalb wurde sie zurückgenommen. Versuche es noch einmal von vorn.</value></data>
+  <data name="Eq_EarlierKept" xml:space="preserve"><value>Deine frühere Korrektur ist weiter aktiv.</value></data>
+  <data name="Eq_EarlierLost" xml:space="preserve"><value>Auch deine frühere Korrektur ließ sich nicht wiederherstellen, daher ist ein Bildschirm vielleicht ohne Korrektur. Gleiche die Farben noch einmal an.</value></data>
   <data name="Eq_Undone" xml:space="preserve"><value>Rückgängig: Die Farben sind wie vorher</value></data>
   <data name="Eq_CouldNotStart" xml:space="preserve"><value>Start nicht möglich: {0}</value></data>
   <data name="Eq_TwoScreens" xml:space="preserve"><value>Dafür müssen zwei Bildschirme angeschlossen sein, beide im Querformat.</value></data>

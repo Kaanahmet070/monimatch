@@ -999,6 +999,8 @@
   <data name="Eq_NoBetterText" xml:space="preserve"><value>Tus pantallas están como antes. Apaga las luces, deja el teléfono en el mismo sitio y empieza de nuevo.</value></data>
   <data name="Eq_NotInstalled" xml:space="preserve"><value>No se pudo aplicar la corrección</value></data>
   <data name="Eq_NotLoaded" xml:space="preserve"><value>La tarjeta gráfica no aceptó la corrección, así que se deshizo. Inténtalo de nuevo desde el principio.</value></data>
+  <data name="Eq_EarlierKept" xml:space="preserve"><value>Tu corrección anterior sigue activa.</value></data>
+  <data name="Eq_EarlierLost" xml:space="preserve"><value>Tampoco se pudo recuperar tu corrección anterior, así que una pantalla puede haberse quedado sin corrección. Vuelve a igualar los colores.</value></data>
   <data name="Eq_Undone" xml:space="preserve"><value>Deshecho: los colores están como antes</value></data>
   <data name="Eq_CouldNotStart" xml:space="preserve"><value>No se pudo empezar: {0}</value></data>
   <data name="Eq_TwoScreens" xml:space="preserve"><value>Hacen falta dos pantallas conectadas, ambas en horizontal.</value></data>

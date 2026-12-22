@@ -462,14 +462,14 @@ internal static class CalibrationInstaller
         }
         catch (Exception ex) when (Refused(ex))
         {
-            log.Add($"Windows would not associate the profile with the display: {ex.Message}");
             if (ColorProfileStore.Uninstall(fileName))
             {
                 log.Add($"Removed {fileName} from Windows' color profiles again.");
             }
 
-            // No record is written, so nothing could undo the switch later: put it back now.
-            if (!perUserWas && PerUserProfiles.DeviceKey(monitor) is { } key && PerUserProfiles.IsOn(key) == true)
+            // No record is written, so nothing could undo the switch later: put it back now. Unless a calibration from
+            // before stays installed: it needs the switch, and its record knows how the switch was.
+            if (earlier is null && !perUserWas && PerUserProfiles.DeviceKey(monitor) is { } key && PerUserProfiles.IsOn(key) == true)
             {
                 try
                 {
@@ -482,6 +482,8 @@ internal static class CalibrationInstaller
                 }
             }
 
+            // The reason comes last: the match screen shows the last line.
+            log.Add($"Windows would not associate the profile with the display: {ex.Message}");
             return null;
         }
 
