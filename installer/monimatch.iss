@@ -32,17 +32,25 @@ Compression=lzma2/max
 SolidCompression=yes
 
 [Languages]
-; The two languages the app speaks. Windows' own language is preselected.
+; The languages the app speaks. Windows' own language is preselected.
 Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [CustomMessages]
 tr.Remains=Renk düzeltmesi yüklü bir ekran şu anda bağlı değil ya da kaydı okunamıyor.%n%nKaldırma şimdi sürerse o ekrandaki düzeltme kalır. Ekranı bağlayıp yeniden denemek için Hayır de. Yine de kaldırılsın mı?
 en.Remains=A corrected screen is not connected now, or its record cannot be read.%n%nIf you go on, that screen keeps its correction. To connect it and try again, answer No. Uninstall anyway?
+de.Remains=Ein korrigierter Bildschirm ist gerade nicht angeschlossen oder sein Eintrag ist nicht lesbar.%n%nWenn du fortfährst, behält dieser Bildschirm seine Korrektur. Um ihn anzuschließen und es erneut zu versuchen, antworte mit Nein. Trotzdem deinstallieren?
+es.Remains=Una pantalla corregida no está conectada ahora o no se puede leer su registro.%n%nSi continúas, esa pantalla conservará su corrección. Para conectarla e intentarlo de nuevo, responde No. ¿Desinstalar de todos modos?
 tr.NotAll=Bir ekranın renk düzeltmesi tamamen geri alınamadı. Renkler farklı kalırsa oturumu kapatıp aç; olmazsa Windows ayarlarında Renk yönetimi bölümünden profili kaldır.
 en.NotAll=The color correction of a screen could not be taken back completely. If its colors stay different, sign out and in; if that does not help, remove the profile under Color management in Windows settings.
+de.NotAll=Die Farbkorrektur eines Bildschirms konnte nicht vollständig zurückgenommen werden. Wenn die Farben anders bleiben, melde dich ab und wieder an; hilft das nicht, entferne das Profil in den Windows-Einstellungen unter Farbverwaltung.
+es.NotAll=No se pudo deshacer por completo la corrección de color de una pantalla. Si los colores siguen distintos, cierra la sesión y vuelve a entrar; si no basta, quita el perfil en Administración del color, en la configuración de Windows.
 tr.Busy=Monimatch'in arka plandaki parçası kapanmadı. Bilgisayarı yeniden başlatıp kurulumu tekrar aç.
 en.Busy=Monimatch's background part did not close. Restart the PC and open this installer again.
+de.Busy=Der Hintergrundteil von Monimatch wurde nicht beendet. Starte den PC neu und öffne diese Installation noch einmal.
+es.Busy=La parte de Monimatch que funciona en segundo plano no se cerró. Reinicia el PC y vuelve a abrir este instalador.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"

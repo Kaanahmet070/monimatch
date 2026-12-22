@@ -974,14 +974,13 @@
   <data name="En_Sm4" xml:space="preserve"><value>Telefonun renk verisi ekranınkiyle uyuşmuyor: beyaz eşitlenemiyor.</value></data>
   <data name="En_Sm5" xml:space="preserve"><value>Fotoğrafları ara tonlar konusunda birbirini tutmuyor; bu yüzden yalnızca beyazı düzeltilir.</value></data>
   <data name="Eq_Title" xml:space="preserve"><value>İki ekranın renklerini eşitle</value></data>
-  <data name="Eq_Lead" xml:space="preserve"><value>iPhone'unun kamerasını iki ekrana tut. SoftCal renk farkını canlı bulur, düzeltir, yeniden kontrol eder ve sonucu Windows'a uygular. Monitörlerin tuşlarına dokunman gerekmez, parlaklıkları farklı kalabilir, tek düğmeyle geri alınır.</value></data>
+  <data name="Eq_Lead" xml:space="preserve"><value>Telefonunu iki ekrana tut, SoftCal renklerini birbirine yaklaştırsın. Monitör tuşlarına dokunman gerekmez, istediğin an geri alırsın.</value></data>
   <data name="Eq_Start" xml:space="preserve"><value>Renkleri eşitle</value></data>
   <data name="Eq_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
-  <data name="Eq_Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="Eq_Undo" xml:space="preserve"><value>Düzeltmeyi geri al</value></data>
   <data name="Eq_Scan" xml:space="preserve"><value>Kodu iPhone ile okut</value></data>
-  <data name="Eq_ScanText" xml:space="preserve"><value>Kamera uygulamasını aç, koda tut ve sarı bağlantıya dokun. Gerisi telefonda. Sayfa açılmazsa telefonun bu bilgisayarla aynı Wi-Fi'da olduğuna bak; Windows sorarsa erişime izin ver.</value></data>
-  <data name="Eq_Ready" xml:space="preserve"><value>İki ekranı birlikte çek</value></data>
+  <data name="Eq_ScanText" xml:space="preserve"><value>iPhone'da Kamera'yı aç, koda tut ve çıkan bağlantıya dokun. Sayfa açılmazsa iki cihaz aynı Wi-Fi'da mı diye bak. Windows sorarsa erişime izin ver.</value></data>
+  <data name="Eq_Ready" xml:space="preserve"><value>İki ekranı birlikte göster</value></data>
   <data name="Eq_HowTo" xml:space="preserve"><value>Işıkları kapat. Her zamanki yerinde otur, telefonu göz hizasında yan tut ve iki ekranı tek kareye sığdır.</value></data>
   <data name="Eq_Shoot" xml:space="preserve"><value>Fotoğraf çek</value></data>
   <data name="Eq_ShowCards" xml:space="preserve"><value>Kartları ekranlarda göster</value></data>
@@ -989,17 +988,17 @@
   <data name="Eq_Applying" xml:space="preserve"><value>Düzeltme uygulanıyor…</value></data>
   <data name="Eq_Again" xml:space="preserve"><value>Renk farkı %{0}: düzelttim, bir daha çek</value></data>
   <data name="Eq_AgainText" xml:space="preserve"><value>Aynı yerden, iki ekran tek karede.</value></data>
-  <data name="Eq_Unusable" xml:space="preserve"><value>Bu fotoğraf olmadı, bir daha çek</value></data>
-  <data name="Eq_PhotoLine" xml:space="preserve"><value>{0}. ölçüm: fark %{1}</value></data>
-  <data name="Eq_Done" xml:space="preserve"><value>Bitti: renkler eşitlendi</value></data>
+  <data name="Eq_Unusable" xml:space="preserve"><value>Bu fotoğraftan okuyamadım, bir daha çek</value></data>
+  <data name="Eq_PhotoLine" xml:space="preserve"><value>{0}. ölçüm: kameranın gördüğü fark %{1}</value></data>
+  <data name="Eq_Done" xml:space="preserve"><value>Bitti: renkler artık çok yakın</value></data>
   <data name="Eq_DonePartly" xml:space="preserve"><value>Bitti: renkler yaklaştı</value></data>
-  <data name="Eq_DoneText" xml:space="preserve"><value>Kameranın gördüğü renk farkı %{0} iken %{1} oldu. Düzeltme açık; bilgisayar yeniden başlasa da kalır.</value></data>
-  <data name="Eq_AlreadySame" xml:space="preserve"><value>Renkler zaten aynı</value></data>
-  <data name="Eq_AlreadySameText" xml:space="preserve"><value>Fark %{0}. Hiçbir şey değiştirilmedi.</value></data>
-  <data name="Eq_NoBetter" xml:space="preserve"><value>Ölçümler ekranları yaklaştırmadı</value></data>
-  <data name="Eq_NoBetterText" xml:space="preserve"><value>Hiçbir şey değiştirilmedi. Işıklar kapalıyken, her seferinde aynı yerden çekerek yeniden başlat.</value></data>
+  <data name="Eq_DoneText" xml:space="preserve"><value>Düzeltme açık, bilgisayar yeniden başlasa da kalır. Gözünün alışması bir iki dakika sürebilir. Kameranın gördüğü fark %{0} iken %{1} oldu.</value></data>
+  <data name="Eq_AlreadySame" xml:space="preserve"><value>Renkler zaten çok yakın</value></data>
+  <data name="Eq_AlreadySameText" xml:space="preserve"><value>Kameranın gördüğü fark yalnızca %{0}. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="Eq_NoBetter" xml:space="preserve"><value>Bu sefer daha iyi bir sonuç çıkmadı</value></data>
+  <data name="Eq_NoBetterText" xml:space="preserve"><value>Ekranların önceki hali duruyor. Işıkları kapat, telefonu aynı yerde tut ve yeniden başlat.</value></data>
   <data name="Eq_NotInstalled" xml:space="preserve"><value>Düzeltme uygulanamadı</value></data>
-  <data name="Eq_NotLoaded" xml:space="preserve"><value>Ekran kartı sürücüsü eğrileri kabul etmedi.</value></data>
+  <data name="Eq_NotLoaded" xml:space="preserve"><value>Ekran kartı düzeltmeyi kabul etmedi, bu yüzden düzeltme geri alındı. Baştan bir daha dene.</value></data>
   <data name="Eq_Undone" xml:space="preserve"><value>Geri alındı: renkler eskisi gibi</value></data>
   <data name="Eq_CouldNotStart" xml:space="preserve"><value>Başlatılamadı: {0}</value></data>
   <data name="Eq_TwoScreens" xml:space="preserve"><value>Bunun için iki ekran bağlı ve ikisi de yatay olmalı.</value></data>
@@ -1011,7 +1010,7 @@
   <data name="En_Pm4" xml:space="preserve"><value>Ekranlardan birine yansıma ya da ışık vuruyor: ışıkları kapatıp yeniden çek.</value></data>
   <data name="En_Pm5" xml:space="preserve"><value>Fotoğraf ekranları karşılaştırmak için fazla karanlık ya da dengesiz: telefonu tam karşıda tutup yeniden çek.</value></data>
   <data name="Eq_Live" xml:space="preserve"><value>Canlı tara</value></data>
-  <data name="Eq_LiveWarning" xml:space="preserve"><value>iPhone "Bu Bağlantı Gizli Değil" diyecek. Bu beklenen bir uyarı: sayfa kendi bilgisayarından geliyor. "Ayrıntıları Göster"e, sonra "bu web sitesini ziyaret edin"e dokun ve kameraya izin ver.</value></data>
+  <data name="Eq_LiveWarning" xml:space="preserve"><value>Şimdi iPhone "Bu Bağlantı Gizli Değil" diyecek. Sayfa internetten değil, kendi bilgisayarından geldiği için bu beklenen bir uyarı. Kodu kendi bilgisayarının ekranından okuttuysan "Ayrıntıları Göster"e, sonra "bu web sitesini ziyaret edin"e dokun. Görüntüler bilgisayarında kalır.</value></data>
   <data name="Eq_LiveStart" xml:space="preserve"><value>Kamerayı aç</value></data>
   <data name="Eq_LiveNoCamera" xml:space="preserve"><value>Kamera açılamadı. iPhone sorunca izin ver ya da fotoğrafla devam et.</value></data>
   <data name="Eq_OrPhoto" xml:space="preserve"><value>Fotoğrafla yap</value></data>
@@ -1022,10 +1021,23 @@
   <data name="Eq_LiveOther" xml:space="preserve"><value>{0} okundu</value></data>
   <data name="Eq_LiveOtherText" xml:space="preserve"><value>Şimdi diğer ekrana geç.</value></data>
   <data name="Eq_LiveStay" xml:space="preserve"><value>Bu ekranda kal</value></data>
-  <data name="Eq_LiveStayText" xml:space="preserve"><value>Ekranlar bir an sararacak: kameranın renkleri sabit tuttuğunu deniyorum.</value></data>
+  <data name="Eq_LiveStayText" xml:space="preserve"><value>Ekranlar birkaç saniye sararacak, bu bir deneme. Telefonu oynatma.</value></data>
   <data name="Eq_LiveLight" xml:space="preserve"><value>Griler okunamıyor</value></data>
   <data name="Eq_LiveLightText" xml:space="preserve"><value>Biraz yaklaş ya da uzaklaş; ekranlara lamba ve pencere yansımasın.</value></data>
-  <data name="Eq_LiveHold" xml:space="preserve"><value>Sabit tut.</value></data>
-  <data name="Eq_LiveFixing" xml:space="preserve"><value>Renk farkı %{0}: düzeltiyorum</value></data>
+  <data name="Eq_LiveHold" xml:space="preserve"><value>Sabit tut. Ekranların rengi birkaç kez değişebilir, bu normal.</value></data>
+  <data name="Eq_LiveFixing" xml:space="preserve"><value>Renkleri yaklaştırıyorum (ölçülen fark %{0})</value></data>
   <data name="Main_About" xml:space="preserve"><value>Alexandre Willame'ın Soft Color Calibrator projesinden türetildi. Özgür yazılım, GPL-3.0; garantisi yoktur.</value></data>
+  <data name="Home_Advanced" xml:space="preserve"><value>Gelişmiş araçlar</value></data>
+  <data name="Home_Back" xml:space="preserve"><value>Ana ekrana dön</value></data>
+  <data name="Home_Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Home_StepPrepare" xml:space="preserve"><value>Hazırlan</value></data>
+  <data name="Home_StepScan" xml:space="preserve"><value>iPhone ile tara</value></data>
+  <data name="Home_StepDone" xml:space="preserve"><value>Bitti</value></data>
+  <data name="Home_Again" xml:space="preserve"><value>Yeniden eşitle</value></data>
+  <data name="Home_ReadyLight" xml:space="preserve"><value>Odanın ışıklarını kapat</value></data>
+  <data name="Home_ReadyWifi" xml:space="preserve"><value>iPhone'un bu bilgisayarla aynı Wi-Fi'da olsun</value></data>
+  <data name="Home_ReadySeat" xml:space="preserve"><value>Her zamanki yerinde otur</value></data>
+  <data name="Eq_Paused" xml:space="preserve"><value>Ölçüm için önceki düzeltme durduruldu, renkler o yüzden değişti. Vazgeçersen geri gelir.</value></data>
+  <data name="Eq_Cancelled" xml:space="preserve"><value>Vazgeçildi. Ekranlar başlamadan önceki haline döndü.</value></data>
+  <data name="Eq_DonePartlyText" xml:space="preserve"><value>Kameranın gördüğü fark %{0} iken %{1} oldu ve düzeltme açık. Böyle kullanabilirsin. Yeniden denemek istersen ışıkları kapat ve iki ekranı birlikte göster.</value></data>
 </root>

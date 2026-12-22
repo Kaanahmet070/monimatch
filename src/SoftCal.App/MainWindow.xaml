@@ -19,6 +19,118 @@
     </DataTemplate>
   </Window.Resources>
   <Grid>
+    <!-- Home: the two screens matched in three steps, one thing to do on each. The older one-monitor tools are behind
+         "Advanced tools" (ExpertView). -->
+    <DockPanel x:Name="HomeView" Margin="28,22">
+      <DockPanel DockPanel.Dock="Top">
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+          <Image Source="Assets/logo-128.png" Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" />
+          <TextBlock Text="{x:Static loc:Loc.ProductName}" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="ExpertButton" Style="{StaticResource LinkButton}" Content="{loc:Tr Home_Advanced}" VerticalAlignment="Center" Margin="0,0,20,0" Click="Expert_Click" />
+          <ComboBox x:Name="LanguageBox" MinWidth="118" VerticalAlignment="Center" AutomationProperties.Name="{loc:Tr Home_Language}" SelectionChanged="Language_SelectionChanged" />
+        </StackPanel>
+      </DockPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel MaxWidth="600" VerticalAlignment="Center" Margin="0,14">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,30">
+            <StackPanel x:Name="HomeStep1" Orientation="Horizontal">
+              <Border Width="26" Height="26" CornerRadius="13" Margin="0,0,9,0">
+                <TextBlock Text="1" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="{loc:Tr Home_StepPrepare}" FontSize="14" VerticalAlignment="Center" />
+            </StackPanel>
+            <Border Width="36" Height="1" Background="{StaticResource LineBrush}" Margin="14,0" VerticalAlignment="Center" />
+            <StackPanel x:Name="HomeStep2" Orientation="Horizontal">
+              <Border Width="26" Height="26" CornerRadius="13" Margin="0,0,9,0">
+                <TextBlock Text="2" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="{loc:Tr Home_StepScan}" FontSize="14" VerticalAlignment="Center" />
+            </StackPanel>
+            <Border Width="36" Height="1" Background="{StaticResource LineBrush}" Margin="14,0" VerticalAlignment="Center" />
+            <StackPanel x:Name="HomeStep3" Orientation="Horizontal">
+              <Border Width="26" Height="26" CornerRadius="13" Margin="0,0,9,0">
+                <TextBlock Text="3" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="{loc:Tr Home_StepDone}" FontSize="14" VerticalAlignment="Center" />
+            </StackPanel>
+          </StackPanel>
+          <!-- A drawing, not a measurement: the two tints fade once the screens are matched. -->
+          <StackPanel x:Name="HomePicture" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,26">
+            <StackPanel Margin="0,0,22,0">
+              <Border Width="190" Height="112" CornerRadius="12" Background="#2B2D33" Padding="6">
+                <Grid>
+                  <Border CornerRadius="7">
+                    <Border.Background>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#A9CBFF" Offset="0" />
+                        <GradientStop Color="#F3F5FA" Offset="0.55" />
+                        <GradientStop Color="#FFE3A3" Offset="1" />
+                      </LinearGradientBrush>
+                    </Border.Background>
+                  </Border>
+                  <Border x:Name="HomeTintLeft" CornerRadius="7" Background="#66FFB45C" />
+                </Grid>
+              </Border>
+              <Border Width="14" Height="13" Background="#C9C9D0" />
+              <Border Width="62" Height="5" CornerRadius="2.5" Background="#C9C9D0" />
+            </StackPanel>
+            <StackPanel Margin="0">
+              <Border Width="190" Height="112" CornerRadius="12" Background="#2B2D33" Padding="6">
+                <Grid>
+                  <Border CornerRadius="7">
+                    <Border.Background>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#A9CBFF" Offset="0" />
+                        <GradientStop Color="#F3F5FA" Offset="0.55" />
+                        <GradientStop Color="#FFE3A3" Offset="1" />
+                      </LinearGradientBrush>
+                    </Border.Background>
+                  </Border>
+                  <Border x:Name="HomeTintRight" CornerRadius="7" Background="#665C9DFF" />
+                </Grid>
+              </Border>
+              <Border Width="14" Height="13" Background="#C9C9D0" />
+              <Border Width="62" Height="5" CornerRadius="2.5" Background="#C9C9D0" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel x:Name="HomeIntro">
+            <TextBlock Text="{loc:Tr Eq_Title}" FontSize="30" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
+            <TextBlock Text="{loc:Tr Eq_Lead}" FontSize="15" LineHeight="23" Margin="0,10,0,0" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource TextDimBrush}" />
+          </StackPanel>
+          <TextBlock x:Name="PairStatusText" FontSize="26" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+          <TextBlock x:Name="PairDetailText" FontSize="15" LineHeight="23" Margin="0,10,0,0" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource TextDimBrush}" Visibility="Collapsed" />
+          <StackPanel x:Name="PairPanel" Margin="0,22,0,0" Visibility="Collapsed">
+            <!-- White all round: a QR code needs a light margin of four modules. -->
+            <Border Background="White" Padding="24" CornerRadius="20" HorizontalAlignment="Center">
+              <Image x:Name="PairQrImage" Width="200" Height="200" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" AutomationProperties.Name="{loc:Tr Main_LinkQr_Name}" />
+            </Border>
+            <TextBlock FontSize="15" LineHeight="23" Margin="0,18,0,0" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource TextDimBrush}" Text="{loc:Tr Eq_ScanText}" />
+          </StackPanel>
+          <Border x:Name="HomeReady" Style="{StaticResource Card}" Padding="24,13" Margin="0,24,0,0" HorizontalAlignment="Center">
+            <StackPanel>
+              <DockPanel Margin="0,7">
+                <TextBlock DockPanel.Dock="Left" Text="&#xE706;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18" Width="34" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{loc:Tr Home_ReadyLight}" FontSize="15" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+              <DockPanel Margin="0,7">
+                <TextBlock DockPanel.Dock="Left" Text="&#xE701;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18" Width="34" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{loc:Tr Home_ReadyWifi}" FontSize="15" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+              <DockPanel Margin="0,7">
+                <TextBlock DockPanel.Dock="Left" Text="&#xE77B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18" Width="34" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{loc:Tr Home_ReadySeat}" FontSize="15" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <Button x:Name="PairButton" Content="{loc:Tr Eq_Start}" Style="{StaticResource HomeButton}" Margin="0,26,0,0" IsDefault="True" Click="Pair_Click" />
+          <Button x:Name="PairUndoButton" Content="{loc:Tr Eq_Undo}" Style="{StaticResource LinkButton}" FontSize="15" HorizontalAlignment="Center" Margin="0,14,0,0" Visibility="Collapsed" Click="PairUndo_Click" />
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+
+  <Grid x:Name="ExpertView" Visibility="Collapsed">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="232" />
       <ColumnDefinition Width="*" />
@@ -31,6 +143,7 @@
           <Image Source="Assets/logo-128.png" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality" />
           <TextBlock Text="{x:Static loc:Loc.ProductName}" FontSize="18" FontWeight="SemiBold" Margin="12,0,0,0" VerticalAlignment="Center" />
         </StackPanel>
+        <Button DockPanel.Dock="Top" x:Name="HomeNavButton" Content="{loc:Tr Home_Back}" Style="{StaticResource NavLinkButton}" Margin="0,0,0,12" Click="Home_Click" />
         <Expander DockPanel.Dock="Bottom" x:Name="AdvancedExpander" Header="{loc:Tr Main_AdvancedExpander_Header}" Foreground="{StaticResource TextDimBrush}">
           <StackPanel Margin="0,6,0,0">
             <Button x:Name="ReportNavButton" Content="{loc:Tr Main_ReportNavButton_Content}" Style="{StaticResource NavLinkButton}" Click="ReportNav_Click" />
@@ -74,25 +187,6 @@
         <!-- 1. Your monitor -->
         <ScrollViewer x:Name="MonitorStep" VerticalScrollBarVisibility="Auto">
           <StackPanel MaxWidth="780" HorizontalAlignment="Left">
-            <Border Style="{StaticResource Card}" Padding="20,16" Margin="0,0,0,24">
-              <StackPanel>
-                <TextBlock Style="{StaticResource SectionTitle}" FontSize="18" Text="{loc:Tr Eq_Title}" />
-                <TextBlock TextWrapping="Wrap" LineHeight="22" Margin="0,4,0,12" Text="{loc:Tr Eq_Lead}" />
-                <WrapPanel>
-                  <Button x:Name="PairButton" Content="{loc:Tr Eq_Start}" Style="{StaticResource PrimaryButton}" Margin="0,0,12,0" Click="Pair_Click" />
-                  <Button x:Name="PairUndoButton" Content="{loc:Tr Eq_Undo}" Visibility="Collapsed" Click="PairUndo_Click" />
-                </WrapPanel>
-                <TextBlock x:Name="PairStatusText" FontSize="16" FontWeight="SemiBold" Margin="0,14,0,0" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
-                <TextBlock x:Name="PairDetailText" Margin="0,4,0,0" TextWrapping="Wrap" LineHeight="22" Foreground="{StaticResource TextDimBrush}" Visibility="Collapsed" />
-                <DockPanel x:Name="PairPanel" Margin="0,12,0,0" Visibility="Collapsed">
-                  <!-- White all round: a QR code needs a light margin of four modules. -->
-                  <Border DockPanel.Dock="Left" Background="White" Padding="20" CornerRadius="6" VerticalAlignment="Top" Margin="0,0,16,0">
-                    <Image x:Name="PairQrImage" Width="200" Height="200" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" AutomationProperties.Name="{loc:Tr Main_LinkQr_Name}" />
-                  </Border>
-                  <TextBlock VerticalAlignment="Top" TextWrapping="Wrap" LineHeight="22" Text="{loc:Tr Eq_ScanText}" />
-                </DockPanel>
-              </StackPanel>
-            </Border>
             <TextBlock Style="{StaticResource StepTitle}" Text="{loc:Tr Main_YourMonitor2}" />
             <TextBlock Style="{StaticResource Lead}" Text="{loc:Tr Main_ChooseTheDisplayAndThe}" />
 
@@ -278,13 +372,13 @@
                   <TextBlock Grid.Row="5" Style="{StaticResource FieldLabel}" Text="{loc:Tr Main_RedGreenBlue}" />
                   <TextBlock Grid.Row="5" Grid.Column="1" x:Name="ProfileGainsText" Style="{StaticResource ProfileValue}" AutomationProperties.HelpText="{loc:Tr Main_ProfileGainsText_HelpText}" />
                   <StackPanel Grid.Row="5" Grid.Column="3" Orientation="Horizontal" Margin="0,4">
-                    <TextBlock Text="R" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#FF6B6B" FontWeight="SemiBold" />
+                    <TextBlock Text="R" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#C22F26" FontWeight="SemiBold" />
                     <TextBox x:Name="RedGainBox" Style="{StaticResource NumberBox}" Width="48" AutomationProperties.Name="{loc:Tr Main_RedGainBox_Name}"
                              PreviewTextInput="Digits_PreviewTextInput" TextChanged="MonitorForm_Changed" DataObject.Pasting="Digits_Pasting" />
-                    <TextBlock Text="G" VerticalAlignment="Center" Margin="10,0,5,0" Foreground="#5BD37F" FontWeight="SemiBold" />
+                    <TextBlock Text="G" VerticalAlignment="Center" Margin="10,0,5,0" Foreground="#1E7A3C" FontWeight="SemiBold" />
                     <TextBox x:Name="GreenGainBox" Style="{StaticResource NumberBox}" Width="48" AutomationProperties.Name="{loc:Tr Main_GreenGainBox_Name}"
                              PreviewTextInput="Digits_PreviewTextInput" TextChanged="MonitorForm_Changed" DataObject.Pasting="Digits_Pasting" />
-                    <TextBlock Text="B" VerticalAlignment="Center" Margin="10,0,5,0" Foreground="#5AA2FF" FontWeight="SemiBold" />
+                    <TextBlock Text="B" VerticalAlignment="Center" Margin="10,0,5,0" Foreground="#0A66D8" FontWeight="SemiBold" />
                     <TextBox x:Name="BlueGainBox" Style="{StaticResource NumberBox}" Width="48" AutomationProperties.Name="{loc:Tr Main_BlueGainBox_Name}"
                              PreviewTextInput="Digits_PreviewTextInput" TextChanged="MonitorForm_Changed" DataObject.Pasting="Digits_Pasting" />
                   </StackPanel>
@@ -462,13 +556,13 @@
                   <TextBox x:Name="AdviceValueBox" Style="{StaticResource NumberBox}" Margin="0,0,10,0" AutomationProperties.Name="{loc:Tr Main_AdviceValueBox_Name}" />
                   <ComboBox x:Name="AdvicePresetBox" Width="180" Margin="0,0,10,0" AutomationProperties.Name="{loc:Tr Main_AdvicePresetBox_Name}" />
                   <StackPanel x:Name="AdviceGainsPanel" Orientation="Horizontal" Margin="0,0,10,0" Visibility="Collapsed">
-                    <TextBlock Text="R" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#FF6B6B" FontWeight="SemiBold" />
+                    <TextBlock Text="R" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#C22F26" FontWeight="SemiBold" />
                     <TextBox x:Name="AdviceRedBox" Style="{StaticResource NumberBox}" AutomationProperties.Name="{loc:Tr Main_AdviceRedBox_Name}"
                              PreviewTextInput="Digits_PreviewTextInput" DataObject.Pasting="Digits_Pasting" />
-                    <TextBlock Text="G" VerticalAlignment="Center" Margin="12,0,6,0" Foreground="#5BD37F" FontWeight="SemiBold" />
+                    <TextBlock Text="G" VerticalAlignment="Center" Margin="12,0,6,0" Foreground="#1E7A3C" FontWeight="SemiBold" />
                     <TextBox x:Name="AdviceGreenBox" Style="{StaticResource NumberBox}" AutomationProperties.Name="{loc:Tr Main_AdviceGreenBox_Name}"
                              PreviewTextInput="Digits_PreviewTextInput" DataObject.Pasting="Digits_Pasting" />
-                    <TextBlock Text="B" VerticalAlignment="Center" Margin="12,0,6,0" Foreground="#5AA2FF" FontWeight="SemiBold" />
+                    <TextBlock Text="B" VerticalAlignment="Center" Margin="12,0,6,0" Foreground="#0A66D8" FontWeight="SemiBold" />
                     <TextBox x:Name="AdviceBlueBox" Style="{StaticResource NumberBox}" AutomationProperties.Name="{loc:Tr Main_AdviceBlueBox_Name}"
                              PreviewTextInput="Digits_PreviewTextInput" DataObject.Pasting="Digits_Pasting" />
                   </StackPanel>
@@ -824,5 +918,6 @@
         </ScrollViewer>
       </Grid>
     </DockPanel>
+  </Grid>
   </Grid>
 </Window>

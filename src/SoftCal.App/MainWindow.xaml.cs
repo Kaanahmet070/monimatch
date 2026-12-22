@@ -83,6 +83,11 @@ public partial class MainWindow : Window
         // Back from Settings (e.g. after turning Night light off): look again.
         Activated += (_, _) =>
         {
+            if (AtHome)
+            {
+                return;
+            }
+
             if (_step == MonitorIndex && !Busy)
             {
                 RefreshPreflight();
@@ -98,12 +103,10 @@ public partial class MainWindow : Window
         // Step 2 opens with the camera used last time (a webcam, or the phone, which is then looked for again).
         RestoreCameraChoice();
 
-        // Step 1 reads the monitor (await): only once the window runs, so the reply comes back on the UI thread.
-        Loaded += (_, _) =>
-        {
-            OnEnter(MonitorIndex);
-            ShowPairUndo();
-        };
+        // The advanced tools read the monitor when they are opened (Expert_Click), not before.
+        ShowLanguages();
+        ShowHome(HomeStage.Prepare);
+        Loaded += (_, _) => ShowPairUndo();
     }
 
     /// <summary>The display measured last (its saved settings are the newest), else the one that is not the main
@@ -208,7 +211,13 @@ public partial class MainWindow : Window
             _refreshingMonitors = false;
         }
 
-        if (index < 0)
+        if (index < 0 && AtHome)
+        {
+            // Opening the advanced tools reads the new one.
+            ResetLaterSteps();
+            ShowStep(MonitorIndex);
+        }
+        else if (index < 0)
         {
             OnDisplayChosen();
         }
@@ -370,6 +379,7 @@ public partial class MainWindow : Window
             }
         }
 
+        HomeNavButton.IsEnabled = !busy;
         ReportNavButton.IsEnabled = !busy;
         CalibrationNavButton.IsEnabled = !busy;
         PhotoNavButton.IsEnabled = !busy;
@@ -644,7 +654,7 @@ public partial class MainWindow : Window
             RefreshMonitors();
         }
 
-        if (Simulated)
+        if (Simulated || AtHome)
         {
             return;
         }

@@ -48,11 +48,17 @@ public partial class MainWindow
 
     private void Pair_Click(object sender, RoutedEventArgs e)
     {
+        // After a result the button starts again; before one it cancels.
         if (_pair is not null)
         {
+            var ended = _pairEnded is not null;
             ClosePair();
-            ShowPairText(string.Empty, string.Empty);
-            return;
+            if (!ended)
+            {
+                ShowPairText(string.Empty, Loc.T("Eq_Cancelled"));
+                ShowHome(HomeStage.Prepare);
+                return;
+            }
         }
 
         if (Busy || PhotoBusyNow)
@@ -61,6 +67,7 @@ public partial class MainWindow
         }
 
         CloseLink();
+        ShowHome(HomeStage.Prepare);
         try
         {
             if (PairObstacle() is { } obstacle)
@@ -75,6 +82,7 @@ public partial class MainWindow
         catch (Exception ex) when (PairFailure(ex))
         {
             ClosePair();
+            ShowHome(HomeStage.Prepare);
             ShowPairText(Loc.F("Eq_CouldNotStart", ex.Message), string.Empty);
         }
     }
@@ -148,10 +156,9 @@ public partial class MainWindow
         var code = QrCode.Encode(pair.Url.AbsoluteUri);
         PairQrImage.Source = QrImage(code);
         PairQrImage.Width = PairQrImage.Height = code.Size * 6;
-        PairPanel.Visibility = Visibility.Visible;
-        PairButton.Content = Loc.T("Eq_Cancel");
+        ShowHome(HomeStage.Scan);
         PairUndoButton.Visibility = Visibility.Collapsed;
-        ShowPairText(Loc.T("Eq_Scan"), string.Empty);
+        ShowPairText(Loc.T("Eq_Scan"), _pairRamps.Count > 0 ? Loc.T("Eq_Paused") : string.Empty);
         _pairTimer = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, (_, _) => PairTick(), Dispatcher);
     }
 
@@ -173,6 +180,7 @@ public partial class MainWindow
         else if (DateTime.UtcNow - (pair.LastSeen ?? _pairStarted) > LinkIdle)
         {
             ClosePair();
+            ShowHome(HomeStage.Prepare);
             ShowPairText(Loc.T("Pl_Stopped"), string.Empty);
         }
     }
@@ -255,7 +263,7 @@ public partial class MainWindow
             {
                 var close = best <= 2 * PairMatch.Close;
                 (title, detail, tone) = (Loc.T(close ? "Eq_Done" : "Eq_DonePartly"),
-                    Loc.F("Eq_DoneText", PairMatchSession.Percent(first), PairMatchSession.Percent(best)), close ? "good" : "warn");
+                    Loc.F(close ? "Eq_DoneText" : "Eq_DonePartlyText", PairMatchSession.Percent(first), PairMatchSession.Percent(best)), close ? "good" : string.Empty);
             }
         }
         catch (Exception ex) when (PairFailure(ex))
@@ -271,8 +279,8 @@ public partial class MainWindow
 
         _pairEnded = DateTime.UtcNow;
         pair.Finish(title, detail, tone);
-        PairPanel.Visibility = Visibility.Collapsed;
-        PairButton.Content = Loc.T("Eq_Close");
+        ShowPairText(title, detail);
+        ShowHome(HomeStage.Done, tone);
         ShowPairUndo();
         Activate();
     }
@@ -346,6 +354,7 @@ public partial class MainWindow
         try
         {
             await UndoPairAsync();
+            ShowHome(HomeStage.Prepare);
             ShowPairText(Loc.T("Eq_Undone"), string.Empty);
         }
         catch (Exception ex) when (PairFailure(ex))
@@ -390,7 +399,6 @@ public partial class MainWindow
         _pairHold?.Dispose();
         _pairHold = null;
         PairPanel.Visibility = Visibility.Collapsed;
-        PairButton.Content = Loc.T("Eq_Start");
         ShowPairUndo();
     }
 

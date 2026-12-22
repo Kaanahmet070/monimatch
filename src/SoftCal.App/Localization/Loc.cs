@@ -19,7 +19,14 @@ internal static partial class Loc
     /// what an earlier version installed must still be found, and its phone app is still called SoftCal Camera.</summary>
     public const string ProductName = "Monimatch";
 
-    public static readonly IReadOnlyList<string> SupportedLanguages = ["tr", "en"];
+    public static readonly IReadOnlyList<string> SupportedLanguages = ["tr", "en", "de", "es"];
+
+    /// <summary>A language's own name for itself: "Türkçe", "Deutsch".</summary>
+    public static string NativeName(string language)
+    {
+        var culture = CultureInfo.GetCultureInfo(language);
+        return culture.TextInfo.ToUpper(culture.NativeName[0]) + culture.NativeName[1..];
+    }
 
     private static readonly ResourceManager Resources = new("SoftCal.App.Localization.Strings", typeof(Loc).Assembly);
 

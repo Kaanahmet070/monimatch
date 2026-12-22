@@ -3,6 +3,13 @@
 What changes in each version of Soft Color Calibrator (Windows) and SoftCal Camera (Android, iPhone and iPad). All the
 apps share one version number. The newest version comes first.
 
+## 0.3.0 (Monimatch, Windows 11)
+
+- Match two monitors through an iPhone's camera, live in Safari or with photos. One button takes the correction back.
+- A light home screen with three steps; the one-monitor tools of Soft Color Calibrator are under **Advanced tools**.
+- English, German, Spanish and Turkish, changed from the home screen.
+- An installer that needs no administrator, and whose uninstaller takes the corrections back.
+
 ## 0.1.1
 
 ### Soft Color Calibrator (Windows 11)

@@ -94,7 +94,7 @@ public sealed class PairMatchSessionTests : IDisposable
         await Send(SyntheticPair.Jpeg(SyntheticPair.Shoot(_session.Shown, 1, both: false)));
         var state = _session.Snapshot();
 
-        (state.Tone, state.Title).Should().Be(("bad", Loc.T("Eq_Unusable")));
+        (state.Tone, state.Title).Should().Be(("warn", Loc.T("Eq_Unusable")));
         state.Detail.Should().Be(Loc.T("En_Pm2"));
         _session.Result.Should().BeNull();
         _session.Shown.Should().OnlyContain(t => t == ScreenTint.None);

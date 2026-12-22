@@ -974,14 +974,13 @@
   <data name="En_Sm4" xml:space="preserve"><value>The phone's color data does not fit the screen's: the white cannot be matched.</value></data>
   <data name="En_Sm5" xml:space="preserve"><value>Its photos disagree about the mid-tones, so only its white is corrected.</value></data>
   <data name="Eq_Title" xml:space="preserve"><value>Same colors on both screens</value></data>
-  <data name="Eq_Lead" xml:space="preserve"><value>Show both screens to your iPhone's camera. SoftCal finds the color difference live, corrects it and checks again, then applies the correction to Windows. No monitor buttons to press; brightness may stay different; one button undoes it.</value></data>
+  <data name="Eq_Lead" xml:space="preserve"><value>Hold your phone up to both screens and SoftCal brings their colors closer. No monitor buttons to press, and you can undo it whenever you like.</value></data>
   <data name="Eq_Start" xml:space="preserve"><value>Match the colors</value></data>
   <data name="Eq_Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Eq_Close" xml:space="preserve"><value>Close</value></data>
   <data name="Eq_Undo" xml:space="preserve"><value>Undo the correction</value></data>
   <data name="Eq_Scan" xml:space="preserve"><value>Scan the code with the iPhone</value></data>
-  <data name="Eq_ScanText" xml:space="preserve"><value>Open the Camera app, point it at the code and tap the yellow link. The rest happens on the phone. If the page does not open, check that the phone is on the same Wi-Fi as this PC, and allow access if Windows asks.</value></data>
-  <data name="Eq_Ready" xml:space="preserve"><value>Photograph both screens together</value></data>
+  <data name="Eq_ScanText" xml:space="preserve"><value>On the iPhone open Camera, point it at the code and tap the link that appears. If the page does not open, check that both are on the same Wi-Fi. If Windows asks, allow access.</value></data>
+  <data name="Eq_Ready" xml:space="preserve"><value>Show both screens together</value></data>
   <data name="Eq_HowTo" xml:space="preserve"><value>Turn the lights off. Sit where you always sit, hold the phone sideways at eye level, and fit both screens into one photo.</value></data>
   <data name="Eq_Shoot" xml:space="preserve"><value>Take the photo</value></data>
   <data name="Eq_ShowCards" xml:space="preserve"><value>Show the cards on the screens</value></data>
@@ -989,17 +988,17 @@
   <data name="Eq_Applying" xml:space="preserve"><value>Applying the correction…</value></data>
   <data name="Eq_Again" xml:space="preserve"><value>Color difference {0}%: corrected, shoot again</value></data>
   <data name="Eq_AgainText" xml:space="preserve"><value>From the same place, both screens in one photo.</value></data>
-  <data name="Eq_Unusable" xml:space="preserve"><value>This photo did not work, shoot again</value></data>
-  <data name="Eq_PhotoLine" xml:space="preserve"><value>Measurement {0}: difference {1}%</value></data>
-  <data name="Eq_Done" xml:space="preserve"><value>Done: the colors match</value></data>
+  <data name="Eq_Unusable" xml:space="preserve"><value>I could not read this photo, shoot again</value></data>
+  <data name="Eq_PhotoLine" xml:space="preserve"><value>Measurement {0}: the camera sees {1}% difference</value></data>
+  <data name="Eq_Done" xml:space="preserve"><value>Done: the colors are now very close</value></data>
   <data name="Eq_DonePartly" xml:space="preserve"><value>Done: the colors are closer</value></data>
-  <data name="Eq_DoneText" xml:space="preserve"><value>For the camera the color difference went from {0}% to {1}%. The correction is on and stays after a restart.</value></data>
-  <data name="Eq_AlreadySame" xml:space="preserve"><value>The colors already match</value></data>
-  <data name="Eq_AlreadySameText" xml:space="preserve"><value>The difference is {0}%. Nothing was changed.</value></data>
-  <data name="Eq_NoBetter" xml:space="preserve"><value>The measurements did not bring the screens closer</value></data>
-  <data name="Eq_NoBetterText" xml:space="preserve"><value>Nothing was changed. Start again with the lights off, shooting from the same place every time.</value></data>
+  <data name="Eq_DoneText" xml:space="preserve"><value>The correction is on and stays after a restart. Your eyes may need a minute or two to get used to it. The difference the camera sees went from {0}% to {1}%.</value></data>
+  <data name="Eq_AlreadySame" xml:space="preserve"><value>The colors are already very close</value></data>
+  <data name="Eq_AlreadySameText" xml:space="preserve"><value>The camera sees only {0}% difference. Nothing was changed.</value></data>
+  <data name="Eq_NoBetter" xml:space="preserve"><value>No better result this time</value></data>
+  <data name="Eq_NoBetterText" xml:space="preserve"><value>Your screens are as they were. Turn the lights off, keep the phone in the same place and start again.</value></data>
   <data name="Eq_NotInstalled" xml:space="preserve"><value>The correction could not be applied</value></data>
-  <data name="Eq_NotLoaded" xml:space="preserve"><value>The graphics driver refused the curves.</value></data>
+  <data name="Eq_NotLoaded" xml:space="preserve"><value>The graphics card did not accept the correction, so it was taken back. Try once more from the start.</value></data>
   <data name="Eq_Undone" xml:space="preserve"><value>Undone: the colors are as before</value></data>
   <data name="Eq_CouldNotStart" xml:space="preserve"><value>It could not start: {0}</value></data>
   <data name="Eq_TwoScreens" xml:space="preserve"><value>This needs two screens connected, both in landscape.</value></data>
@@ -1011,7 +1010,7 @@
   <data name="En_Pm4" xml:space="preserve"><value>A reflection or a light falls on one of the screens: turn the lights off and shoot again.</value></data>
   <data name="En_Pm5" xml:space="preserve"><value>The photo is too dark or too uneven to compare the screens: hold the phone straight in front and shoot again.</value></data>
   <data name="Eq_Live" xml:space="preserve"><value>Scan live</value></data>
-  <data name="Eq_LiveWarning" xml:space="preserve"><value>The iPhone will say that this connection is not private. That is expected: the page comes from your own PC. Tap Show Details, then visit this website, and allow the camera.</value></data>
+  <data name="Eq_LiveWarning" xml:space="preserve"><value>The iPhone will now say that this connection is not private. That is expected: the page comes from your own PC, not from the internet. If you scanned the code from your own PC's screen, tap Show Details, then visit this website. The pictures stay on your PC.</value></data>
   <data name="Eq_LiveStart" xml:space="preserve"><value>Open the camera</value></data>
   <data name="Eq_LiveNoCamera" xml:space="preserve"><value>The camera could not be opened. Allow it when the iPhone asks, or use photos.</value></data>
   <data name="Eq_OrPhoto" xml:space="preserve"><value>Use photos instead</value></data>
@@ -1022,10 +1021,23 @@
   <data name="Eq_LiveOther" xml:space="preserve"><value>{0} is read</value></data>
   <data name="Eq_LiveOtherText" xml:space="preserve"><value>Now move to the other screen.</value></data>
   <data name="Eq_LiveStay" xml:space="preserve"><value>Stay on this screen</value></data>
-  <data name="Eq_LiveStayText" xml:space="preserve"><value>The screens turn yellowish for a moment: I am checking that the camera keeps its colors.</value></data>
+  <data name="Eq_LiveStayText" xml:space="preserve"><value>The screens turn yellowish for a few seconds. This is a test: do not move the phone.</value></data>
   <data name="Eq_LiveLight" xml:space="preserve"><value>The grays cannot be read</value></data>
   <data name="Eq_LiveLightText" xml:space="preserve"><value>Come closer or step back a little, and keep lamps and windows off the screens.</value></data>
-  <data name="Eq_LiveHold" xml:space="preserve"><value>Hold it steady.</value></data>
-  <data name="Eq_LiveFixing" xml:space="preserve"><value>Color difference {0}%: correcting</value></data>
+  <data name="Eq_LiveHold" xml:space="preserve"><value>Hold it steady. The screens may change color a few times; that is normal.</value></data>
+  <data name="Eq_LiveFixing" xml:space="preserve"><value>Bringing the colors closer (measured difference {0}%)</value></data>
   <data name="Main_About" xml:space="preserve"><value>Based on Soft Color Calibrator by Alexandre Willame. Free software, GPL-3.0; no warranty.</value></data>
+  <data name="Home_Advanced" xml:space="preserve"><value>Advanced tools</value></data>
+  <data name="Home_Back" xml:space="preserve"><value>Back to home</value></data>
+  <data name="Home_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Home_StepPrepare" xml:space="preserve"><value>Get ready</value></data>
+  <data name="Home_StepScan" xml:space="preserve"><value>Scan with iPhone</value></data>
+  <data name="Home_StepDone" xml:space="preserve"><value>Done</value></data>
+  <data name="Home_Again" xml:space="preserve"><value>Match again</value></data>
+  <data name="Home_ReadyLight" xml:space="preserve"><value>Turn the room lights off</value></data>
+  <data name="Home_ReadyWifi" xml:space="preserve"><value>Have your iPhone on the same Wi-Fi as this PC</value></data>
+  <data name="Home_ReadySeat" xml:space="preserve"><value>Sit where you always sit</value></data>
+  <data name="Eq_Paused" xml:space="preserve"><value>The earlier correction is paused for the measurement, so the colors have changed. If you cancel, it comes back.</value></data>
+  <data name="Eq_Cancelled" xml:space="preserve"><value>Cancelled. The screens are as they were before you started.</value></data>
+  <data name="Eq_DonePartlyText" xml:space="preserve"><value>The difference the camera sees went from {0}% to {1}%, and the correction is on. You can use it like this. To try again, turn the lights off and show both screens together.</value></data>
 </root>

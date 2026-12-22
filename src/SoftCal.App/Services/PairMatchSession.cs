@@ -314,7 +314,7 @@ public sealed class PairMatchSession : IPhotoLinkHost, IDisposable
 
                 if (step.Difference is not { } difference)
                 {
-                    _text = (Loc.T("Eq_Unusable"), string.Join(" ", step.Problems.Select(Loc.FromEnglish)), "bad");
+                    _text = (Loc.T("Eq_Unusable"), string.Join(" ", step.Problems.Select(Loc.FromEnglish)), "warn");
                 }
                 else
                 {
@@ -337,7 +337,7 @@ public sealed class PairMatchSession : IPhotoLinkHost, IDisposable
     {
         _run.Take(difference, shown, next);
         _text = _run.Over ? (Loc.T("Eq_Applying"), string.Empty, string.Empty)
-            : live ? (Loc.F("Eq_LiveFixing", Percent(difference)), string.Empty, "warn")
+            : live ? (Loc.F("Eq_LiveFixing", Percent(difference)), string.Empty, string.Empty)
             : (Loc.F("Eq_Again", Percent(difference)), Loc.T("Eq_AgainText"), "warn");
         return _run.Over;
     }

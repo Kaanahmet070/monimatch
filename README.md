@@ -7,6 +7,7 @@ their whites and grays together.** Free, for Windows 11. [Türkçe](#türkçe)
 
 - Nothing to install on the phone: scan a code, a page opens in Safari.
 - The photos go from the phone to your PC over your own network, and nowhere else.
+- The app speaks English, German, Spanish and Turkish.
 - One button takes the correction back. So does uninstalling.
 
 ## How it works

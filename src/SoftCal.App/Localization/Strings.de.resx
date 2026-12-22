@@ -1,0 +1,1043 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Main_AdvancedExpander_Header" xml:space="preserve"><value>Erweitert</value></data>
+  <data name="Main_ReportNavButton_Content" xml:space="preserve"><value>Vollständiger Bildschirmbericht</value></data>
+  <data name="Main_CalibrationNavButton_Content" xml:space="preserve"><value>Windows-Kalibrierungsdatei</value></data>
+  <data name="Main_SimulatedCheck_Content" xml:space="preserve"><value>Simulator</value></data>
+  <data name="Main_SimulatedCheck_ToolTip" xml:space="preserve"><value>Probier SoftCal mit einem gespielten Monitor und einer gespielten Kamera aus: Es wird nichts gemessen oder geändert.</value></data>
+  <data name="Main_StepList_Name" xml:space="preserve"><value>Schritte</value></data>
+  <data name="Main_YourMonitor" xml:space="preserve"><value>Dein Monitor</value></data>
+  <data name="Main_Camera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="Main_Measure" xml:space="preserve"><value>Messen</value></data>
+  <data name="Main_Result" xml:space="preserve"><value>Ergebnis</value></data>
+  <data name="Main_NextButton_Content" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Main_BackButton_Content" xml:space="preserve"><value>Zurück</value></data>
+  <data name="Main_TurnThisOffToMeasure" xml:space="preserve"><value>Zum Messen ausschalten</value></data>
+  <data name="Main_BlockerList_Name" xml:space="preserve"><value>Zum Messen ausschalten</value></data>
+  <data name="Main_YourMonitor2" xml:space="preserve"><value>Dein Monitor</value></data>
+  <data name="Main_ChooseTheDisplayAndThe" xml:space="preserve"><value>Wähle den Bildschirm und das Profil, dann vergleiche die Monitoreinstellungen mit seinem Menü.</value></data>
+  <data name="Main_FindingList_Name" xml:space="preserve"><value>Zuerst beheben</value></data>
+  <data name="Main_Display" xml:space="preserve"><value>Bildschirm</value></data>
+  <data name="Main_MonitorList_Name" xml:space="preserve"><value>Bildschirm</value></data>
+  <data name="Main_PanelType" xml:space="preserve"><value>Panel-Typ</value></data>
+  <data name="Main_AboutThePanelType" xml:space="preserve"><value>Über den Panel-Typ</value></data>
+  <data name="Main_TNPanelsChangeTheirPicture" xml:space="preserve"><value>Bei TN-Panels ändert sich das Bild, wenn du von oben oder unten schaust. So prüfst du es: Sieh dir ein dunkelgraues Bild an und beweg den Kopf auf und ab. Ein TN-Panel wird dabei viel heller oder dunkler oder ändert die Farbe (von unten kann es sogar invertiert wirken). IPS- und VA-Panels ändern sich kaum.</value></data>
+  <data name="Main_PanelLookupButton_Content" xml:space="preserve"><value>Nachschlagen</value></data>
+  <data name="Main_PanelLookupButton_Name" xml:space="preserve"><value>Panel-Typ nachschlagen</value></data>
+  <data name="Main_PanelLookupButton_ToolTip" xml:space="preserve"><value>Nicht sicher? Sucht in deinem Browser nach dem Modell dieses Monitors und seinem Panel-Typ.</value></data>
+  <data name="Main_TnPanelCheck_Content" xml:space="preserve"><value>TN-Panel</value></data>
+  <data name="Main_MatchItsWhiteTo" xml:space="preserve"><value>Weiß angleichen an</value></data>
+  <data name="Main_AboutMatchingTheWhite" xml:space="preserve"><value>Über das Angleichen von Weiß</value></data>
+  <data name="Main_FixesAColorCastIf" xml:space="preserve"><value>Behebt einen Farbstich. Wirkt dieser Monitor neben einem anderen Bildschirm, dem du vertraust, zu grün, rot oder blau, stellt SoftCal sein Rot, Grün und Blau so ein, dass sein Weiß wie dort aussieht. Die Kamera sieht beide Bildschirme, deshalb heben sich ihre eigenen Farbfehler auf. „Weiß nicht ändern“ lässt die Farben, wie sie sind.</value></data>
+  <data name="Main_ReferenceList_Name" xml:space="preserve"><value>Weiß angleichen an</value></data>
+  <data name="Main_Profile" xml:space="preserve"><value>Profil</value></data>
+  <data name="Main_AboutProfiles" xml:space="preserve"><value>Über Profile</value></data>
+  <data name="Main_AProfileIsASet" xml:space="preserve"><value>Ein Profil ist ein in SoftCal gespeicherter Satz von Monitoreinstellungen mit eigener Kalibrierung. Den meisten Monitoren reicht eines; leg weitere für verschiedene Zwecke an (Tag, Nacht, Spiele …). Beim Messen wird das hier gewählte Profil angepasst; es muss vorher zum Monitor passen.</value></data>
+  <data name="Main_ProfileBox_Name" xml:space="preserve"><value>Profil</value></data>
+  <data name="Main_NewProfileButton_Content" xml:space="preserve"><value>Neu …</value></data>
+  <data name="Main_NewProfileButton_ToolTip" xml:space="preserve"><value>Ein neues Profil aus den Monitoreinstellungen</value></data>
+  <data name="Main_RenameProfileButton_Content" xml:space="preserve"><value>Umbenennen …</value></data>
+  <data name="Main_DeleteProfileButton_Content" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Main_ApplyProfileButton_Name" xml:space="preserve"><value>Auf den Monitor laden</value></data>
+  <data name="Main_ApplyProfileButton_ToolTip" xml:space="preserve"><value>Überträgt die Einstellungen dieses Profils auf den Monitor (rechts): über DDC/CI, wo er antwortet, den Rest nennt SoftCal dir für sein Menü. Windows wechselt zur Kalibrierung des Profils. Fragt vorher.</value></data>
+  <data name="Main_LoadToTheMonitor" xml:space="preserve"><value>Auf den Monitor laden</value></data>
+  <data name="Main_OnTheMonitor" xml:space="preserve"><value>Am Monitor</value></data>
+  <data name="Main_AboutTheMonitorSSettings" xml:space="preserve"><value>Über die Monitoreinstellungen</value></data>
+  <data name="Main_WhatTheMonitorUsesNow" xml:space="preserve"><value>Was der Monitor gerade verwendet: über DDC/CI gelesen, wo er antwortet, den Rest aus seinem Menü eingetippt. Korrigiere jeden Wert, der nicht stimmt.</value></data>
+  <data name="Main_ReadDdcButton_Name" xml:space="preserve"><value>Vom Monitor lesen</value></data>
+  <data name="Main_ReadDdcButton_ToolTip" xml:space="preserve"><value>Liest Helligkeit, Kontrast und Rot, Grün, Blau vom Monitor (DDC/CI, nur lesen).</value></data>
+  <data name="Main_Read" xml:space="preserve"><value>Lesen</value></data>
+  <data name="Main_TestDdcButton_Name" xml:space="preserve"><value>DDC/CI testen</value></data>
+  <data name="Main_TestDdcButton_ToolTip" xml:space="preserve"><value>Prüft, ob SoftCal die Einstellungen dieses Monitors ändern kann: Seine Helligkeit ändert sich für 2 Sekunden und geht dann zurück. Achte auf den Bildschirm.</value></data>
+  <data name="Main_Test" xml:space="preserve"><value>Testen</value></data>
+  <data name="Main_SaveProfileButton_Name" xml:space="preserve"><value>Im Profil speichern</value></data>
+  <data name="Main_SaveProfileButton_ToolTip" xml:space="preserve"><value>Speichert die Monitoreinstellungen (diese Seite) im Profil links. Fragt vorher.</value></data>
+  <data name="Main_SaveToProfile" xml:space="preserve"><value>Im Profil speichern</value></data>
+  <data name="Main_Brightness" xml:space="preserve"><value>Helligkeit</value></data>
+  <data name="Main_ProfileBrightnessText_HelpText" xml:space="preserve"><value>Helligkeit im Profil</value></data>
+  <data name="Main_BrightnessBox_Name" xml:space="preserve"><value>Helligkeit</value></data>
+  <data name="Main_Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Main_ProfileContrastText_HelpText" xml:space="preserve"><value>Kontrast im Profil</value></data>
+  <data name="Main_ContrastBox_Name" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Main_ColorTemperature" xml:space="preserve"><value>Farbtemperatur</value></data>
+  <data name="Main_ProfilePresetText_HelpText" xml:space="preserve"><value>Farbtemperatur im Profil</value></data>
+  <data name="Main_PresetBox_Name" xml:space="preserve"><value>Farbtemperatur</value></data>
+  <data name="Main_PresetBox_ToolTip" xml:space="preserve"><value>Benutzer: Rot, Grün und Blau von Hand eingestellt. Eine Voreinstellung: 6500 K, Normal, Warm …</value></data>
+  <data name="Main_RedGreenBlue" xml:space="preserve"><value>Rot, Grün, Blau</value></data>
+  <data name="Main_ProfileGainsText_HelpText" xml:space="preserve"><value>Rot, Grün, Blau im Profil</value></data>
+  <data name="Main_RedGainBox_Name" xml:space="preserve"><value>Rot</value></data>
+  <data name="Main_GreenGainBox_Name" xml:space="preserve"><value>Grün</value></data>
+  <data name="Main_BlueGainBox_Name" xml:space="preserve"><value>Blau</value></data>
+  <data name="Main_GammaLabel_Text" xml:space="preserve"><value>Gamma</value></data>
+  <data name="Main_ProfileGammaText_HelpText" xml:space="preserve"><value>Gamma im Profil</value></data>
+  <data name="Main_GammaBox_Name" xml:space="preserve"><value>Aktuelle Gamma-Einstellung</value></data>
+  <data name="Main_GammaBox_ToolTip" xml:space="preserve"><value>Wie im Menü angezeigt, z. B. Gamma 3</value></data>
+  <data name="Main_BoostLabel_Text" xml:space="preserve"><value>Schattenaufhellung</value></data>
+  <data name="Main_ProfileBoostText_HelpText" xml:space="preserve"><value>Schattenaufhellung im Profil</value></data>
+  <data name="Main_BoostValueBox_Name" xml:space="preserve"><value>Wert der Schattenaufhellung</value></data>
+  <data name="Main_Calibration" xml:space="preserve"><value>Kalibrierung</value></data>
+  <data name="Main_AboutTheCalibration" xml:space="preserve"><value>Über die Kalibrierung</value></data>
+  <data name="Main_TheWindowsCalibrationMadeBy" xml:space="preserve"><value>Die Windows-Kalibrierung, die durch Messen mit einem Profil erstellt wurde (Erweitert › Windows-Kalibrierungsdatei). Beim Laden eines Profils wechselt Windows zu dessen Kalibrierung oder zu keiner.</value></data>
+  <data name="Main_ProfileCalibrationText_HelpText" xml:space="preserve"><value>Kalibrierung des Profils</value></data>
+  <data name="Main_MonitorCalibrationText_HelpText" xml:space="preserve"><value>Verwendete Kalibrierung</value></data>
+  <data name="Main_MoreSettingsIfYourMenu" xml:space="preserve"><value>Weitere Einstellungen (falls dein Menü sie hat)</value></data>
+  <data name="Main_HasGammaCheck_Content" xml:space="preserve"><value>Gamma-Einstellung</value></data>
+  <data name="Main_Choices" xml:space="preserve"><value>Auswahl</value></data>
+  <data name="Main_GammaPresetsBox_Name" xml:space="preserve"><value>Gamma-Auswahl</value></data>
+  <data name="Main_GammaPresetsBox_ToolTip" xml:space="preserve"><value>In Menüreihenfolge, durch Kommas getrennt: Gamma 1, Gamma 2, Gamma 3 …</value></data>
+  <data name="Main_ShadowBoost" xml:space="preserve"><value>Schattenaufhellung</value></data>
+  <data name="Main_BoostNameBox_Name" xml:space="preserve"><value>Name der Schattenaufhellung</value></data>
+  <data name="Main_BoostNameBox_ToolTip" xml:space="preserve"><value>Ihr Name im Menü, z. B. Black eQualizer oder Dark Boost; leer lassen, wenn es keine gibt</value></data>
+  <data name="Main_Highest" xml:space="preserve"><value>höchstens</value></data>
+  <data name="Main_BoostMaxBox_Name" xml:space="preserve"><value>Höchstwert der Schattenaufhellung</value></data>
+  <data name="Main_PlaceTheCamera" xml:space="preserve"><value>Kamera platzieren</value></data>
+  <data name="Main_RestTheCameraOnThe" xml:space="preserve"><value>Lehne die Kamera an den umrandeten Bereich des gemessenen Bildschirms.</value></data>
+  <data name="Main_PreviewImage_Name" xml:space="preserve"><value>Kamerabild</value></data>
+  <data name="Main_PreviewStatus_Text" xml:space="preserve"><value>Kamerabild wird gestartet …</value></data>
+  <data name="Main_UseWebcamRadio_Content" xml:space="preserve"><value>USB-Webcam</value></data>
+  <data name="Main_UseWebcamRadio_Name" xml:space="preserve"><value>Mit einer USB-Webcam messen</value></data>
+  <data name="Main_UsePhoneRadio_Content" xml:space="preserve"><value>Handy</value></data>
+  <data name="Main_UsePhoneRadio_Name" xml:space="preserve"><value>Mit einem Handy messen, auf dem SoftCal Camera läuft</value></data>
+  <data name="Main_CameraList_Name" xml:space="preserve"><value>Kamera</value></data>
+  <data name="Main_Phone" xml:space="preserve"><value>Handy</value></data>
+  <data name="Main_PhoneList_Name" xml:space="preserve"><value>Handy oder seine Adresse</value></data>
+  <data name="Main_PhoneList_ToolTip" xml:space="preserve"><value>Handys in diesem Netzwerk, auf denen SoftCal Camera läuft, oder die Adresse, die ein Handy anzeigt</value></data>
+  <data name="Main_CodeShownOnThePhone" xml:space="preserve"><value>Code auf dem Handy</value></data>
+  <data name="Main_PhoneConnectButton_Content" xml:space="preserve"><value>Verbinden</value></data>
+  <data name="Main_PhoneCodeBox_Name" xml:space="preserve"><value>Code auf dem Handy</value></data>
+  <data name="Main_PhoneDisconnectButton_Content" xml:space="preserve"><value>Trennen</value></data>
+  <data name="Main_HowToPlaceIt" xml:space="preserve"><value>So platzierst du sie</value></data>
+  <data name="Main_SlideABlackPaperTube" xml:space="preserve"><value>Schieb eine schwarze Papierröhre (8–10 cm) über die Webcam.</value></data>
+  <data name="Main_RestItFlatInsideThe" xml:space="preserve"><value>Leg sie flach in den umrandeten Bereich, den Punkt in den Kreis.</value></data>
+  <data name="Main_KeepTheRoomLightAs" xml:space="preserve"><value>Lass das Raumlicht bis zum Ende, wie es ist.</value></data>
+  <data name="Main_PhoneHowTo_ToolTip" xml:space="preserve"><value>Die Röhre ist kürzer, als das Objektiv scharfstellen kann: Die Bildschirmpixel verschwimmen ineinander, so wie es die Messung braucht.</value></data>
+  <data name="Main_PhoneTubeRun_Text" xml:space="preserve"><value>Kleb eine schwarze Papierröhre (etwa 4 cm) um die Hauptkamera des Handys.</value></data>
+  <data name="Main_RestItFlatInsideThe2" xml:space="preserve"><value>Leg sie flach in den umrandeten Bereich, das Handy abgestützt, den Punkt in den Kreis.</value></data>
+  <data name="Main_KeepSoftCalCameraOpenIn" xml:space="preserve"><value>Lass SoftCal Camera im Vordergrund geöffnet und das Raumlicht, wie es ist.</value></data>
+  <data name="Main_CameraReadyCheck_Content" xml:space="preserve"><value>Die Kamera ist an ihrem Platz</value></data>
+  <data name="Main_Measure2" xml:space="preserve"><value>Messen</value></data>
+  <data name="Main_About23MinutesSoftCal" xml:space="preserve"><value>Etwa 2–3 Minuten. SoftCal fragt hier nach, wenn etwas geändert werden muss.</value></data>
+  <data name="Main_DdcApplyCheck_Content" xml:space="preserve"><value>SoftCal darf die Monitoreinstellungen ändern</value></data>
+  <data name="Main_DdcApplyCheck_ToolTip" xml:space="preserve"><value>Helligkeit, Kontrast und Rot, Grün, Blau über DDC/CI, wenn der Monitor es zulässt. Sonst bittet SoftCal dich, sie in seinem Menü zu ändern.</value></data>
+  <data name="Main_AdviceStartButton_Content" xml:space="preserve"><value>Starten</value></data>
+  <data name="Main_AdviceCancelButton_Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Main_AdviceCameraImage_Name" xml:space="preserve"><value>Kamerabild</value></data>
+  <data name="Main_AdviceValueLabel_Text" xml:space="preserve"><value>Jetzt eingestellter Wert:</value></data>
+  <data name="Main_AdviceValueBox_Name" xml:space="preserve"><value>Jetzt eingestellter Wert</value></data>
+  <data name="Main_AdvicePresetBox_Name" xml:space="preserve"><value>Jetzt eingestellte Voreinstellung</value></data>
+  <data name="Main_AdviceRedBox_Name" xml:space="preserve"><value>Jetzt eingestelltes Rot</value></data>
+  <data name="Main_AdviceGreenBox_Name" xml:space="preserve"><value>Jetzt eingestelltes Grün</value></data>
+  <data name="Main_AdviceBlueBox_Name" xml:space="preserve"><value>Jetzt eingestelltes Blau</value></data>
+  <data name="Main_AdviceDoneButton_Content" xml:space="preserve"><value>Fertig</value></data>
+  <data name="Main_AdviceSetForMeButton_Content" xml:space="preserve"><value>Für mich einstellen</value></data>
+  <data name="Main_AdviceStopButton_Content" xml:space="preserve"><value>Stopp</value></data>
+  <data name="Main_DetailsExpander_Header" xml:space="preserve"><value>Details</value></data>
+  <data name="Main_MeterText_Name" xml:space="preserve"><value>Letzte Messwerte</value></data>
+  <data name="Main_AdviceLog_Name" xml:space="preserve"><value>Messprotokoll</value></data>
+  <data name="Main_Result2" xml:space="preserve"><value>Ergebnis</value></data>
+  <data name="Main_ResultMeasuredText_Name" xml:space="preserve"><value>So wurde dieses Ergebnis gemessen</value></data>
+  <data name="Main_SETTING" xml:space="preserve"><value>EINSTELLUNG</value></data>
+  <data name="Main_BEFORE" xml:space="preserve"><value>VORHER</value></data>
+  <data name="Main_AFTER" xml:space="preserve"><value>NACHHER</value></data>
+  <data name="Main_ResultRows_Name" xml:space="preserve"><value>Einstellungen vorher und nachher</value></data>
+  <data name="Main_WhatTheseSettingsCannotFix" xml:space="preserve"><value>Was diese Einstellungen nicht beheben</value></data>
+  <data name="Main_ResultAgainButton_Content" xml:space="preserve"><value>Erneut messen</value></data>
+  <data name="Main_FullDisplayReport" xml:space="preserve"><value>Vollständiger Bildschirmbericht</value></data>
+  <data name="Main_About3MinutesToneCurve" xml:space="preserve"><value>Etwa 3 Minuten: Tonkurve, Graubalance, Schatten und Lichter. Für die Monitoreinstellungen nicht nötig.</value></data>
+  <data name="Main_StartButton_Content" xml:space="preserve"><value>Messen</value></data>
+  <data name="Main_CancelButton_Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Main_OpenReportButton_Content" xml:space="preserve"><value>Ganzen Bericht öffnen</value></data>
+  <data name="Main_ShowReportFolder" xml:space="preserve"><value>Berichtsordner anzeigen</value></data>
+  <data name="Main_ReportTitle_Text" xml:space="preserve"><value>Noch kein Bericht.</value></data>
+  <data name="Main_ToneCurveLightForEach" xml:space="preserve"><value>Tonkurve: Licht je Stufe, von Schwarz (links) bis Weiß (rechts)</value></data>
+  <data name="Main_ThisReport" xml:space="preserve"><value>dieser Bericht</value></data>
+  <data name="Main_EarlierReport" xml:space="preserve"><value>früherer Bericht</value></data>
+  <data name="Main_Gamma22" xml:space="preserve"><value>Gamma 2,2</value></data>
+  <data name="Main_ToneCanvas_Name" xml:space="preserve"><value>Tonkurve: Messpunkte im Vergleich zu Gamma 2,2</value></data>
+  <data name="Main_ReportFindings_Name" xml:space="preserve"><value>Befunde des Berichts</value></data>
+  <data name="Main_CompareWith" xml:space="preserve"><value>Vergleichen mit</value></data>
+  <data name="Main_CompareList_Name" xml:space="preserve"><value>Früherer Bericht zum Vergleich</value></data>
+  <data name="Main_ComparisonTable_Name" xml:space="preserve"><value>Vergleich vorher und nachher</value></data>
+  <data name="Main_EarlierReport2" xml:space="preserve"><value>Früherer Bericht</value></data>
+  <data name="Main_ThisReport2" xml:space="preserve"><value>Dieser Bericht</value></data>
+  <data name="Main_MeasurementLog" xml:space="preserve"><value>Messprotokoll</value></data>
+  <data name="Main_LogBox_Name" xml:space="preserve"><value>Messprotokoll des Berichts</value></data>
+  <data name="Main_WindowsCalibrationFile" xml:space="preserve"><value>Windows-Kalibrierungsdatei</value></data>
+  <data name="Main_OptionalCorrectionCurvesTheGraphics" xml:space="preserve"><value>Optional: Korrekturkurven, die die Grafikkarte auf alles auf dem Bildschirm anwendet.</value></data>
+  <data name="Main_Tone" xml:space="preserve"><value>Tonwert</value></data>
+  <data name="Main_ToneTargetBox_Name" xml:space="preserve"><value>Tonwertziel</value></data>
+  <data name="Main_Gamma22Recommended" xml:space="preserve"><value>Gamma 2,2 (empfohlen)</value></data>
+  <data name="Main_SRGBCurveLighterNearBlack" xml:space="preserve"><value>sRGB-Kurve (heller nahe Schwarz)</value></data>
+  <data name="Main_KeepTheDisplaySOwn" xml:space="preserve"><value>Eigenen Tonwert des Bildschirms behalten</value></data>
+  <data name="Main_NeutralGraysCheck_Content" xml:space="preserve"><value>Grautöne neutral machen</value></data>
+  <data name="Main_NeutralGraysCheck_ToolTip" xml:space="preserve"><value>Korrigiert jeden Farbkanal, damit Grau keinen Farbstich hat. Ohne Häkchen wird nur der Tonwert korrigiert.</value></data>
+  <data name="Main_RefineCheck_Content" xml:space="preserve"><value>Zweiter Durchgang</value></data>
+  <data name="Main_RefineCheck_ToolTip" xml:space="preserve"><value>Misst mit den Kurven noch einmal und verfeinert sie: genauer, etwa 2 Minuten länger.</value></data>
+  <data name="Main_RemeasureCheck_Content" xml:space="preserve"><value>Vorher neu messen</value></data>
+  <data name="Main_CalibrateStartButton_Content" xml:space="preserve"><value>Erstellen</value></data>
+  <data name="Main_CalibrateStartButton_ToolTip" xml:space="preserve"><value>Misst den Bildschirm mit Testkurven (2–3 Minuten); danach werden die Kurven der Grafikkarte zurückgesetzt</value></data>
+  <data name="Main_CalibrateCancelButton_Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Main_InstallButton_Content" xml:space="preserve"><value>Installieren …</value></data>
+  <data name="Main_InstallButton_ToolTip" xml:space="preserve"><value>Lässt Windows die Kurven verwenden (ohne Administratorabfrage)</value></data>
+  <data name="Main_DiscardButton_Content" xml:space="preserve"><value>Verwerfen</value></data>
+  <data name="Main_CheckCalibrationButton_Content" xml:space="preserve"><value>Prüfen</value></data>
+  <data name="Main_CheckCalibrationButton_ToolTip" xml:space="preserve"><value>Vergleicht die Kurven in der Grafikkarte mit denen des installierten Profils (sofort, ohne Kamera)</value></data>
+  <data name="Main_VerifyButton_Content" xml:space="preserve"><value>Nachmessen</value></data>
+  <data name="Main_VerifyButton_ToolTip" xml:space="preserve"><value>Misst den Bildschirm mit eingeschalteter installierter Kalibrierung (etwa 1,5 Minuten, Kamera an ihrem Platz)</value></data>
+  <data name="Main_RevertButton_Content" xml:space="preserve"><value>Entfernen …</value></data>
+  <data name="Main_RevertButton_ToolTip" xml:space="preserve"><value>Entfernt die installierte Kalibrierung und stellt alles wieder wie vorher her</value></data>
+  <data name="Main_RestoreLoaderCheck_Content" xml:space="preserve"><value>Beim Entfernen auch den Windows-Lader wiederherstellen</value></data>
+  <data name="Main_RestoreLoaderCheck_ToolTip" xml:space="preserve"><value>Setzt „Windows-Bildschirmkalibrierung verwenden“ wieder so wie vor dieser Kalibrierung (Administratorabfrage).</value></data>
+  <data name="Main_CalibrationTable_Name" xml:space="preserve"><value>Kalibrierung vorher und nachher</value></data>
+  <data name="Main_CalibrationBeforeColumn_Header" xml:space="preserve"><value>Jetzt (ohne Kurven)</value></data>
+  <data name="Main_CalibrationAfterColumn_Header" xml:space="preserve"><value>Mit den Kurven</value></data>
+  <data name="Main_CalibrateLog_Name" xml:space="preserve"><value>Kalibrierungsprotokoll</value></data>
+  <data name="ConfirmDlg_Changes_Name" xml:space="preserve"><value>Was sich ändert</value></data>
+  <data name="ConfirmDlg_CancelButton_Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="ProfileNameDlg_Profile" xml:space="preserve"><value>Profil</value></data>
+  <data name="ProfileNameDlg_Heading_Text" xml:space="preserve"><value>Neues Profil</value></data>
+  <data name="ProfileNameDlg_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="ProfileNameDlg_NameBox_Name" xml:space="preserve"><value>Profilname</value></data>
+  <data name="ProfileNameDlg_OkButton_Content" xml:space="preserve"><value>Erstellen</value></data>
+  <data name="ProfileNameDlg_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Code_MainDisplaySuffix" xml:space="preserve"><value> (Hauptbildschirm)</value></data>
+  <data name="Code_CloseWhileBusy" xml:space="preserve"><value>SoftCal misst gerade oder ändert Einstellungen. Stoppen und schließen? Vorher wird alles Geänderte zurückgesetzt.</value></data>
+  <data name="Code_ProfileNotSaved" xml:space="preserve"><value>Die Einstellungen des vorherigen Bildschirms konnten nicht gespeichert werden: {0}</value></data>
+  <data name="Code_TheReferenceScreen" xml:space="preserve"><value>der Referenzbildschirm</value></data>
+  <data name="Code_SimulatorReferenceScreen" xml:space="preserve"><value>Referenzbildschirm des Simulators</value></data>
+  <data name="Code_DontChangeWhite" xml:space="preserve"><value>Weiß nicht ändern</value></data>
+  <data name="Code_ChooseDisplay" xml:space="preserve"><value>Wähle einen Bildschirm.</value></data>
+  <data name="Code_FixAboveFirst" xml:space="preserve"><value>Behebe zuerst, was oben steht.</value></data>
+  <data name="Code_ProfileDiffers" xml:space="preserve"><value>{0} weicht vom Monitor ab: Lade es zuerst oder speichere darin.</value></data>
+  <data name="Code_TurnOffAboveFirst" xml:space="preserve"><value>Schalte zuerst aus, was oben steht.</value></data>
+  <data name="Code_ConnectPhoneFirst" xml:space="preserve"><value>Verbinde zuerst das Handy: Öffne darauf SoftCal Camera und tippe den angezeigten Code ein.</value></data>
+  <data name="Code_NoUsbCamera" xml:space="preserve"><value>Keine USB-Kamera gefunden (virtuelle Kameras werden nicht genutzt). Du kannst stattdessen ein Handy verwenden.</value></data>
+  <data name="Code_PlaceCameraThenTick" xml:space="preserve"><value>Platziere die Kamera und hake dann „Die Kamera ist an ihrem Platz“ an.</value></data>
+  <data name="Code_ClickStart" xml:space="preserve"><value>Klick zum Messen auf „Starten“.</value></data>
+  <data name="Code_SimulatorAnyValues" xml:space="preserve"><value>Simulator: Tippe beliebige Werte ein.</value></data>
+  <data name="Code_RunsInsideAnotherApp" xml:space="preserve"><value>Diese Kopie läuft in einer anderen App ({0}): Messen geht, eine Kalibrierung installieren nicht. Starte SoftCal über den Explorer oder das Startmenü.</value></data>
+  <data name="Code_CouldNotOpenStartMenu" xml:space="preserve"><value>Konnte nicht geöffnet werden ({0}). Öffne es stattdessen über das Startmenü.</value></data>
+  <data name="Code_PlaceCameraFirst" xml:space="preserve"><value>Platziere zuerst die Kamera (Schritt 2) und komm dann hierher zurück.</value></data>
+  <data name="Code_MeasuringAbout3" xml:space="preserve"><value>Messung läuft … (etwa 3 Minuten)</value></data>
+  <data name="Code_CancelledRestored" xml:space="preserve"><value>Abgebrochen. Alles Geänderte wurde wiederhergestellt.</value></data>
+  <data name="Code_Stopped" xml:space="preserve"><value>Gestoppt: {0}</value></data>
+  <data name="Code_StoppedUnexpected" xml:space="preserve"><value>Durch einen unerwarteten Fehler gestoppt: {0}: {1}</value></data>
+  <data name="Code_DetailsGuardian" xml:space="preserve"><value>Details: {0}{1}Alles Geänderte wird vom Wächter wiederhergestellt.{1}</value></data>
+  <data name="Code_CouldNotOpen" xml:space="preserve"><value>Konnte nicht geöffnet werden: {0}</value></data>
+  <data name="Code_NewProfile" xml:space="preserve"><value>Neues Profil</value></data>
+  <data name="Code_NewProfileExplanation" xml:space="preserve"><value>Es beginnt mit den aktuellen Monitoreinstellungen.</value></data>
+  <data name="Code_RenameProfile" xml:space="preserve"><value>Profil umbenennen</value></data>
+  <data name="Code_RenameProfileExplanation" xml:space="preserve"><value>Frühere Messungen behalten den alten Namen.</value></data>
+  <data name="Code_DdcWatch" xml:space="preserve"><value>Achte auf den Monitor: Seine Helligkeit ändert sich für 2 Sekunden …</value></data>
+  <data name="Code_DdcAskDarker" xml:space="preserve"><value>Wurde der Monitor für 2 Sekunden dunkler und dann wieder wie vorher?</value></data>
+  <data name="Code_DdcAskBrighter" xml:space="preserve"><value>Wurde der Monitor für 2 Sekunden heller und dann wieder wie vorher?</value></data>
+  <data name="Code_DdcTestTitle" xml:space="preserve"><value>DDC/CI testen</value></data>
+  <data name="Code_DdcTestFailed" xml:space="preserve"><value>Test fehlgeschlagen.</value></data>
+  <data name="Code_DdcTestStopped" xml:space="preserve"><value>Der DDC/CI-Test wurde abgebrochen: {0}</value></data>
+  <data name="Code_DdcByHand" xml:space="preserve"><value>SoftCal funktioniert trotzdem: Es nennt dir jeden Wert, den du im Monitormenü einstellen sollst.</value></data>
+  <data name="Code_DdcWorksShort" xml:space="preserve"><value>DDC/CI funktioniert.</value></data>
+  <data name="Code_DdcWorks" xml:space="preserve"><value>DDC/CI funktioniert: SoftCal kann diesen Monitor selbst einstellen.</value></data>
+  <data name="Code_DdcNoVisibleShort" xml:space="preserve"><value>DDC/CI: keine sichtbare Änderung.</value></data>
+  <data name="Code_DdcNoVisible" xml:space="preserve"><value>Der Monitor hat die neue Helligkeit angenommen, aber das Bild hat sich nicht geändert. Ein Bildmodus kann sie sperren (sRGB, ECO, Lichtsensor): Wähle den Modus „Standard“ oder „Benutzer“ und teste noch einmal.</value></data>
+  <data name="Code_DdcNoAnswer" xml:space="preserve"><value>Der Monitor hat nicht über DDC/CI geantwortet. Schalte DDC/CI in seinem Menü ein (oft unter Setup oder System) und teste noch einmal. Manche Docks, Adapter und KVM-Switches leiten es nicht weiter: Versuch es mit einem direkten Kabel.</value></data>
+  <data name="Code_DdcNoBrightnessShort" xml:space="preserve"><value>DDC/CI: keine Helligkeitsregelung.</value></data>
+  <data name="Code_DdcNoBrightness" xml:space="preserve"><value>Der Monitor antwortet über DDC/CI, meldet aber seine Helligkeit nicht.</value></data>
+  <data name="Code_DdcRefusedShort" xml:space="preserve"><value>DDC/CI: Änderung abgelehnt.</value></data>
+  <data name="Code_DdcRefused" xml:space="preserve"><value>Der Monitor hat die neue Helligkeit abgelehnt. Ein Bildmodus kann sie sperren (sRGB, ECO, Lichtsensor): Wähle den Modus „Standard“ oder „Benutzer“ und teste noch einmal.</value></data>
+  <data name="Code_DdcNotPutBackShort" xml:space="preserve"><value>DDC/CI: nicht zurückgesetzt.</value></data>
+  <data name="Code_DdcNotPutBack" xml:space="preserve"><value>SoftCal konnte die Helligkeit nicht zurücksetzen: Stell sie im Monitormenü ein. SoftCal versucht es beim Schließen noch einmal.</value></data>
+  <data name="Code_SecondScreenNeeded" xml:space="preserve"><value>Schließ einen zweiten Bildschirm an: Das Fenster von SoftCal wandert dorthin, während die Kamera auf diesem liegt.</value></data>
+  <data name="Code_CamerasNotListed" xml:space="preserve"><value>Die Kameras konnten nicht aufgelistet werden: {0}</value></data>
+  <data name="Code_SimulatorNoCamera" xml:space="preserve"><value>Simulator: Es gibt keine Kamera anzuzeigen.</value></data>
+  <data name="Code_ConnectPhoneToSee" xml:space="preserve"><value>Verbinde das Handy (rechts), um sein Kamerabild zu sehen.</value></data>
+  <data name="Code_ChooseDisplayFirst" xml:space="preserve"><value>Wähle zuerst einen Bildschirm.</value></data>
+  <data name="Code_CameraViewClosed" xml:space="preserve"><value>Kamerabild geschlossen.</value></data>
+  <data name="Code_CameraViewStopped" xml:space="preserve"><value>Das Kamerabild wurde beendet: {0}</value></data>
+  <data name="Code_SomethingWentWrong" xml:space="preserve"><value>Etwas ist schiefgegangen: {0}{1}{1}Die Details stehen in {2}.</value></data>
+  <data name="Code_PresetUser" xml:space="preserve"><value>Benutzer (R, G, B von Hand)</value></data>
+  <data name="Code_PresetPreset" xml:space="preserve"><value>Eine Voreinstellung (6500 K, Warm …)</value></data>
+  <data name="Code_PresetNotSure" xml:space="preserve"><value>Nicht sicher</value></data>
+  <data name="Code_SavedSettingsUnreadable" xml:space="preserve"><value>Gespeicherte Einstellungen nicht lesbar: {0}</value></data>
+  <data name="Code_NotMade" xml:space="preserve"><value>Nicht erstellt: {0}</value></data>
+  <data name="Code_NotRenamed" xml:space="preserve"><value>Nicht umbenannt: {0}</value></data>
+  <data name="Code_NotUndone" xml:space="preserve"><value>Nicht rückgängig gemacht: {0}</value></data>
+  <data name="Code_LoadingStopped" xml:space="preserve"><value>Laden abgebrochen: {0}</value></data>
+  <data name="Code_ProfilesUnreadable" xml:space="preserve"><value>Profile nicht lesbar: {0}</value></data>
+  <data name="Code_NotSaved" xml:space="preserve"><value>Nicht gespeichert: {0}</value></data>
+  <data name="Code_NotDeleted" xml:space="preserve"><value>Nicht gelöscht: {0}</value></data>
+  <data name="Code_NotDeletedCalibration" xml:space="preserve"><value>Nicht gelöscht: Entferne zuerst seine Kalibrierung (Erweitert › Windows-Kalibrierungsdatei).</value></data>
+  <data name="Code_EnterValue" xml:space="preserve"><value>Gib ein, was das Monitormenü hier anzeigt: {0}.</value></data>
+  <data name="Code_WholeNumber" xml:space="preserve"><value>{0} muss eine ganze Zahl von 0 bis {1} sein.</value></data>
+  <data name="Field_Brightness" xml:space="preserve"><value>Helligkeit</value></data>
+  <data name="Field_Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Field_Red" xml:space="preserve"><value>Rot</value></data>
+  <data name="Field_Green" xml:space="preserve"><value>Grün</value></data>
+  <data name="Field_Blue" xml:space="preserve"><value>Blau</value></data>
+  <data name="Field_BoostMax" xml:space="preserve"><value>Höchstwert der Schattenaufhellung</value></data>
+  <data name="Field_BoostValue" xml:space="preserve"><value>Wert der Schattenaufhellung</value></data>
+  <data name="Code_GiveBoostName" xml:space="preserve"><value>Gib den Namen der Schattenaufhellung so ein, wie das Menü ihn anzeigt (Weitere Einstellungen).</value></data>
+  <data name="Code_TypeIt" xml:space="preserve"><value>Eintippen</value></data>
+  <data name="Code_TypeItAsMenu" xml:space="preserve"><value>Tippe es so ein, wie das Monitormenü es anzeigt.</value></data>
+  <data name="Code_ReadMark" xml:space="preserve"><value>✓ Gelesen</value></data>
+  <data name="Code_ReadFromMonitor" xml:space="preserve"><value>Vom Monitor gelesen</value></data>
+  <data name="Code_NotReadableType" xml:space="preserve"><value>Über DDC/CI nicht lesbar: Tippe es so ein, wie das Monitormenü es anzeigt.</value></data>
+  <data name="Code_CheckIt" xml:space="preserve"><value>Prüfen</value></data>
+  <data name="Code_NotReadableCheck" xml:space="preserve"><value>Über DDC/CI nicht lesbar: Vergleiche es mit dem Monitormenü.</value></data>
+  <data name="Code_ChooseIt" xml:space="preserve"><value>Auswählen</value></data>
+  <data name="Code_AsMenuShows" xml:space="preserve"><value>Wie im Monitormenü angezeigt</value></data>
+  <data name="Code_ReadAt" xml:space="preserve"><value>Gelesen um {0}</value></data>
+  <data name="Code_NoAnswerType" xml:space="preserve"><value>Keine Antwort: Tippe die Werte aus seinem Menü ein.</value></data>
+  <data name="Code_Reading" xml:space="preserve"><value>Wird gelesen …</value></data>
+  <data name="Code_ReadingFailed" xml:space="preserve"><value>Lesen fehlgeschlagen: {0}</value></data>
+  <data name="Code_NoEdid" xml:space="preserve"><value>Kein EDID: Für diesen Bildschirm können keine Profile gespeichert werden.</value></data>
+  <data name="Code_ProfileEmpty" xml:space="preserve"><value>{0} hat noch keine Einstellungen: „Im Profil speichern“ übernimmt die des Monitors.</value></data>
+  <data name="Code_ProfileOnMonitor" xml:space="preserve"><value>✓ {0} ist auf dem Monitor.</value></data>
+  <data name="Code_Undo" xml:space="preserve"><value>Rückgängig</value></data>
+  <data name="Code_UndoToolTip" xml:space="preserve"><value>Stellt die Profileinstellungen von vor dem Speichern wieder her.</value></data>
+  <data name="Code_None" xml:space="preserve"><value>Keine</value></data>
+  <data name="Code_MadeOn" xml:space="preserve"><value>Erstellt {0}</value></data>
+  <data name="Code_FileMissing" xml:space="preserve"><value>Datei fehlt</value></data>
+  <data name="Code_NoBrowser" xml:space="preserve"><value>Es konnte kein Browser geöffnet werden ({0}). Such im Web nach: {1}</value></data>
+  <data name="Code_DeleteProfileTitle" xml:space="preserve"><value>Profil löschen</value></data>
+  <data name="Code_DeleteProfileQuestion" xml:space="preserve"><value>Profil {0} löschen?</value></data>
+  <data name="Code_MonitorKeepsSettings" xml:space="preserve"><value>Der Monitor behält seine aktuellen Einstellungen.</value></data>
+  <data name="Code_CalibrationRemovedToo" xml:space="preserve"><value>Auch seine gerade verwendete Kalibrierung wird entfernt.</value></data>
+  <data name="Code_SaveToProfileQuestion" xml:space="preserve"><value>Monitoreinstellungen in {0} speichern?</value></data>
+  <data name="Code_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Code_ProfileNoSettings" xml:space="preserve"><value>{0} hat noch keine Einstellungen.</value></data>
+  <data name="Code_OldCalibrationWarning" xml:space="preserve"><value>Seine Kalibrierung wurde mit den alten Einstellungen erstellt: Miss danach erneut, um sie zu aktualisieren.</value></data>
+  <data name="Code_Saved" xml:space="preserve"><value>Gespeichert.</value></data>
+  <data name="Code_SavedMeasureAgain" xml:space="preserve"><value>Gespeichert. Miss erneut, um seine Kalibrierung zu aktualisieren.</value></data>
+  <data name="Code_SettingsWillBeLost" xml:space="preserve"><value>Die Monitoreinstellungen stehen in keinem Profil: Sie gehen verloren („Neu …“ sichert sie vorher in einem Profil).</value></data>
+  <data name="Code_LoadQuestion" xml:space="preserve"><value>{0} auf den Monitor laden?</value></data>
+  <data name="Code_Load" xml:space="preserve"><value>Laden</value></data>
+  <data name="Code_Loaded" xml:space="preserve"><value>Geladen.</value></data>
+  <data name="Code_Loading" xml:space="preserve"><value>Wird geladen …</value></data>
+  <data name="En_NightLightFix" xml:space="preserve"><value>Zum Messen ausschalten (Einstellungen › System › Anzeige).</value></data>
+  <data name="En_OpenNightLight" xml:space="preserve"><value>Nachtmodus-Einstellungen öffnen</value></data>
+  <data name="En_NightLightOn" xml:space="preserve"><value>Der Nachtmodus ist an: Er färbt den Bildschirm.</value></data>
+  <data name="En_NightLightUnreadable" xml:space="preserve"><value>Der Status des Nachtmodus konnte nicht gelesen werden.</value></data>
+  <data name="En_CheckOff" xml:space="preserve"><value>Prüfe, ob er aus ist.</value></data>
+  <data name="En_NightLightScheduled" xml:space="preserve"><value>Der Nachtmodus ist geplant und kann sich beim Messen einschalten.</value></data>
+  <data name="En_TurnScheduleOff" xml:space="preserve"><value>Schalte seinen Zeitplan vorerst aus.</value></data>
+  <data name="En_ColorFilterOn" xml:space="preserve"><value>Der Farbfilter „{0}“ ist an.</value></data>
+  <data name="En_Accessibility" xml:space="preserve"><value>Barrierefreiheit</value></data>
+  <data name="En_Grayscale" xml:space="preserve"><value>Graustufen</value></data>
+  <data name="En_Inverted" xml:space="preserve"><value>Invertiert</value></data>
+  <data name="En_GrayscaleInverted" xml:space="preserve"><value>Graustufen invertiert</value></data>
+  <data name="En_Deuteranopia" xml:space="preserve"><value>Rot-Grün (Deuteranopie)</value></data>
+  <data name="En_Protanopia" xml:space="preserve"><value>Rot-Grün (Protanopie)</value></data>
+  <data name="En_Tritanopia" xml:space="preserve"><value>Blau-Gelb (Tritanopie)</value></data>
+  <data name="En_TurnOffWinCtrlC" xml:space="preserve"><value>Schalte ihn aus (Win+Strg+C).</value></data>
+  <data name="En_OpenColorFilters" xml:space="preserve"><value>Farbfilter-Einstellungen öffnen</value></data>
+  <data name="En_HdrOn" xml:space="preserve"><value>HDR ist an.</value></data>
+  <data name="En_SoftCalCanSwitchOff" xml:space="preserve"><value>SoftCal kann es während der Messung ausschalten.</value></data>
+  <data name="En_AcmOn" xml:space="preserve"><value>Die automatische Farbverwaltung ist an (sie ignoriert „vcgt“-Kalibrierungskurven).</value></data>
+  <data name="En_NotFullRange" xml:space="preserve"><value>Die Grafikkarte sendet kein RGB im vollen Bereich ({0}): Schatten und Lichter werden abgeschnitten.</value></data>
+  <data name="En_SetFullRange" xml:space="preserve"><value>Stell den dynamischen Ausgabebereich auf „Voll“ (NVIDIA-Systemsteuerung › Auflösung ändern).</value></data>
+  <data name="En_NoLoaderSupport" xml:space="preserve"><value>Windows meldet hier keine Unterstützung für das Laden von Kalibrierungskurven.</value></data>
+  <data name="En_OwnLoader" xml:space="preserve"><value>Das übernimmt der eigene Lader von SoftCal.</value></data>
+  <data name="En_CurveLoaded" xml:space="preserve"><value>Auf diesem Bildschirm ist eine Kalibrierungskurve geladen.</value></data>
+  <data name="En_CurveLinearWhileMeasuring" xml:space="preserve"><value>Sie wird beim Messen auf linear gesetzt und danach wiederhergestellt.</value></data>
+  <data name="En_EnergySaver" xml:space="preserve"><value>Der Energiesparmodus ist an und dimmt den Bildschirm eventuell.</value></data>
+  <data name="En_PlugInOrOff" xml:space="preserve"><value>Schließ das Ladekabel an oder schalte ihn aus.</value></data>
+  <data name="En_OpenEnergySaver" xml:space="preserve"><value>Energiesparmodus-Einstellungen öffnen</value></data>
+  <data name="En_AutoBrightness" xml:space="preserve"><value>Die automatische Helligkeit ist an und kann den Bildschirm beim Messen verändern.</value></data>
+  <data name="En_TurnOffAutoBrightness" xml:space="preserve"><value>Schalte „Helligkeit automatisch ändern“ aus.</value></data>
+  <data name="En_OpenDisplaySettings" xml:space="preserve"><value>Anzeigeeinstellungen öffnen</value></data>
+  <data name="En_OverlayRunning" xml:space="preserve"><value>{0} läuft und kann beim Start der Messung ein Pop-up anzeigen.</value></data>
+  <data name="En_NvidiaOverlay" xml:space="preserve"><value>Das NVIDIA-Overlay</value></data>
+  <data name="En_GeForceOverlay" xml:space="preserve"><value>Das GeForce-Experience-Overlay</value></data>
+  <data name="En_TurnOverlayOff" xml:space="preserve"><value>Schalte sein Overlay sicherheitshalber in der NVIDIA App aus.</value></data>
+  <data name="En_OpenNvidiaApp" xml:space="preserve"><value>NVIDIA App öffnen</value></data>
+  <data name="En_WindowsLoaderOn" xml:space="preserve"><value>„Windows-Bildschirmkalibrierung verwenden“ ist an: Windows lädt die Kurven auf 8 Bit gerundet.</value></data>
+  <data name="En_CheckOffersOff" xml:space="preserve"><value>Bei einer Kalibrierung von SoftCal bietet „Prüfen“ (Windows-Kalibrierungsdatei) an, das auszuschalten.</value></data>
+  <data name="En_OpenNvidiaControlPanel" xml:space="preserve"><value>NVIDIA-Systemsteuerung öffnen</value></data>
+  <data name="Code_BuiltInDisplay" xml:space="preserve"><value>Integrierter Bildschirm</value></data>
+  <data name="En_Adv001" xml:space="preserve"><value>Lichter</value></data>
+  <data name="En_Adv002" xml:space="preserve"><value>Schatten</value></data>
+  <data name="En_Adv003" xml:space="preserve"><value>Gamma</value></data>
+  <data name="En_Adv004" xml:space="preserve"><value>Bildverbesserungen</value></data>
+  <data name="En_Adv005" xml:space="preserve"><value>Abschlussprüfung</value></data>
+  <data name="En_Adv006" xml:space="preserve"><value>Start</value></data>
+  <data name="En_Adv007" xml:space="preserve"><value>Fertig</value></data>
+  <data name="En_Adv008" xml:space="preserve"><value>Weiß</value></data>
+  <data name="En_Adv009" xml:space="preserve"><value>Farbtemperatur</value></data>
+  <data name="En_Adv010" xml:space="preserve"><value>Rot, Grün, Blau</value></data>
+  <data name="En_Adv011" xml:space="preserve"><value>RGB-Bereich</value></data>
+  <data name="En_Adv012" xml:space="preserve"><value>Helligkeit</value></data>
+  <data name="En_Adv013" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="En_Adv014" xml:space="preserve"><value>Gamma-Voreinstellung</value></data>
+  <data name="En_Adv015" xml:space="preserve"><value>Farbtemperatur (R / G / B)</value></data>
+  <data name="En_Adv016" xml:space="preserve"><value>Benutzer</value></data>
+  <data name="En_Adv017" xml:space="preserve"><value>Voreinstellung</value></data>
+  <data name="En_Adv018" xml:space="preserve"><value>unbekannt</value></data>
+  <data name="En_Adv019" xml:space="preserve"><value>Simulator</value></data>
+  <data name="En_Adv020" xml:space="preserve"><value>Handykamera</value></data>
+  <data name="En_Adv021" xml:space="preserve"><value>USB-Webcam</value></data>
+  <data name="En_Adv022" xml:space="preserve"><value>Rot</value></data>
+  <data name="En_Adv023" xml:space="preserve"><value>Grün</value></data>
+  <data name="En_Adv024" xml:space="preserve"><value>Blau</value></data>
+  <data name="En_Adv025" xml:space="preserve"><value>Rot und Grün</value></data>
+  <data name="En_Adv026" xml:space="preserve"><value>Rot und Blau</value></data>
+  <data name="En_Adv027" xml:space="preserve"><value>Grün und Blau</value></data>
+  <data name="En_Adv028" xml:space="preserve"><value>Rot und Grün und Blau</value></data>
+  <data name="En_Adv029" xml:space="preserve"><value> (bei {0})</value></data>
+  <data name="En_Adv030" xml:space="preserve"><value>Die hellsten Stufen werden geprüft.</value></data>
+  <data name="En_Adv031" xml:space="preserve"><value>Die dunkelsten Stufen werden geprüft.</value></data>
+  <data name="En_Adv032" xml:space="preserve"><value>Der Tonwert bei erhöhter Helligkeit wird gemessen.</value></data>
+  <data name="En_Adv033" xml:space="preserve"><value>Der Tonwert wird gemessen, bevor die Wirkung der Helligkeit getestet wird.</value></data>
+  <data name="En_Adv034" xml:space="preserve"><value>Mit den neuen Einstellungen wird noch einmal alles gemessen.</value></data>
+  <data name="En_Adv035" xml:space="preserve"><value>Gamma von {0} wird gemessen.</value></data>
+  <data name="En_Adv036" xml:space="preserve"><value>Erste Messwerte.</value></data>
+  <data name="En_Adv037" xml:space="preserve"><value>Passendes Rot, Grün und Blau werden gesucht</value></data>
+  <data name="En_Adv038" xml:space="preserve"><value>Weiß wird im Farbmodus „Benutzer“ gelesen</value></data>
+  <data name="En_Adv039" xml:space="preserve"><value>Weiß wird gelesen bei {0}</value></data>
+  <data name="En_Adv040" xml:space="preserve"><value>Weiß wird gelesen: {0}</value></data>
+  <data name="En_Adv041" xml:space="preserve"><value>Kamera wird vorbereitet</value></data>
+  <data name="En_Adv042" xml:space="preserve"><value>Es wird geprüft, ob sich die Helligkeit nach dem Bildinhalt richtet</value></data>
+  <data name="En_Adv043" xml:space="preserve"><value>Dunkelste und hellste Stufen und mittleres Grau werden gemessen</value></data>
+  <data name="En_Adv044" xml:space="preserve"><value>Sowohl die dunkelsten als auch die hellsten Stufen verschmelzen: Grafikkarte und Monitor sind sich beim RGB-Bereich eventuell nicht einig. Prüfe, ob die Grafikkarte den vollen Bereich sendet (NVIDIA-Systemsteuerung › Auflösung ändern › Dynamischer Ausgabebereich: Voll) und der Eingangsbereich des Monitors auf voll steht (oder beide auf begrenzt), dann klick auf „Fertig“.</value></data>
+  <data name="En_Adv045" xml:space="preserve"><value>Die Helligkeit des Monitors hat sich mit dem Bild geändert. Schalte dynamischen Kontrast, ECO / Lichtsensor und ähnliche Funktionen in seinem Menü aus und klick dann auf „Fertig“.</value></data>
+  <data name="En_Adv046" xml:space="preserve"><value>Schalte dynamischen Kontrast, ECO / Lichtsensor und Blaulichtfilter aus und stell die Schärfe auf ihren neutralen Wert: Sie verändern das Bild von einem Moment zum nächsten.</value></data>
+  <data name="En_Adv047" xml:space="preserve"><value>Stell {0} vorerst auf {1} (jetzt {2}); der Schattenschritt gibt nur so viel zurück wie nötig.</value></data>
+  <data name="En_Adv048" xml:space="preserve"><value>Senke {0} auf {1} (jetzt {2}): Die hellsten Stufen verschmelzen{3}, so geht Zeichnung in den Lichtern verloren.</value></data>
+  <data name="En_Adv049" xml:space="preserve"><value>Erhöhe {0} auf {1} (jetzt {2}): Die Lichter sind hier sauber, deshalb sucht SoftCal die höchste Einstellung, die sie getrennt hält.</value></data>
+  <data name="En_Adv050" xml:space="preserve"><value>Stell {0} auf {1}: {2} liegt genau an der Grenze, eine Stufe tiefer lässt etwas Spielraum.</value></data>
+  <data name="En_Adv051" xml:space="preserve"><value>Stell {0} zurück auf {1} (jetzt {2}): Auch beim Senken verschmelzen die hellsten Stufen weiter, daran liegt es also nicht.</value></data>
+  <data name="En_Adv052" xml:space="preserve"><value>Stell {0} wieder auf {1}: Die Messwerte der Voreinstellungen haben sich immer widersprochen, keine ist klar besser.</value></data>
+  <data name="En_Adv053" xml:space="preserve"><value>Stell {0} noch einmal auf {1}: Die letzten Messwerte widersprechen sich, einer wurde wohl mit einer anderen Voreinstellung gemessen.</value></data>
+  <data name="En_Adv054" xml:space="preserve"><value>Stell {0} auf {1}, damit SoftCal es messen kann ({2} von {3}).</value></data>
+  <data name="En_Adv055" xml:space="preserve"><value>Stell {0} wieder auf {1}: Alle Voreinstellungen messen gleich, deshalb bleibt deine bisherige.</value></data>
+  <data name="En_Adv056" xml:space="preserve"><value>Stell {0} noch einmal auf {1}: Die Messung glich einer anderen Voreinstellung, meist war dann eine davon nicht die gemeinte.</value></data>
+  <data name="En_Adv057" xml:space="preserve"><value>Stell {0} wieder auf {1}: Keine andere Voreinstellung liegt klar näher an Gamma {2} (sie misst {3}).</value></data>
+  <data name="En_Adv058" xml:space="preserve"><value>Stell {0} auf {1}, weil deren Gamma ({2}) klar am nächsten an {3} liegt.</value></data>
+  <data name="En_Adv059" xml:space="preserve"><value>Stell {0} zurück auf {1}: Auf diesem Monitor regelt es die Hintergrundbeleuchtung, die die dunkelsten Stufen nicht verändert. Wähl es später nach Geschmack.</value></data>
+  <data name="En_Adv060" xml:space="preserve"><value>Erhöhe {0} auf {1} (jetzt {2}): Die Codes 0–{3} sehen noch wie Schwarz aus.</value></data>
+  <data name="En_Adv061" xml:space="preserve"><value>Senke {0} auf {1} (jetzt {2}): Die dunkelsten Stufen sind sichtbar, und mit weniger Helligkeit bleibt Schwarz tiefer.</value></data>
+  <data name="En_Adv062" xml:space="preserve"><value>Stell {0} auf {1}: die niedrigste gemessene Einstellung, bei der die dunkelsten Stufen getrennt bleiben.</value></data>
+  <data name="En_Adv063" xml:space="preserve"><value>Erhöhe {0} kurz auf {1} (jetzt {2}): Die Codes 0–{3} sehen wie Schwarz aus, und SoftCal prüft, ob Helligkeit sie anhebt.</value></data>
+  <data name="En_Adv064" xml:space="preserve"><value>Stell {0} zurück auf {1} (jetzt {2}): Höher eingestellt hebt es die dunkelsten Stufen nicht an.</value></data>
+  <data name="En_Adv065" xml:space="preserve"><value>Stell {0} zurück auf {1} (jetzt {2}): Höher eingestellt trennt es die dunkelsten Stufen nicht und macht Schwarz grau.</value></data>
+  <data name="En_Adv066" xml:space="preserve"><value>Nach {0} Schritten gestoppt; die Einstellungen unten sind die zuletzt gemessenen.</value></data>
+  <data name="En_Adv067" xml:space="preserve"><value>Die dunkelsten und hellsten Stufen sind trotz geprüftem RGB-Bereich verschmolzen, deshalb wurden stattdessen Helligkeit und Kontrast probiert.</value></data>
+  <data name="En_Adv068" xml:space="preserve"><value>Die hellsten Stufen verschmelzen und es gibt keine Kontrasteinstellung zum Senken: Prüfe den Farbmodus des Monitors und den Bereich der Grafikkarte.</value></data>
+  <data name="En_Adv069" xml:space="preserve"><value>{0}: Prüfe den Farbmodus des Monitors und den Bereich der Grafikkarte.</value></data>
+  <data name="En_Adv070" xml:space="preserve"><value>{0}, deshalb wurde {1} auf {2} zurückgestellt: Prüfe den Farbmodus des Monitors und den Bereich der Grafikkarte.</value></data>
+  <data name="En_Adv071" xml:space="preserve"><value>Lichter werden noch abgeschnitten bei {0} {1}</value></data>
+  <data name="En_Adv072" xml:space="preserve"><value>Lichter werden selbst beim niedrigsten {0} abgeschnitten</value></data>
+  <data name="En_Adv073" xml:space="preserve"><value>Die Hälfte von Weiß liegt bei Code {0} statt bei {1} für Gamma {2}: Mitteltöne wirken dunkler als gedacht. Das ändert nur eine Gamma-Einstellung; hat das Monitormenü eine, trag sie unter „Weitere Einstellungen“ ein.</value></data>
+  <data name="En_Adv074" xml:space="preserve"><value>Die Hälfte von Weiß liegt bei Code {0} statt bei {1} für Gamma {2}: Mitteltöne wirken heller als gedacht. Das ändert nur eine Gamma-Einstellung; hat das Monitormenü eine, trag sie unter „Weitere Einstellungen“ ein.</value></data>
+  <data name="En_Adv075" xml:space="preserve"><value>Die Helligkeit wurde geändert, nachdem {0} gewählt war, und auf diesem Monitor verschiebt sie den Tonwert: Das Gamma ist jetzt {1} (vorher {2}). Miss erneut, um die Voreinstellungen bei dieser Helligkeit zu vergleichen.</value></data>
+  <data name="En_Adv076" xml:space="preserve"><value>Die Messwerte der Gamma-Voreinstellungen haben sich immer widersprochen, deshalb bleibt {0} auf {1}.</value></data>
+  <data name="En_Adv077" xml:space="preserve"><value>Alle {0} Voreinstellungen für {1} messen gleich (Gamma {2}): So wie der Monitor eingestellt ist, machen sie keinen Unterschied.</value></data>
+  <data name="En_Adv078" xml:space="preserve"><value>Die Codes 0–{0} sehen wie Schwarz aus, und keine dieser Einstellungen hebt sie an{1}.</value></data>
+  <data name="En_Adv079" xml:space="preserve"><value>, deshalb wurden sie zurückgestellt</value></data>
+  <data name="En_Adv080" xml:space="preserve"><value>Die Codes 0–{0} sehen immer noch wie Schwarz aus, und keine Einstellung hat sie angehoben.</value></data>
+  <data name="En_Adv081" xml:space="preserve"><value>Erhöht, damit sich die dunkelsten Stufen von Schwarz abheben.</value></data>
+  <data name="En_Adv082" xml:space="preserve"><value>Gesenkt: Schwarz bleibt tief und die dunkelsten Stufen heben sich weiter ab.</value></data>
+  <data name="En_Adv083" xml:space="preserve"><value>Es regelt die Hintergrundbeleuchtung: Jeder Wert ist richtig, nimm, was angenehm ist.</value></data>
+  <data name="En_Adv084" xml:space="preserve"><value>Die dunkelsten Stufen heben sich ab: Nimm, was angenehm ist.</value></data>
+  <data name="En_Adv085" xml:space="preserve"><value>Von {0} gesenkt, aber die hellsten Stufen verschmelzen noch: Prüfe den Farbmodus und den Bereich der Grafikkarte.</value></data>
+  <data name="En_Adv086" xml:space="preserve"><value>Die hellsten Stufen verschmelzen noch: Prüfe den Farbmodus und den Bereich der Grafikkarte.</value></data>
+  <data name="En_Adv087" xml:space="preserve"><value>Bei {0} sind die hellsten Stufen verschmolzen; {1} hält alle Stufen getrennt.</value></data>
+  <data name="En_Adv088" xml:space="preserve"><value>Höher, und jede helle Stufe bleibt getrennt.</value></data>
+  <data name="En_Adv089" xml:space="preserve"><value>Jede Stufe von 235 bis 255 ist getrennt: Keine Zeichnung in den Lichtern geht verloren.</value></data>
+  <data name="En_Adv090" xml:space="preserve"><value>Klar am nächsten an Gamma 2,2.</value></data>
+  <data name="En_Adv091" xml:space="preserve"><value>Keine andere Voreinstellung liegt klar näher an Gamma 2,2.</value></data>
+  <data name="En_Adv092" xml:space="preserve"><value>Die Codes 0–{0} sehen noch wie Schwarz aus: Es hebt sie nicht an.</value></data>
+  <data name="En_Adv093" xml:space="preserve"><value>Hebt die dunkelsten Stufen gerade so weit an, dass man sie sieht.</value></data>
+  <data name="En_Adv094" xml:space="preserve"><value>Nicht nötig: Die dunkelsten Stufen heben sich auch ohne ab.</value></data>
+  <data name="En_Adv095" xml:space="preserve"><value>Die dunkelsten Stufen heben sich schon jetzt ab.</value></data>
+  <data name="En_Adv096" xml:space="preserve"><value>Das Weiß wurde nicht gemessen.</value></data>
+  <data name="En_Adv097" xml:space="preserve"><value>Gestoppt, bevor das Weiß passte; es war {0}.</value></data>
+  <data name="En_Adv098" xml:space="preserve"><value>Gestoppt, bevor das Weiß passte; es war {0}. Im Modus „Benutzer“ eingestellt.</value></data>
+  <data name="En_Adv099" xml:space="preserve"><value>Das Weiß passt bereits: {0}.</value></data>
+  <data name="En_Adv100" xml:space="preserve"><value>Entspricht jetzt: {0}; vorher war es {1}.</value></data>
+  <data name="En_Adv101" xml:space="preserve"><value>Entspricht jetzt: {0}; vorher war es {1}. Im Modus „Benutzer“ eingestellt.</value></data>
+  <data name="En_Adv102" xml:space="preserve"><value>{0} Vorher war es {1}.</value></data>
+  <data name="En_Adv103" xml:space="preserve"><value>{0} Vorher war es {1}. Im Modus „Benutzer“ eingestellt.</value></data>
+  <data name="En_Adv104" xml:space="preserve"><value>So nah wie mit ganzen Schritten möglich an: {0}; vorher war es {1}.</value></data>
+  <data name="En_Adv105" xml:space="preserve"><value>So nah wie mit ganzen Schritten möglich an: {0}; vorher war es {1}. Im Modus „Benutzer“ eingestellt.</value></data>
+  <data name="En_Adv106" xml:space="preserve"><value>Nicht gemessen: Wähle in Schritt 1 einen Vergleichsbildschirm, damit das Weiß geprüft wird.</value></data>
+  <data name="En_Adv107" xml:space="preserve"><value>Die Kamera hat dieses Weiß nicht gelesen: {0}.</value></data>
+  <data name="En_Adv108" xml:space="preserve"><value>Vor dem Farbmodus „Benutzer“ gestoppt.</value></data>
+  <data name="En_Adv109" xml:space="preserve"><value>Mit ganzen Gain-Schritten geht es nicht näher.</value></data>
+  <data name="En_Adv110" xml:space="preserve"><value>Beim Einstellen von Rot, Grün und Blau gestoppt.</value></data>
+  <data name="En_Adv111" xml:space="preserve"><value>Nach {0} Änderungen ist das Weiß immer noch {1}.</value></data>
+  <data name="En_Adv112" xml:space="preserve"><value>grüner als {0}: {1} und {2} bei gleichem Grün</value></data>
+  <data name="En_Adv113" xml:space="preserve"><value>rosiger als {0}: {1} und {2} bei gleichem Grün</value></data>
+  <data name="En_Adv114" xml:space="preserve"><value>wärmer als {0}: {1} und {2} bei gleichem Grün</value></data>
+  <data name="En_Adv115" xml:space="preserve"><value>bläulicher als {0}: {1} und {2} bei gleichem Grün</value></data>
+  <data name="En_Adv116" xml:space="preserve"><value>etwa gleich wie {0} ({1} und {2} bei gleichem Grün)</value></data>
+  <data name="En_Adv117" xml:space="preserve"><value>grüner ({0}, {1})</value></data>
+  <data name="En_Adv118" xml:space="preserve"><value>rosiger ({0}, {1})</value></data>
+  <data name="En_Adv119" xml:space="preserve"><value>wärmer ({0}, {1})</value></data>
+  <data name="En_Adv120" xml:space="preserve"><value>bläulicher ({0}, {1})</value></data>
+  <data name="En_Adv121" xml:space="preserve"><value>etwa gleich ({0}, {1})</value></data>
+  <data name="En_Adv122" xml:space="preserve"><value>{0} % weniger Rot</value></data>
+  <data name="En_Adv123" xml:space="preserve"><value>{0} % mehr Rot</value></data>
+  <data name="En_Adv124" xml:space="preserve"><value>{0} % weniger Blau</value></data>
+  <data name="En_Adv125" xml:space="preserve"><value>{0} % mehr Blau</value></data>
+  <data name="En_Adv126" xml:space="preserve"><value>gleich viel Rot</value></data>
+  <data name="En_Adv127" xml:space="preserve"><value>gleich viel Blau</value></data>
+  <data name="En_Adv128" xml:space="preserve"><value>Setz die Kamera um auf den anderen Bildschirm ({0}): Leg sie flach an den Bildschirm, irgendwo im umrandeten Bereich. SoftCal zeigt dort dann ein paar Sekunden Weiß.</value></data>
+  <data name="En_Adv129" xml:space="preserve"><value>Setz die Kamera zurück ({0}): Leg sie flach an den Bildschirm, irgendwo im umrandeten Bereich.</value></data>
+  <data name="En_Adv130" xml:space="preserve"><value>Stell Rot, Grün und Blau auf {0}.</value></data>
+  <data name="En_Adv131" xml:space="preserve"><value>Stell Rot, Grün und Blau auf {0} (im Farbmodus „Benutzer“ des Monitors).</value></data>
+  <data name="En_Adv132" xml:space="preserve"><value>Stell Rot, Grün und Blau wieder auf {0}.</value></data>
+  <data name="En_Adv133" xml:space="preserve"><value>Öffne im Monitormenü den Farbmodus „Benutzer“ (Farbtemperatur › Benutzer).</value></data>
+  <data name="En_Adv134" xml:space="preserve"><value>Stell die Farbtemperatur auf „Benutzer“ (bei manchen Monitoren: „Benutzerdefiniert“ oder „Custom“). Nur dort lassen sich Rot, Grün und Blau einstellen.</value></data>
+  <data name="En_Adv135" xml:space="preserve"><value>Die Kamera sieht den Bildschirm nicht ({0}). Leg sie flach daran, irgendwo im umrandeten Bereich.</value></data>
+  <data name="En_Adv136" xml:space="preserve"><value>{0} Klick dann auf „Fertig“: SoftCal liest Rot, Grün und Blau selbst.</value></data>
+  <data name="En_Adv137" xml:space="preserve"><value>{0} Tippe dann die drei angezeigten Werte ein.</value></data>
+  <data name="En_Adv138" xml:space="preserve"><value>Wähle zuerst einen Bildschirm.</value></data>
+  <data name="En_Adv139" xml:space="preserve"><value>Keine Kamera ausgewählt: Wähle eine in Schritt 2.</value></data>
+  <data name="En_Adv140" xml:space="preserve"><value>Der Nachtmodus ist an. Schalte ihn unter Einstellungen › System › Anzeige › Nachtmodus aus und starte neu.</value></data>
+  <data name="En_Adv141" xml:space="preserve"><value>Der Nachtmodus hat sich während der Messung eingeschaltet und würde jeden Messwert verfärben. Schalte ihn aus und starte neu.</value></data>
+  <data name="En_Adv142" xml:space="preserve"><value>Während der Messung hat sich ein Farbfilter eingeschaltet, der jeden Messwert verfärben würde. Schalte ihn aus (Win+Strg+C) und starte neu.</value></data>
+  <data name="En_Adv143" xml:space="preserve"><value>Die Kamera ließ Weißabgleich, Belichtung und Verstärkung nicht festsetzen, den Messwerten war deshalb nicht zu trauen.</value></data>
+  <data name="En_Adv144" xml:space="preserve"><value>Das Handy ist nicht mehr verbunden: Verbinde es in Schritt 2 neu.</value></data>
+  <data name="En_Adv145" xml:space="preserve"><value>Die Handykamera ließ Weißabgleich, Belichtung und Empfindlichkeit nicht festsetzen, den Messwerten war deshalb nicht zu trauen.</value></data>
+  <data name="Code_EnterBrightnessFirst" xml:space="preserve"><value>Gib zuerst in Schritt 1 Helligkeit und Kontrast ein.</value></data>
+  <data name="Code_TurnOffAbove" xml:space="preserve"><value>Schalte aus, was oben steht, und klick dann auf „Starten“.</value></data>
+  <data name="Code_ReadyWhenYouAre" xml:space="preserve"><value>Bereit, wenn du es bist.</value></data>
+  <data name="Code_MeasuredNextShows" xml:space="preserve"><value>Gemessen. „Weiter“ zeigt das Ergebnis; „Starten“ misst noch einmal.</value></data>
+  <data name="Code_RunDone" xml:space="preserve"><value>Fertig.</value></data>
+  <data name="Code_RunStopped" xml:space="preserve"><value>Gestoppt. Wenn du das Monitormenü geändert hast, aktualisiere Schritt 1, bevor du erneut misst.</value></data>
+  <data name="Code_RunCancelled" xml:space="preserve"><value>Abgebrochen. Alles, was SoftCal geändert hat, ist zurückgesetzt.</value></data>
+  <data name="Code_RunStoppedWith" xml:space="preserve"><value>Gestoppt: {0}</value></data>
+  <data name="Code_RunUnexpected" xml:space="preserve"><value>Durch einen unerwarteten Fehler gestoppt: {0}: {1}. Alles Geänderte wird zurückgesetzt.</value></data>
+  <data name="Code_SettingThenMeasuring" xml:space="preserve"><value>{0} wird auf {1} gestellt, dann wird gemessen</value></data>
+  <data name="Code_SettingGainsThenMeasuring" xml:space="preserve"><value>Rot, Grün und Blau werden eingestellt, dann wird gemessen</value></data>
+  <data name="Code_WaitingFor" xml:space="preserve"><value>Wartet auf dich: {0}</value></data>
+  <data name="Code_PhaseSecondsLeft" xml:space="preserve"><value>{0} · noch etwa {1:0} s</value></data>
+  <data name="Code_PhaseAlmostDone" xml:space="preserve"><value>{0} · fast fertig</value></data>
+  <data name="Code_TagChanged" xml:space="preserve"><value>Geändert ✓</value></data>
+  <data name="Code_TagInMenu" xml:space="preserve"><value>Im Menü ändern</value></data>
+  <data name="Code_TagKeep" xml:space="preserve"><value>Behalten</value></data>
+  <data name="Code_OneSetting" xml:space="preserve"><value>1 Einstellung</value></data>
+  <data name="Code_NSettings" xml:space="preserve"><value>{0} Einstellungen</value></data>
+  <data name="Code_NothingNoBetter" xml:space="preserve"><value>Nichts zu ändern: Keine Einstellung macht es besser (siehe unten).</value></data>
+  <data name="Code_NothingAlreadyRight" xml:space="preserve"><value>Nichts zu ändern: Deine Einstellungen stimmen schon.</value></data>
+  <data name="Code_DoneNChanged" xml:space="preserve"><value>Fertig: Während der Messung geändert: {0}.</value></data>
+  <data name="Code_ChangeNInMenu" xml:space="preserve"><value>Änderungen im Monitormenü: {0}.</value></data>
+  <data name="Code_NChangedNInMenu" xml:space="preserve"><value>Geändert: {0}; noch im Menü zu ändern: {1}.</value></data>
+  <data name="Code_SetAfterInMenu" xml:space="preserve"><value>Stell die Werte aus der Spalte „Nachher“ im Menü des Monitors ein.</value></data>
+  <data name="Code_NewValuesSet" xml:space="preserve"><value>Die neuen Werte sind jetzt am Monitor eingestellt.</value></data>
+  <data name="Code_KeepMonitor" xml:space="preserve"><value>Lass den Monitor, wie er ist.</value></data>
+  <data name="Code_MeasuredWith" xml:space="preserve"><value>Gemessen mit: {0}  ·  {1}  ·  {2}  ·  {3}</value></data>
+  <data name="Code_MeasuringWith" xml:space="preserve"><value>Messung mit: {0}  ·  {1}  ·  {2}  ·  {3}</value></data>
+  <data name="Code_RawSensorData" xml:space="preserve"><value>, Sensor-Rohdaten</value></data>
+  <data name="Code_CameraNamed" xml:space="preserve"><value>{0} ({1}{2})</value></data>
+  <data name="Code_CameraPlain" xml:space="preserve"><value>{0}</value></data>
+  <data name="Code_ProfileQuoted" xml:space="preserve"><value>Profil „{0}“</value></data>
+  <data name="Code_NoProfile" xml:space="preserve"><value>kein Profil</value></data>
+  <data name="Code_SimulatedDisplay" xml:space="preserve"><value>simulierter Bildschirm</value></data>
+  <data name="Code_DisplayFallback" xml:space="preserve"><value>Bildschirm</value></data>
+  <data name="Code_DetailsSaved" xml:space="preserve"><value>Details gespeichert als {0}.advice.txt (Berichtsordner).</value></data>
+  <data name="Code_DetailsNotSaved" xml:space="preserve"><value>Die Details der Messung konnten nicht gespeichert werden: {0}</value></data>
+  <data name="Code_TypeGainsNow" xml:space="preserve"><value>Tippe die Werte für Rot, Grün und Blau ein, die der Monitor jetzt anzeigt.</value></data>
+  <data name="Code_MeasuringWhite" xml:space="preserve"><value>Weiß wird gemessen</value></data>
+  <data name="Code_MeasuringAgain" xml:space="preserve"><value>Es wird erneut gemessen</value></data>
+  <data name="Code_TypeValueNow" xml:space="preserve"><value>Tippe den Wert ein, den der Monitor jetzt anzeigt: {0}.</value></data>
+  <data name="Code_MeasuringWithValue" xml:space="preserve"><value>Messung mit {0} {1}</value></data>
+  <data name="Code_SettingOverDdc" xml:space="preserve"><value>Wird über DDC/CI eingestellt, dann wird gemessen</value></data>
+  <data name="Code_ChangeInMenuOrSetForMe" xml:space="preserve"><value>Ändere es im Monitormenü, schließ das Menü und klick auf „Fertig“, oder klick auf „Für mich einstellen“.</value></data>
+  <data name="Code_ChangeInMenuThenDone" xml:space="preserve"><value>Ändere es im Monitormenü, schließ das Menü und klick dann auf „Fertig“.</value></data>
+  <data name="Code_NowSetToNamed" xml:space="preserve"><value>{0} jetzt eingestellt auf:</value></data>
+  <data name="Code_SimulatorNoCameraView" xml:space="preserve"><value>Simulator: Es gibt kein Kamerabild.</value></data>
+  <data name="Code_StartingCameraView" xml:space="preserve"><value>Kamerabild wird gestartet …</value></data>
+  <data name="Code_NowSetTo" xml:space="preserve"><value>Jetzt eingestellt auf:</value></data>
+  <data name="Code_AreaNotInView" xml:space="preserve"><value>Der umrandete Bereich ist nicht im Bild: Leg die Kamera darauf.</value></data>
+  <data name="Code_OnAreaStraight" xml:space="preserve"><value>Im Bereich ✓  ·  Gerade ✓</value></data>
+  <data name="Code_OnAreaTilted" xml:space="preserve"><value>Im Bereich ✓  ·  Schief: Drück die Seite, die dem Punkt am nächsten ist, zum Bildschirm.</value></data>
+  <data name="Code_OnAreaMove" xml:space="preserve"><value>Im Bereich ✓  ·  Beweg sie ein wenig, um zu prüfen, ob sie gerade liegt.</value></data>
+  <data name="En_Adv146" xml:space="preserve"><value>Keine Einstellung musste geändert werden.</value></data>
+  <data name="En_Adv147" xml:space="preserve"><value>der Demo-Monitor</value></data>
+  <data name="En_Adv148" xml:space="preserve"><value>dieser Monitor</value></data>
+  <data name="Main_BeforeYouStart" xml:space="preserve"><value>Bevor du beginnst</value></data>
+  <data name="Main_PrepareLead" xml:space="preserve"><value>Eine gute Messung braucht einen ruhigen Bildschirm und einen ruhigen Raum. Die ersten Zeilen prüft SoftCal selbst, den Rest übernimmst du.</value></data>
+  <data name="Main_PrepareList_Name" xml:space="preserve"><value>Checkliste zur Vorbereitung</value></data>
+  <data name="Main_PrepareDone" xml:space="preserve"><value>Erledigt, ausblenden</value></data>
+  <data name="Prep_NightLightOff" xml:space="preserve"><value>Der Nachtmodus ist aus.</value></data>
+  <data name="Prep_ColorFilterOff" xml:space="preserve"><value>Kein Farbfilter ist an.</value></data>
+  <data name="Prep_HdrOff" xml:space="preserve"><value>HDR ist aus.</value></data>
+  <data name="Prep_HdrHandled" xml:space="preserve"><value>HDR ist an: SoftCal schaltet es beim Messen aus und danach wieder ein.</value></data>
+  <data name="Prep_AutoBrightnessOff" xml:space="preserve"><value>Die automatische Helligkeit ist aus.</value></data>
+  <data name="Prep_EnergySaverOff" xml:space="preserve"><value>Der Energiesparmodus ist aus.</value></data>
+  <data name="Prep_WarmUp" xml:space="preserve"><value>Schalte die Monitore mindestens 30 Minuten vor dem Messen ein: Beim Warmwerden wandern ihre Farben.</value></data>
+  <data name="Prep_RoomLight" xml:space="preserve"><value>Lass das Raumlicht durchgehend gleich, ohne Sonne oder Lampe direkt auf den Bildschirmen.</value></data>
+  <data name="Prep_MonitorModes" xml:space="preserve"><value>Schalte im Menü jedes Monitors dynamischen Kontrast, Eco- / Augenschonmodi und automatische Helligkeit aus.</value></data>
+  <data name="Prep_Phone" xml:space="preserve"><value>Handy: Wisch die Linse ab, schalte den Blitz aus und beweg beim Messen weder Handy noch Monitor.</value></data>
+  <data name="En_Rep01" xml:space="preserve"><value>Bildabhängige Helligkeit</value></data>
+  <data name="En_Rep02" xml:space="preserve"><value>Der Monitor ändert sein Licht je nach Bildinhalt: Dasselbe Grau gab bei weißem Umfeld {0} mehr Licht als bei schwarzem und schwankte beim Einpendeln um {1}. Dynamischer Kontrast, ECO, ein Lichtsensor oder etwas Ähnliches ist an. Schalte es im Monitormenü aus und miss erneut: Alle anderen Zahlen hier können falsch sein.</value></data>
+  <data name="En_Rep03" xml:space="preserve"><value>Der Monitor ändert sein Licht je nach Bildinhalt: Dasselbe Grau gab bei weißem Umfeld {0} weniger Licht als bei schwarzem und schwankte beim Einpendeln um {1}. Dynamischer Kontrast, ECO, ein Lichtsensor oder etwas Ähnliches ist an. Schalte es im Monitormenü aus und miss erneut: Alle anderen Zahlen hier können falsch sein.</value></data>
+  <data name="En_Rep04" xml:space="preserve"><value>Der Monitor leuchtet gleichmäßig, egal was auf dem Bildschirm ist (kein dynamischer Kontrast erkannt).</value></data>
+  <data name="En_Rep05" xml:space="preserve"><value>Effektives Gamma {0}, nah am Ziel {1}.</value></data>
+  <data name="En_Rep06" xml:space="preserve"><value>Effektives Gamma {0} (Ziel {1}): Mitteltöne wirken zu dunkel und zu kontrastreich.</value></data>
+  <data name="En_Rep07" xml:space="preserve"><value>Effektives Gamma {0} (Ziel {1}): Mitteltöne wirken zu hell und flau.</value></data>
+  <data name="En_Rep08" xml:space="preserve"><value>Graubalance</value></data>
+  <data name="En_Rep09" xml:space="preserve"><value>Diesmal nicht verlässlich: Die Messungen von Rot, Grün und Blau weichen um {0} Codes (mehr als 3) von der grauen ab, deshalb gibt es kein Urteil zum Farbstich. Miss mit dieser Version erneut, um ihn an den Grautönen selbst zu beurteilen.</value></data>
+  <data name="En_Rep10" xml:space="preserve"><value>Mittlere Grautöne sind im Vergleich zu Weiß {0} ({1} Kanalungleichgewicht); die Kanal-Gammas sind R {2}, G {3}, B {4}.</value></data>
+  <data name="En_Rep11" xml:space="preserve"><value>RGB-Bereich</value></data>
+  <data name="En_Rep12" xml:space="preserve"><value>Codes bis {0} sehen schwarz aus und Codes ab {1} weiß: GPU und Monitor sind sich bei „Voll/Begrenzt“ nicht einig.</value></data>
+  <data name="En_Rep13" xml:space="preserve"><value>Schatten</value></data>
+  <data name="En_Rep14" xml:space="preserve"><value>Die Codes 0–{0} sind nicht zu unterscheiden: Die Schattenzeichnung geht verloren (Helligkeit/Schwarzwert zu niedrig, oder eine Schwarzverstärkung).</value></data>
+  <data name="En_Rep15" xml:space="preserve"><value>Die Codes 0–{0} sehen wie Schwarz aus. Code 4 ergibt nur etwa 0,01 % von Weiß, das ist die Grenze dessen, was die Kamera trennen kann; ab Code 6 sind sie unterscheidbar.</value></data>
+  <data name="En_Rep16" xml:space="preserve"><value>Lichter</value></data>
+  <data name="En_Rep17" xml:space="preserve"><value>Die Codes {0}–255 sind nicht zu unterscheiden: Die Lichter werden abgeschnitten (Kontrast zu hoch).</value></data>
+  <data name="En_Rep18" xml:space="preserve"><value>Die hellsten Stufen verschmelzen bei {0} (ab Code {1}): Fast-Weiß bekommt einen Farbstich (Kontrast oder RGB-Gain dieses Kanals zu hoch).</value></data>
+  <data name="En_Rep19" xml:space="preserve"><value>Die hellsten Stufen verschmelzen bei {0} (ab Code {1}) und {2} (ab Code {3}): Fast-Weiß bekommt einen Farbstich (Kontrast oder RGB-Gain dieses Kanals zu hoch).</value></data>
+  <data name="En_Rep20" xml:space="preserve"><value>Die hellsten Stufen verschmelzen bei {0} (ab Code {1}) und {2} (ab Code {3}) und {4} (ab Code {5}): Fast-Weiß bekommt einen Farbstich (Kontrast oder RGB-Gain dieses Kanals zu hoch).</value></data>
+  <data name="En_Rep21" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="En_Rep22" xml:space="preserve"><value>Das Schwarz des Bildschirms liegt unter dem, was die Kamera bei längster Belichtung sehen kann, deshalb wird das Kontrastverhältnis nicht gemessen.</value></data>
+  <data name="En_Rep23" xml:space="preserve"><value>Panel</value></data>
+  <data name="En_Rep24" xml:space="preserve"><value>Schachbrett- und Linienmuster weichen um {0} Codes ab: Benachbarte Pixel strahlen ineinander, deshalb werden nur Linienmuster verwendet.</value></data>
+  <data name="En_Rep25" xml:space="preserve"><value>Dieses Panel verändert sich mit dem Blickwinkel (TN): Die Ergebnisse gelten für die Kameraposition in der Bildschirmmitte.</value></data>
+  <data name="En_Rep26" xml:space="preserve"><value>Weißpunkt</value></data>
+  <data name="En_Rep27" xml:space="preserve"><value>Der Hersteller gibt ein Weiß von {0} K (Δuv {1}) und einen Farbraum vom {2}-Fachen von sRGB an (EDID-Daten, nicht gemessen).</value></data>
+  <data name="En_Rep28" xml:space="preserve"><value>Diesmal zu verrauscht für ein Urteil (±{0} je Kanal). Dunkle den Raum ab oder verbessere die Abschirmung um die Kamera und miss erneut.</value></data>
+  <data name="En_Rep29" xml:space="preserve"><value>Mittlere Grautöne sind im Vergleich zu Weiß {0} ({1} Kanalungleichgewicht bei Code {2}).</value></data>
+  <data name="En_Rep30" xml:space="preserve"><value>Dunklere Grautöne (um Code {0}) sind {1} ({2} Kanalungleichgewicht).</value></data>
+  <data name="En_Rep31" xml:space="preserve"><value>Grautöne sind von Weiß bis hinunter zu Code {0} neutral: Sie behalten den Ton von Weiß innerhalb von {1}.</value></data>
+  <data name="En_Rep32" xml:space="preserve"><value>Rot, Grün und Blau einzeln ergeben zusammen nicht das Grau (ihre Halblicht-Codes liegen {0} Codes vom Grau entfernt): Die Kanäle des Panels beeinflussen sich. Die Graubalance wird an Grautönen gemessen und ist davon nicht betroffen; die Kanal-Gammas beschreiben nur Einzelfarben.</value></data>
+  <data name="En_Rep33" xml:space="preserve"><value>rötlich</value></data>
+  <data name="En_Rep34" xml:space="preserve"><value>gelblich</value></data>
+  <data name="En_Rep35" xml:space="preserve"><value>grünlich</value></data>
+  <data name="En_Rep36" xml:space="preserve"><value>cyanfarben</value></data>
+  <data name="En_Rep37" xml:space="preserve"><value>bläulich</value></data>
+  <data name="En_Rep38" xml:space="preserve"><value>magentafarben</value></data>
+  <data name="En_Rep39" xml:space="preserve"><value>neutral</value></data>
+  <data name="En_Rep40" xml:space="preserve"><value>Effektives Gamma (Ziel {0})</value></data>
+  <data name="En_Rep41" xml:space="preserve"><value>Hälfte von Weiß bei Code (Ziel {0})</value></data>
+  <data name="En_Rep42" xml:space="preserve"><value>Farbstich im mittleren Grau</value></data>
+  <data name="En_Rep43" xml:space="preserve"><value>Farbstich im dunklen Grau (etwa 3 % von Weiß)</value></data>
+  <data name="En_Rep44" xml:space="preserve"><value>Abgesoffene Schatten</value></data>
+  <data name="En_Rep45" xml:space="preserve"><value>Abgeschnittene Lichter</value></data>
+  <data name="En_Rep46" xml:space="preserve"><value>nicht gemessen</value></data>
+  <data name="En_Rep47" xml:space="preserve"><value>Codes 0–{0}</value></data>
+  <data name="En_Rep48" xml:space="preserve"><value>keine</value></data>
+  <data name="En_Rep49" xml:space="preserve"><value>ja</value></data>
+  <data name="En_Rep50" xml:space="preserve"><value>Profil</value></data>
+  <data name="En_Rep52" xml:space="preserve"><value>Schwarz unter dem, was die Kamera sieht</value></data>
+  <data name="En_Rep53" xml:space="preserve"><value>nicht gemessen (Schnellprüfung)</value></data>
+  <data name="En_Rep54" xml:space="preserve"><value>nicht beurteilt</value></data>
+  <data name="En_Ins01" xml:space="preserve"><value>{0} wurde geschrieben (Kopie von SoftCal: {1}).</value></data>
+  <data name="En_Ins02" xml:space="preserve"><value>Die Kopie von {0}, die SoftCal angelegt hat, ist weg, deshalb ging die Installation nicht: Erstelle die Kalibrierung neu.</value></data>
+  <data name="En_Ins03" xml:space="preserve"><value>Der Lader von SoftCal läuft.</value></data>
+  <data name="En_Ins04" xml:space="preserve"><value>Der Lader von SoftCal ist jetzt nicht gestartet; er startet bei der nächsten Anmeldung.</value></data>
+  <data name="En_Ins05" xml:space="preserve"><value>Windows meldet Adapter und Quelle dieses Bildschirms nicht, deshalb wurde nichts geändert.</value></data>
+  <data name="En_Ins06" xml:space="preserve"><value>{0} ist wieder Standard.</value></data>
+  <data name="En_Ins07" xml:space="preserve"><value>{0} konnte nicht wieder als Standard festgelegt werden: {1}</value></data>
+  <data name="En_Ins08" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ wieder eingeschaltet, wie zuvor.</value></data>
+  <data name="En_Ins09" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ wieder ausgeschaltet, wie zuvor.</value></data>
+  <data name="En_Ins10" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ konnte nicht zurückgesetzt werden: {0}</value></data>
+  <data name="En_Ins11" xml:space="preserve"><value>Kurven der Grafikkarte wieder auf linear gesetzt.</value></data>
+  <data name="En_Ins12" xml:space="preserve"><value>Der Grafiktreiber hat die linearen Kurven abgelehnt; melde dich ab und wieder an, um sie zurückzusetzen.</value></data>
+  <data name="En_Ins13" xml:space="preserve"><value>Den Lader von SoftCal aus deinen Autostart-Apps entfernt und beendet.</value></data>
+  <data name="En_Ins14" xml:space="preserve"><value>Den Lader von SoftCal aus deinen Autostart-Apps entfernt; er beendet sich in wenigen Sekunden selbst.</value></data>
+  <data name="En_Ins15" xml:space="preserve"><value>Die Profilkopie von SoftCal fehlt: Entferne diese Kalibrierung und erstelle sie neu.</value></data>
+  <data name="En_Ins16" xml:space="preserve"><value>Die Grafikkarte enthält die Kalibrierungskurven (größte Abweichung {0} von 65535).</value></data>
+  <data name="En_Ins17" xml:space="preserve"><value>Die Grafikkarte enthält die Kalibrierungskurven nicht (größte Abweichung {0} von 65535).</value></data>
+  <data name="En_Ins18" xml:space="preserve"><value>Das Profil von SoftCal zu dem machen, das Windows Apps für diesen Bildschirm gibt (nur für deinen Benutzer).</value></data>
+  <data name="En_Ins19" xml:space="preserve"><value>Diese Kalibrierung stützt sich auf den Windows-eigenen Lader, der die Kurven auf 8 Bit gerundet lädt, und nur bei der Anmeldung und bei Profilwechsel.</value></data>
+  <data name="En_Ins20" xml:space="preserve"><value>Zum Lader von SoftCal wechseln: Er lädt die Kurven bei jeder Anmeldung und stellt sie wieder her, sobald sie zurückgesetzt werden (deine Autostart-Apps, ohne Administrator).</value></data>
+  <data name="En_Ins21" xml:space="preserve"><value>Der Lader von SoftCal ist nicht in deinen Autostart-Apps.</value></data>
+  <data name="En_Ins22" xml:space="preserve"><value>Deine Autostart-Apps starten eine andere Kopie des Laders von SoftCal.</value></data>
+  <data name="En_Ins23" xml:space="preserve"><value>Diese Kopie des Laders von SoftCal in deine Autostart-Apps aufnehmen und starten.</value></data>
+  <data name="En_Ins24" xml:space="preserve"><value>Der Lader von SoftCal startet bei der Anmeldung, läuft aber gerade nicht.</value></data>
+  <data name="En_Ins25" xml:space="preserve"><value>Den Lader von SoftCal starten.</value></data>
+  <data name="En_Ins26" xml:space="preserve"><value>Der Lader von SoftCal läuft und startet bei jeder Anmeldung.</value></data>
+  <data name="En_Ins27" xml:space="preserve"><value>„Windows-Bildschirmkalibrierung verwenden“ ist noch an, so wie SoftCal es eingestellt hat.</value></data>
+  <data name="En_Ins28" xml:space="preserve"><value>„Windows-Bildschirmkalibrierung verwenden“ wieder ausschalten, wie vor SoftCal (Administratorabfrage).</value></data>
+  <data name="En_Ins29" xml:space="preserve"><value>„Windows-Bildschirmkalibrierung verwenden“ ist auch an: Windows lädt die Kurven ebenfalls, auf 8 Bit gerundet; der Lader von SoftCal erledigt das in voller Genauigkeit.</value></data>
+  <data name="En_Ins30" xml:space="preserve"><value>„Windows-Bildschirmkalibrierung verwenden“ ausschalten, damit nur der Lader von SoftCal die Kurven setzt (Administratorabfrage).</value></data>
+  <data name="En_Ins31" xml:space="preserve"><value>Der Lader von SoftCal pausiert oder hält sich eventuell zurück: siehe {0}.</value></data>
+  <data name="En_Ins32" xml:space="preserve"><value>Die Kurven jetzt in die Grafikkarte laden.</value></data>
+  <data name="En_Ins33" xml:space="preserve"><value>{0} ist für deinen Benutzer wieder der Standard des Bildschirms.</value></data>
+  <data name="En_Ins34" xml:space="preserve"><value>Windows wollte {0} nicht wieder als Standard festlegen: {1}</value></data>
+  <data name="En_Ins35" xml:space="preserve"><value>Den Lader von SoftCal zu deinen Autostart-Apps hinzugefügt (Task-Manager › Autostart-Apps).</value></data>
+  <data name="En_Ins36" xml:space="preserve"><value>Die Kurven wurden jetzt in die Grafikkarte geladen.</value></data>
+  <data name="En_Ins37" xml:space="preserve"><value>Der Grafiktreiber hat die Kurven gerade abgelehnt.</value></data>
+  <data name="En_Ins38" xml:space="preserve"><value>Windows meldet Adapter und Quelle dieses Bildschirms nicht, deshalb kann ihm das Profil nicht zugeordnet werden.</value></data>
+  <data name="En_Ins39" xml:space="preserve"><value>Zu den Farbprofilen von Windows hinzugefügt ({0}).</value></data>
+  <data name="En_Ins40" xml:space="preserve"><value>Windows wollte das Profil nicht hinzufügen: {0}</value></data>
+  <data name="En_Ins41" xml:space="preserve"><value>Windows nennt das Gerät dieses Bildschirms nicht, deshalb ließ sich „Eigene Einstellungen für dieses Gerät verwenden“ nicht einschalten: Apps bekommen eventuell weiter das Systemprofil dafür.</value></data>
+  <data name="En_Ins42" xml:space="preserve"><value>Für deinen Benutzer zum Standardprofil von {0} gemacht.</value></data>
+  <data name="En_Ins43" xml:space="preserve"><value>Zugeordnet, aber Windows meldet „{0}“ als Standard.</value></data>
+  <data name="En_Ins44" xml:space="preserve"><value>Windows wollte das Profil dem Bildschirm nicht zuordnen: {0}</value></data>
+  <data name="En_Ins45" xml:space="preserve"><value>{0} wieder aus den Farbprofilen von Windows entfernt.</value></data>
+  <data name="En_Ins46" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ wieder ausgeschaltet.</value></data>
+  <data name="En_Ins47" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ konnte nicht wieder ausgeschaltet werden: {0}</value></data>
+  <data name="En_Ins48" xml:space="preserve"><value>das vorherige Profil von SoftCal</value></data>
+  <data name="En_Ins49" xml:space="preserve"><value>Den Lader von SoftCal zu deinen Autostart-Apps hinzugefügt (Task-Manager › Autostart-Apps): Er lädt die Kurven bei jeder Anmeldung und stellt sie wieder her, sobald Windows sie zurücksetzt.</value></data>
+  <data name="En_Ins50" xml:space="preserve"><value>Der Grafiktreiber hat die Kurven gerade abgelehnt; der Lader von SoftCal versucht es weiter.</value></data>
+  <data name="En_Ins51" xml:space="preserve"><value>Kalibrierungslader von Windows: {0}</value></data>
+  <data name="En_Ins52" xml:space="preserve"><value>„Windows-Bildschirmkalibrierung verwenden“ blieb unverändert ({0}).</value></data>
+  <data name="En_Ins53" xml:space="preserve"><value>Windows sagt nicht, welches Profil es Apps für diesen Bildschirm gibt.</value></data>
+  <data name="En_Ins54" xml:space="preserve"><value>Windows gibt Apps für diesen Bildschirm das Profil von SoftCal.</value></data>
+  <data name="En_Ins55" xml:space="preserve"><value>Windows gibt Apps für diesen Bildschirm {0}, nicht das Profil von SoftCal.</value></data>
+  <data name="En_Ins56" xml:space="preserve"><value>Windows gibt Apps für diesen Bildschirm das Systemprofil ({0}), nicht das von SoftCal: „Eigene Einstellungen für dieses Gerät verwenden“ ist aus.</value></data>
+  <data name="En_Ins57" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ war dafür schon an.</value></data>
+  <data name="En_Ins58" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ dafür eingeschaltet, damit Windows Apps dein Profil gibt.</value></data>
+  <data name="En_Ins59" xml:space="preserve"><value>„Eigene Einstellungen für dieses Gerät verwenden“ dafür eingeschaltet, damit Windows Apps dein Profil statt des Systemprofils {0} gibt.</value></data>
+  <data name="En_Ins60" xml:space="preserve"><value>Windows wollte „Eigene Einstellungen für dieses Gerät verwenden“ nicht einschalten ({0}): Apps bekommen eventuell weiter das Systemprofil.</value></data>
+  <data name="En_Ins61" xml:space="preserve"><value>{0} ({1}) vom Bildschirm entfernt.</value></data>
+  <data name="En_Ins62" xml:space="preserve"><value>{0} war nicht mehr zugeordnet ({1}).</value></data>
+  <data name="En_Ins63" xml:space="preserve"><value>{0} aus den Farbprofilen von Windows entfernt.</value></data>
+  <data name="En_Ins64" xml:space="preserve"><value>kein Profil</value></data>
+  <data name="En_Cal01" xml:space="preserve"><value>Der Bildschirm wird so gemessen, wie er ist (ohne Kalibrierungskurven) …</value></data>
+  <data name="En_Cal02" xml:space="preserve"><value>Durchgang {0}: Messung mit ihnen …</value></data>
+  <data name="En_Cal03" xml:space="preserve"><value>Messung mit eingeschalteten installierten Kalibrierungskurven …</value></data>
+  <data name="En_Cal04" xml:space="preserve"><value>Gamma {0}, neutrale Grautöne</value></data>
+  <data name="En_Cal05" xml:space="preserve"><value>Gamma {0}, Grautöne wie sie sind</value></data>
+  <data name="En_Cal06" xml:space="preserve"><value>sRGB-Kurve, neutrale Grautöne</value></data>
+  <data name="En_Cal07" xml:space="preserve"><value>sRGB-Kurve, Grautöne wie sie sind</value></data>
+  <data name="En_Cal08" xml:space="preserve"><value>eigener Tonwert, neutrale Grautöne</value></data>
+  <data name="En_Cal09" xml:space="preserve"><value>eigener Tonwert, Grautöne wie sie sind</value></data>
+  <data name="En_Rep60" xml:space="preserve"><value>rötlich ({0})</value></data>
+  <data name="En_Rep61" xml:space="preserve"><value>gelblich ({0})</value></data>
+  <data name="En_Rep62" xml:space="preserve"><value>grünlich ({0})</value></data>
+  <data name="En_Rep63" xml:space="preserve"><value>cyanfarben ({0})</value></data>
+  <data name="En_Rep64" xml:space="preserve"><value>bläulich ({0})</value></data>
+  <data name="En_Rep65" xml:space="preserve"><value>magentafarben ({0})</value></data>
+  <data name="En_Rep66" xml:space="preserve"><value>neutral ({0})</value></data>
+  <data name="En_Cal10" xml:space="preserve"><value>Durchgang {0}: Testkurven werden in die Grafikkarte geladen ({1} von 256 Stufen erhalten; danach zurückgesetzt) …</value></data>
+  <data name="En_Cal11" xml:space="preserve"><value>Der Grafiktreiber hat die Kalibrierungskurven abgelehnt, deshalb kann eine Windows-Kalibrierungsdatei auf diesem Bildschirm nicht wirken. Eine Datei nur mit Profil ist trotzdem möglich.</value></data>
+  <data name="Cal_NotDoneRedirected" xml:space="preserve"><value>Nicht erledigt: Diese Kopie von SoftCal läuft in einer anderen App ({0}), und Windows behält ihre Einstellungsänderungen in dieser App, sodass Windows sie nicht sehen würde. Schließ SoftCal und starte es über den Explorer (run.bat) oder das Startmenü.</value></data>
+  <data name="Cal_SimulatedDisplay" xml:space="preserve"><value>Simulierter Bildschirm</value></data>
+  <data name="Cal_Display" xml:space="preserve"><value>Bildschirm</value></data>
+  <data name="Cal_CurvesDropped" xml:space="preserve"><value>Die zuvor erstellten Kurven galten für einen anderen Bildschirm, ein anderes Profil oder den Simulator und wurden deshalb verworfen.</value></data>
+  <data name="Cal_BaseSimulator" xml:space="preserve"><value>Simulator: ein Demo-Bildschirm; auf diesem PC ändert sich nichts.</value></data>
+  <data name="Cal_BasePlaceCamera" xml:space="preserve"><value>Platziere die Kamera (Schritt 2), um zu erstellen oder nachzumessen. „Prüfen“ und „Entfernen“ gehen auch ohne.</value></data>
+  <data name="Cal_BaseStartsFrom" xml:space="preserve"><value>Beginnt mit dem Bericht, gemessen um {0}.</value></data>
+  <data name="Cal_BaseMeasuresFirst" xml:space="preserve"><value>Misst zuerst den Bildschirm (etwa 2 Minuten).</value></data>
+  <data name="Cal_ColNow" xml:space="preserve"><value>Jetzt (ohne Kurven)</value></data>
+  <data name="Cal_ColWithCurves" xml:space="preserve"><value>Mit den Kurven</value></data>
+  <data name="Cal_TargetFor" xml:space="preserve"><value>Ziel: {0}, für {1}.</value></data>
+  <data name="Cal_TargetForProfile" xml:space="preserve"><value>Ziel: {0}, für {1}, Profil {2}.</value></data>
+  <data name="Cal_StartingFrom" xml:space="preserve"><value>Ausgangspunkt ist die Messung von {0}.</value></data>
+  <data name="Cal_CreateDone" xml:space="preserve"><value>Fertig, und die Kurven der Grafikkarte sind wieder wie vorher. „Installieren“ richtet diese Kurven in Windows ein; „Verwerfen“ löscht sie.</value></data>
+  <data name="Cal_CreateCancelled" xml:space="preserve"><value>Abgebrochen. Die Kurven der Grafikkarte und alles andere Geänderte sind wieder wie vorher.</value></data>
+  <data name="Cal_LevelsKept" xml:space="preserve"><value>Erhaltene Stufen (Rot / Grün / Blau, von 256)</value></data>
+  <data name="Cal_LogNotSaved" xml:space="preserve"><value>Das Protokoll konnte nicht gespeichert werden: {0}</value></data>
+  <data name="Cal_NotInstalledOther" xml:space="preserve"><value>Nicht installiert: Diese Kurven wurden für einen anderen Bildschirm, ein anderes Profil oder den Simulator erstellt. Erstelle sie für diesen neu.</value></data>
+  <data name="Cal_SimWritten" xml:space="preserve"><value>Simulator: Das Farbprofil wurde nach {0} geschrieben, nicht installiert.</value></data>
+  <data name="Cal_ProfileNotWritten" xml:space="preserve"><value>Das Farbprofil konnte nicht geschrieben werden: {0}</value></data>
+  <data name="Cal_NotInstalled" xml:space="preserve"><value>Nicht installiert: {0}</value></data>
+  <data name="Cal_Installed" xml:space="preserve"><value>Installiert, als Kalibrierung des Profils {0}. Der Lader von SoftCal hält die Kurven ab jetzt geladen; klick jederzeit auf „Prüfen“, und auf „Nachmessen“, um das Ergebnis zu messen.</value></data>
+  <data name="Cal_ProfileCouldNotKeep" xml:space="preserve"><value>Das Profil {0} konnte sie nicht speichern ({1}): Ein späteres Laden des Profils würde sie nicht zurückbringen.</value></data>
+  <data name="Cal_NotInstalledNothing" xml:space="preserve"><value>Nicht installiert. Sonst wurde nichts geändert.</value></data>
+  <data name="Cal_InstallStoppedNothing" xml:space="preserve"><value>Installation abgebrochen: {0} Es wurde nichts festgehalten, deshalb kann „Entfernen“ es nicht rückgängig machen: Prüfe das Profil des Bildschirms unter Einstellungen › System › Anzeige › Farbprofil.</value></data>
+  <data name="Cal_InstallStoppedRemove" xml:space="preserve"><value>Installation abgebrochen: {0} Mit „Entfernen“ setzt du zurück, was bisher getan wurde.</value></data>
+  <data name="Cal_ConfirmInstall" xml:space="preserve"><value>Diese Kalibrierung für {0}, Profil {1}, installieren?</value></data>
+  <data name="Cal_ConfirmAdds" xml:space="preserve"><value>• Fügt {0} zu den Farbprofilen von Windows hinzu ({1}).</value></data>
+  <data name="Cal_ConfirmDefault" xml:space="preserve"><value>• Macht es zum Standardprofil dieses Bildschirms für deinen Benutzer (jetzt: {0}) und schaltet „Eigene Einstellungen für dieses Gerät verwenden“ ein, damit Windows es statt des Systemprofils nutzt ({1}).</value></data>
+  <data name="Cal_None" xml:space="preserve"><value>keines</value></data>
+  <data name="Cal_ConfirmLoader" xml:space="preserve"><value>• Fügt den Lader von SoftCal zu deinen Autostart-Apps hinzu (Task-Manager › Autostart-Apps): Er lädt die Kurven bei jeder Anmeldung und stellt sie wieder her, sobald Windows sie zurücksetzt. Ohne Administratorabfrage.</value></data>
+  <data name="Cal_ConfirmWindowsLoaderOff" xml:space="preserve"><value>• Schaltet „Windows-Bildschirmkalibrierung verwenden“ wieder aus, wie vor SoftCal: Sie kann die Kurven hier nicht laden (Windows fragt einmal nach Administratorrechten).</value></data>
+  <data name="Cal_ConfirmLoadsNow" xml:space="preserve"><value>• Lädt die Kurven jetzt in die Grafikkarte.</value></data>
+  <data name="Cal_ConfirmHdrNote" xml:space="preserve"><value>Hinweis: HDR oder die automatische Farbverwaltung ist für diesen Bildschirm an, und Windows ignoriert dann Kalibrierungskurven. Schalte sie unter Einstellungen › System › Anzeige aus, um sie zu nutzen.</value></data>
+  <data name="Cal_ConfirmRemoveNote" xml:space="preserve"><value>„Entfernen“ setzt alles zurück. Die Kurven passen nur zum Profil {0}: Lädst du in Schritt 1 ein anderes, wechselt SoftCal zu dessen Kalibrierung oder entfernt diese.</value></data>
+  <data name="Cal_Discarded" xml:space="preserve"><value>Verworfen: Nichts wurde installiert.</value></data>
+  <data name="Cal_CouldNotCheck" xml:space="preserve"><value>Prüfung nicht möglich: {0}</value></data>
+  <data name="Cal_RepairQuestion" xml:space="preserve"><value>Die Prüfung hat etwas zu beheben gefunden (siehe Protokoll). Jetzt beheben?</value></data>
+  <data name="Cal_RemovePutsBack" xml:space="preserve"><value>„Entfernen“ setzt alles zurück.</value></data>
+  <data name="Cal_VerifyNeedsLoaded" xml:space="preserve"><value>„Nachmessen“ misst, was Windows mit geladener Kalibrierung zeigt, deshalb würde es jetzt nichts aussagen.</value></data>
+  <data name="Cal_ColBefore" xml:space="preserve"><value>Vor dem Kalibrieren (ohne Kurven)</value></data>
+  <data name="Cal_ColNowCalibrated" xml:space="preserve"><value>Jetzt, kalibriert ({0})</value></data>
+  <data name="Cal_TrialVsNow" xml:space="preserve"><value>Test um {0}: Gamma {1}, Hälfte von Weiß bei Code {2}. Jetzt: Gamma {3}, Hälfte von Weiß bei Code {4}.</value></data>
+  <data name="Cal_VerifyDone" xml:space="preserve"><value>Fertig.</value></data>
+  <data name="Cal_VerifyMatches" xml:space="preserve"><value>Fertig: Der Bildschirm zeigt, was der Test gemessen hat, die installierte Kalibrierung wirkt also wie gedacht.</value></data>
+  <data name="Cal_VerifyDiffers" xml:space="preserve"><value>Fertig, aber der Bildschirm weicht um mehr als einen Code vom Test ab: Der Monitor (oder die Position der Kamera) hat sich seitdem verändert. Erstelle die Kalibrierung neu, wenn das so bleibt.</value></data>
+  <data name="Cal_CancelledNothing" xml:space="preserve"><value>Abgebrochen. Es wurde nichts geändert.</value></data>
+  <data name="Cal_Details" xml:space="preserve"><value>Details: {0}</value></data>
+  <data name="Cal_CouldNotRead" xml:space="preserve"><value>Die installierte Kalibrierung konnte nicht gelesen werden: {0}</value></data>
+  <data name="Cal_ConfirmRemove" xml:space="preserve"><value>Kalibrierung von SoftCal von {0} entfernen?</value></data>
+  <data name="Cal_RemoveFile" xml:space="preserve"><value>• Entfernt {0} vom Bildschirm und aus den Farbprofilen von Windows.</value></data>
+  <data name="Cal_RemoveDefault" xml:space="preserve"><value>• Macht {0} wieder zu deinem Standard.</value></data>
+  <data name="Cal_RemoveDefaultPerUserOff" xml:space="preserve"><value>• Macht {0} wieder zu deinem Standard und schaltet „Eigene Einstellungen für dieses Gerät verwenden“ wieder aus (Windows nutzt dann wie vorher das Systemprofil).</value></data>
+  <data name="Cal_NoProfile" xml:space="preserve"><value>kein Profil</value></data>
+  <data name="Cal_RemoveLinear" xml:space="preserve"><value>• Setzt die Kurven der Grafikkarte wieder auf linear.</value></data>
+  <data name="Cal_RemoveLoader" xml:space="preserve"><value>• Entfernt den Lader von SoftCal aus deinen Autostart-Apps und beendet ihn.</value></data>
+  <data name="Cal_KeepLoader" xml:space="preserve"><value>• Behält den Lader von SoftCal für den anderen kalibrierten Bildschirm.</value></data>
+  <data name="Cal_WindowsLoaderBackOn" xml:space="preserve"><value>• Schaltet „Windows-Bildschirmkalibrierung verwenden“ wieder ein, wie zuvor (Administratorabfrage).</value></data>
+  <data name="Cal_WindowsLoaderBackOff" xml:space="preserve"><value>• Schaltet „Windows-Bildschirmkalibrierung verwenden“ wieder aus, wie zuvor (Administratorabfrage).</value></data>
+  <data name="Cal_WindowsLoaderLeft" xml:space="preserve"><value>• Lässt „Windows-Bildschirmkalibrierung verwenden“, wie es jetzt ist.</value></data>
+  <data name="Cal_ProfileStillNames" xml:space="preserve"><value>Das Profil {0} verweist noch darauf ({1}).</value></data>
+  <data name="Cal_Removed" xml:space="preserve"><value>Entfernt.</value></data>
+  <data name="Cal_RemoveStopped" xml:space="preserve"><value>Entfernen abgebrochen: {0}</value></data>
+  <data name="Cal_InstalledSimulator" xml:space="preserve"><value>Simulator: Auf diesem PC ist nichts installiert.</value></data>
+  <data name="Cal_NoneInstalled" xml:space="preserve"><value>Keine Kalibrierung von SoftCal installiert.</value></data>
+  <data name="Cal_InstalledNoProfile" xml:space="preserve"><value>Installiert: keine Kalibrierung eines Profils ({0}, {1}).</value></data>
+  <data name="Cal_InstalledOwner" xml:space="preserve"><value>Installiert: Kalibrierung von {2} ({0}, {1}).</value></data>
+  <data name="Cal_InstalledNotThis" xml:space="preserve"><value>Gehört nicht zu {0}: Lade {0} in Schritt 1, um zu wechseln.</value></data>
+  <data name="Cal_SaveFile" xml:space="preserve"><value>Datei speichern</value></data>
+  <data name="Cal_Install" xml:space="preserve"><value>Installieren …</value></data>
+  <data name="Ph_CannotLook" xml:space="preserve"><value>Dieser PC kann nicht nach Handys im Netzwerk suchen ({0}): Tippe die Adresse ein, die das Handy anzeigt.</value></data>
+  <data name="Ph_TypeCode6" xml:space="preserve"><value>Tippe den 6-stelligen Code ein, den SoftCal Camera auf dem Handy anzeigt.</value></data>
+  <data name="Ph_ChooseOrType" xml:space="preserve"><value>Wähle das Handy oder tippe die angezeigte Adresse ein.</value></data>
+  <data name="Ph_NoAnswer" xml:space="preserve"><value>Das Handy hat nicht geantwortet.</value></data>
+  <data name="Ph_Disconnected" xml:space="preserve"><value>Die Verbindung zum Handy wurde getrennt: {0}</value></data>
+  <data name="Ph_DisconnectedShort" xml:space="preserve"><value>Getrennt.</value></data>
+  <data name="Ph_Tube" xml:space="preserve"><value>Kleb eine schwarze Papierröhre (etwa {0} cm) um die Hauptkamera des Handys.</value></data>
+  <data name="Ph_Connected" xml:space="preserve"><value>Verbunden mit {0}.</value></data>
+  <data name="Ph_ConnectedCannot" xml:space="preserve"><value>Verbunden mit {0}, aber es kann nicht messen: {1}</value></data>
+  <data name="Ph_Connecting" xml:space="preserve"><value>Wird verbunden …</value></data>
+  <data name="Ph_OpenApp" xml:space="preserve"><value>Öffne SoftCal Camera auf dem Handy (gleiches WLAN): Es erscheint hier, oder tippe seine Adresse ein.</value></data>
+  <data name="Ph_TypeCodeThenConnect" xml:space="preserve"><value>Tippe den Code ein, den das Handy anzeigt, und klick dann auf „Verbinden“.</value></data>
+  <data name="En_Ph01" xml:space="preserve"><value>Das Handy unter {0} hat nicht geantwortet. Prüfe, ob SoftCal Camera darauf geöffnet ist und ob Handy und PC im selben Netzwerk sind.</value></data>
+  <data name="En_Ph02" xml:space="preserve"><value>Das Handy spricht Version {0} der Verbindung und SoftCal Version {1}: Aktualisiere die ältere.</value></data>
+  <data name="En_Ph03" xml:space="preserve"><value>Das Handy konnte nicht nachweisen, dass es den Code kennt: Es ist nicht das Handy, das du meintest.</value></data>
+  <data name="En_Ph04" xml:space="preserve"><value>Das Handy hat die Kopplung nicht rechtzeitig abgeschlossen.</value></data>
+  <data name="En_Ph05" xml:space="preserve"><value>Das Handy hat die Kopplung nicht abgeschlossen: {0}</value></data>
+  <data name="En_Ph06" xml:space="preserve"><value>Das Handy hat die Verbindung während der Kopplung geschlossen.</value></data>
+  <data name="En_Ph07" xml:space="preserve"><value>Das Handy hat die Verbindung geschlossen.</value></data>
+  <data name="En_Ph08" xml:space="preserve"><value>SoftCal hat die Verbindung geschlossen.</value></data>
+  <data name="En_Ph09" xml:space="preserve"><value>Die Verbindung zum Handy ist abgebrochen: {0}</value></data>
+  <data name="En_Ph10" xml:space="preserve"><value>Das Handy ist nicht verbunden.</value></data>
+  <data name="En_Ph11" xml:space="preserve"><value>Das Handy hat nicht innerhalb von {0} s geantwortet.</value></data>
+  <data name="En_Ph12" xml:space="preserve"><value>Das Handy hat {0} s lang kein Bild gesendet: Seine Kamera hat angehalten (ist SoftCal Camera noch geöffnet, im Vordergrund?).</value></data>
+  <data name="En_Ph13" xml:space="preserve"><value>Bei der Kamera dieses Handys können Apps die Belichtung nicht einstellen (manuelle Belichtung), deshalb kann es nicht messen. Eine Webcam oder ein anderes Handy kann es.</value></data>
+  <data name="En_Ph14" xml:space="preserve"><value>Die Kamera dieses Handys bietet einen zu kleinen Belichtungsbereich zum Messen.</value></data>
+  <data name="En_Ph15" xml:space="preserve"><value>Das Handy hat ein Bild gesendet, das nicht zu seiner Größe passt.</value></data>
+  <data name="Rep_NoEarlier" xml:space="preserve"><value>Noch kein früherer Bericht zu diesem Monitor: Miss nach einer Änderung erneut, um zu vergleichen.</value></data>
+  <data name="Rep_EarlierItem" xml:space="preserve"><value>{0} — Gamma {1}</value></data>
+  <data name="Rep_Better" xml:space="preserve"><value>besser ✓</value></data>
+  <data name="Rep_Worse" xml:space="preserve"><value>schlechter ✗</value></data>
+  <data name="Rep_Same" xml:space="preserve"><value>gleich</value></data>
+  <data name="Rep_NameProfile" xml:space="preserve"><value>{0} (Profil {1})</value></data>
+  <data name="Rep_Title" xml:space="preserve"><value>{0}: Gamma {1}, mittleres Grau {2}, Kontrast {3}</value></data>
+  <data name="Rep_Finding" xml:space="preserve"><value>{0} · {1}: {2}</value></data>
+  <data name="Rep_LevelInfo" xml:space="preserve"><value>Hinweis</value></data>
+  <data name="Rep_LevelWarning" xml:space="preserve"><value>Warnung</value></data>
+  <data name="Rep_LevelProblem" xml:space="preserve"><value>Problem</value></data>
+  <data name="En_Rep55" xml:space="preserve"><value>Simulierter Bildschirm</value></data>
+  <data name="En_Rep56" xml:space="preserve"><value>Simulierter Bildschirm und Kamera (keine Hardware wird angefasst).</value></data>
+  <data name="Main_PhotoNavButton_Content" xml:space="preserve"><value>Von einem Foto messen (Test)</value></data>
+  <data name="Main_PhotoTitle" xml:space="preserve"><value>Von einem Foto messen (Test)</value></data>
+  <data name="Main_PhotoLead" xml:space="preserve"><value>Zeig die Tonkarte auf einem Monitor, fotografiere sie mit dem Handy und öffne das Foto hier: SoftCal ermittelt daraus Gamma und Graubalance des Monitors. Am Monitor und in Windows wird nichts geändert.</value></data>
+  <data name="Main_PhotoShowTitle" xml:space="preserve"><value>1. Karte anzeigen</value></data>
+  <data name="Main_PhotoMonitorList_Name" xml:space="preserve"><value>Monitor für die Karte</value></data>
+  <data name="Main_ShowCardButton_Content" xml:space="preserve"><value>Karte anzeigen</value></data>
+  <data name="Main_PhotoShowHint" xml:space="preserve"><value>Die Karte füllt den ganzen Monitor, ein Kartenpixel pro Bildschirmpixel. Eine beliebige Taste oder ein Klick schließt sie.</value></data>
+  <data name="Main_PhotoShootTitle" xml:space="preserve"><value>2. Foto aufnehmen</value></data>
+  <data name="Main_PhotoShootTips" xml:space="preserve"><value>• Am besten: ProRAW (Einstellungen › Kamera › Formate › Apple ProRAW). Ein normales Foto ergibt nur eine Schätzung.
+• Der ganze Bildschirm im Bild, mit seinen vier Eckmarken; das Handy gerade vor dem Bildschirm, mit dem 1×-Objektiv.
+• Lampen, die sich im Bildschirm spiegeln, ausschalten; keine Spiegelung darauf.
+• Halt still oder stütz das Handy ab; tippe auf den Bildschirm und halte, um die Belichtung zu sperren.
+• Kopiere das Foto auf diesen PC (USB-Kabel oder ein Ersatz für AirDrop): Es wird nirgendwohin gesendet.</value></data>
+  <data name="Main_PhotoPickTitle" xml:space="preserve"><value>3. Foto öffnen</value></data>
+  <data name="Main_PickPhotoButton_Content" xml:space="preserve"><value>Foto auswählen …</value></data>
+  <data name="Main_PhotoDropHint" xml:space="preserve"><value>oder zieh es auf diese Seite</value></data>
+  <data name="Main_PhotoLevelList_Name" xml:space="preserve"><value>Gemessene Graustufen</value></data>
+  <data name="Main_PhotoMessageList_Name" xml:space="preserve"><value>Hinweise zum Foto</value></data>
+  <data name="Pm_CardDoesNotFit" xml:space="preserve"><value>Die Karte ist für einen Querformat-Bildschirm mit mindestens 640 × 480 Pixeln ausgelegt.</value></data>
+  <data name="Pm_PickTitle" xml:space="preserve"><value>Foto der Karte auswählen</value></data>
+  <data name="Pm_PickFilter" xml:space="preserve"><value>Fotos (DNG, JPEG, HEIC, PNG, TIFF)</value></data>
+  <data name="Pm_ChooseMonitor" xml:space="preserve"><value>Wähle zuerst den Monitor, dessen Karte auf dem Foto ist.</value></data>
+  <data name="Pm_CouldNotOpen" xml:space="preserve"><value>Die Datei konnte nicht geöffnet werden: {0}</value></data>
+  <data name="Pm_StatusMeasured" xml:space="preserve"><value>Gemessen (relativ zu Weiß und Schwarz des Bildschirms)</value></data>
+  <data name="Pm_StatusEstimated" xml:space="preserve"><value>Schätzung (das Handy hat das Foto bearbeitet)</value></data>
+  <data name="Pm_StatusUnavailable" xml:space="preserve"><value>Konnte nicht gemessen werden</value></data>
+  <data name="Pm_Gamma" xml:space="preserve"><value>Gamma {0}</value></data>
+  <data name="Pm_GammaEstimate" xml:space="preserve"><value>Gamma etwa {0} (zwischen {1} und {2})</value></data>
+  <data name="Pm_Level" xml:space="preserve"><value>Bei {0} % des Lichts von Weiß: Code {1}, Grautöne {2}</value></data>
+  <data name="En_Pm01" xml:space="preserve"><value>Die Datei ist größer als {0} MB.</value></data>
+  <data name="En_Pm02" xml:space="preserve"><value>Die Datei ist leer.</value></data>
+  <data name="En_Pm03" xml:space="preserve"><value>Diese Datei ist kein Foto, das SoftCal lesen kann (JPEG, PNG, TIFF, DNG oder HEIC).</value></data>
+  <data name="En_Pm04" xml:space="preserve"><value>Die Datei ist beschädigt oder unvollständig: {0}</value></data>
+  <data name="En_Pm05" xml:space="preserve"><value>Sie enthält ein Farbprofil (iPhone-Fotos sind meist Display P3); SoftCal vergleicht Grautöne, die nicht davon abhängen.</value></data>
+  <data name="En_Pm06" xml:space="preserve"><value>Ein PNG ist meist ein Screenshot oder eine exportierte Kopie: Die Datei der Kamera selbst (DNG oder JPEG) ist besser.</value></data>
+  <data name="En_Pm07" xml:space="preserve"><value>DNG {0} mit demosaikierten linearen Daten (wie bei Apple ProRAW).</value></data>
+  <data name="En_Pm08" xml:space="preserve"><value>DNG {0} mit dem Rohmosaik des Sensors.</value></data>
+  <data name="En_Pm09" xml:space="preserve"><value>DNG {0}, dessen Hauptbild keine Rohdaten sind (photometric {1}).</value></data>
+  <data name="En_Pm10" xml:space="preserve"><value>Ein TIFF aus einer App kann bearbeitete oder lineare Daten enthalten; SoftCal behandelt es als bearbeitet.</value></data>
+  <data name="En_Pm11" xml:space="preserve"><value>Dieses DNG ist mit JPEG XL komprimiert, das SoftCal noch nicht dekodieren kann. Nimm ProRAW mit der Einstellung „Lossless“ auf, falls das Handy sie anbietet, oder ein JPEG für eine Schätzung.</value></data>
+  <data name="En_Pm12" xml:space="preserve"><value>Das Hauptbild des DNG sind keine linearen Rohdaten.</value></data>
+  <data name="En_Pm13" xml:space="preserve"><value>Windows öffnet HEIC nur mit den HEIF- und HEVC-Erweiterungen (die HEVC-Erweiterung ist eventuell kostenpflichtig). Stell das iPhone auf „Maximale Kompatibilität“ (JPEG) oder nimm ProRAW.</value></data>
+  <data name="En_Pm14" xml:space="preserve"><value>Das Bild ist zu klein ({0} × {1}): Auf jeder Seite sind mindestens {2} Pixel nötig.</value></data>
+  <data name="En_Pm15" xml:space="preserve"><value>Das Handy hat dieses Bild bearbeitet (Tonkurve, lokaler Kontrast, Rauschunterdrückung), deshalb ist das Ergebnis nur eine Schätzung. ProRAW (DNG) wird gemessen.</value></data>
+  <data name="En_Pm16" xml:space="preserve"><value>Das Foto enthält keine Belichtungszeit und ISO, deshalb können die Aufnahmen nicht miteinander verglichen werden.</value></data>
+  <data name="En_Pm17" xml:space="preserve"><value>Das Foto enthält keine Belichtungszeit und ISO.</value></data>
+  <data name="En_Pm18" xml:space="preserve"><value>Nicht mit einem iPhone aufgenommen ({0} {1}): Der Import ist auf iPhone-Dateien abgestimmt.</value></data>
+  <data name="En_Pm19" xml:space="preserve"><value>Die Belichtung war automatisch: Sperre sie (AE/AF-Sperre), damit jede Aufnahme einer Serie gleich belichtet ist.</value></data>
+  <data name="En_Pm20" xml:space="preserve"><value>Die Pixel konnten nicht gelesen werden: {0}</value></data>
+  <data name="En_Pm21" xml:space="preserve"><value>Windows konnte dieses HEIC-Bild nicht öffnen (dafür sind die HEIF- und HEVC-Erweiterungen nötig). Stell das iPhone auf „Maximale Kompatibilität“ (JPEG) oder nimm ProRAW.</value></data>
+  <data name="En_Pm22" xml:space="preserve"><value>Windows konnte dieses Bild nicht dekodieren; vielleicht ist es beschädigt.</value></data>
+  <data name="En_Pm23" xml:space="preserve"><value>Die Eckmarken der Karte wurden nicht gefunden: Der ganze Bildschirm muss im Bild sein, scharf und nicht zu klein.</value></data>
+  <data name="En_Pm24" xml:space="preserve"><value>Nur {0} der 4 Eckmarken der Karte wurden gefunden: Der ganze Bildschirm muss im Bild sein.</value></data>
+  <data name="En_Pm25" xml:space="preserve"><value>Die Eckmarken der Karte ließen sich nicht vom Rest des Bildes unterscheiden.</value></data>
+  <data name="En_Pm26" xml:space="preserve"><value>Die Ecken der Karte ergeben keine brauchbare Form.</value></data>
+  <data name="En_Pm27" xml:space="preserve"><value>Die Ausrichtungsmarke der Karte ist unklar (zu wenig Kontrast zwischen Hell und Dunkel).</value></data>
+  <data name="En_Pm28" xml:space="preserve"><value>Die Nummer der Karte konnte nicht gelesen werden.</value></data>
+  <data name="En_Pm29" xml:space="preserve"><value>Das ist ein Foto von Karte {0}, nicht von Karte {1}.</value></data>
+  <data name="En_Pm30" xml:space="preserve"><value>Das Feld „{0}“ liegt außerhalb des Bildes oder ist darin zu klein.</value></data>
+  <data name="En_Pm31" xml:space="preserve"><value>Das Feld „{0}“ ist abgeschnitten (zu hell für die Belichtung): Verringere die Belichtung.</value></data>
+  <data name="En_Pm32" xml:space="preserve"><value>Das Feld „{0}“ ist auf einer Seite heller: Halte Spiegelungen vom Bildschirm fern.</value></data>
+  <data name="En_Pm33" xml:space="preserve"><value>Das Feld „{0}“ ist im Bild zu klein oder zu verrauscht zum Messen: Geh mit dem Handy näher heran.</value></data>
+  <data name="En_Pm34" xml:space="preserve"><value>Die Bearbeitung des Handys ist nicht bekannt: Das Gamma ist {0}, wenn das Handy der sRGB-Kurve folgt, und bei anderen üblichen Kurven zwischen {1} und {2}; ein stark bearbeitetes Foto kann weiter abweichen. Ein ProRAW-Foto misst es.</value></data>
+  <data name="En_Pm35" xml:space="preserve"><value>Die Karte konnte nicht gelesen werden.</value></data>
+  <data name="En_Pm36" xml:space="preserve"><value>Mit diesem Foto kann nicht gemessen werden.</value></data>
+  <data name="En_Pm37" xml:space="preserve"><value>Das ist kein Foto der Tonkarte.</value></data>
+  <data name="En_Pm38" xml:space="preserve"><value>Eine Seite des Bildschirms wirkt viel heller als die andere: Halte das Handy vor die Mitte des Bildschirms.</value></data>
+  <data name="En_Pm39" xml:space="preserve"><value>Bei {0} % des Lichts von Weiß ist der Bildschirm heller, als die Grautöne der Karte reichen (sein Gamma liegt dort unter {1}).</value></data>
+  <data name="En_Pm40" xml:space="preserve"><value>Bei {0} % des Lichts von Weiß ist der Bildschirm dunkler, als die Grautöne der Karte reichen (sein Gamma liegt dort über {1}).</value></data>
+  <data name="En_Pm41" xml:space="preserve"><value>Bei {0} % des Lichts von Weiß werden die Grautöne im Foto nicht gleichmäßig heller: Nimm es neu auf.</value></data>
+  <data name="En_Pm42" xml:space="preserve"><value>Die Halblichtstufe ließ sich nicht messen, deshalb gibt es kein Gamma.</value></data>
+  <data name="En_Pm43" xml:space="preserve"><value>Die gemessenen Grautöne werden nicht Stufe für Stufe dunkler: Nimm das Foto neu auf.</value></data>
+  <data name="En_Pm44" xml:space="preserve"><value>Das Handy hat das Foto bearbeitet, deshalb sind diese Werte eine Schätzung.</value></data>
+  <data name="En_Pm45" xml:space="preserve"><value>Die Aufnahmen haben verschiedene Formate: Nimm alle im selben auf.</value></data>
+  <data name="En_Pm46" xml:space="preserve"><value>Die Aufnahmen stammen von verschiedenen Kameras.</value></data>
+  <data name="En_Pm47" xml:space="preserve"><value>Die Aufnahmen wurden mit verschiedenen Objektiven oder Zoomstufen gemacht: Bleib beim selben (1×).</value></data>
+  <data name="En_Pm48" xml:space="preserve"><value>Die Belichtungszeit hat sich zwischen den Aufnahmen geändert ({0}): Sperre die Belichtung (AE/AF-Sperre).</value></data>
+  <data name="En_Pm49" xml:space="preserve"><value>Die ISO hat sich zwischen den Aufnahmen geändert ({0}): Sperre die Belichtung (AE/AF-Sperre).</value></data>
+  <data name="En_Pm50" xml:space="preserve"><value>Die Blende hat sich zwischen den Aufnahmen geändert ({0}).</value></data>
+  <data name="En_Pm51" xml:space="preserve"><value>Der Weißabgleich war automatisch: Die Graubalance zwischen den Aufnahmen ist nur eine Schätzung.</value></data>
+  <data name="Main_LinkTitle" xml:space="preserve"><value>Der einfache Weg: Verbinde dein Handy</value></data>
+  <data name="Main_LinkHint" xml:space="preserve"><value>Scanne den QR-Code mit deinem iPhone: Du öffnest die Karten vom Handy aus, sendest die Fotos aus Safari, und SoftCal misst sie alle. Ohne App, ohne Kabel. Handy und PC müssen am selben Router sein; die Fotos gehen nie ins Internet.</value></data>
+  <data name="Main_LinkButton_Content" xml:space="preserve"><value>Handy verbinden</value></data>
+  <data name="Main_LinkStopButton_Content" xml:space="preserve"><value>Verbindung schließen</value></data>
+  <data name="Main_LinkScan" xml:space="preserve"><value>Öffne die Kamera-App des iPhones, richte sie auf den Code und tippe auf den gelben Link.</value></data>
+  <data name="Main_LinkFirewall" xml:space="preserve"><value>Falls Windows fragt, erlaube den Zugriff. Öffnet sich die Seite am Handy nicht, prüfe, ob sein WLAN vom selben Router kommt, und schalte ein VPN darauf aus.</value></data>
+  <data name="Main_LinkQr_Name" xml:space="preserve"><value>QR-Code zum Scannen mit dem Handy</value></data>
+  <data name="Main_LinkKeep_Content" xml:space="preserve"><value>Fotos in Pictures\SoftCal behalten (etwa 90 MB pro RAW)</value></data>
+  <data name="Pl_NoNetwork" xml:space="preserve"><value>Der PC scheint in keinem lokalen Netzwerk zu sein: Verbinde ihn zuerst mit deinem Router.</value></data>
+  <data name="Pl_CouldNotStart" xml:space="preserve"><value>Die Verbindung konnte nicht geöffnet werden: {0}</value></data>
+  <data name="Pl_Waiting" xml:space="preserve"><value>Warten auf das Handy …</value></data>
+  <data name="Pl_Connected" xml:space="preserve"><value>Handy verbunden</value></data>
+  <data name="Pl_Away" xml:space="preserve"><value>Das Handy meldet sich nicht (Safari läuft vielleicht im Hintergrund). Die Verbindung ist offen.</value></data>
+  <data name="Pl_Stopped" xml:space="preserve"><value>Die Verbindung wurde nach einer halben Stunde ohne Nutzung geschlossen.</value></data>
+  <data name="Pl_PageTitle" xml:space="preserve"><value>SoftCal</value></data>
+  <data name="Pl_Step1" xml:space="preserve"><value>Karten öffnen</value></data>
+  <data name="Pl_Step1Text" xml:space="preserve"><value>Schalte das Raumlicht aus. Die Taste öffnet auf jedem Bildschirm seine eigene Karte.</value></data>
+  <data name="Pl_Show" xml:space="preserve"><value>Karten auf den Bildschirmen zeigen</value></data>
+  <data name="Pl_Hide" xml:space="preserve"><value>Karten schließen</value></data>
+  <data name="Pl_Step2" xml:space="preserve"><value>Mach 3 RAW-Fotos von jedem Bildschirm</value></data>
+  <data name="Pl_Step2Text" xml:space="preserve"><value>Wechsle zur Kamera-App, RAW an, 1×-Objektiv. Halte das Handy vor die Mitte des Bildschirms, mit allen vier Eckmarken im Bild. Tippe auf die Karte und halte, um die Belichtung zu sperren, dann zieh die Sonne etwas nach unten. Beweg das Handy vor jeder Aufnahme leicht.</value></data>
+  <data name="Pl_Step3" xml:space="preserve"><value>Fotos senden</value></data>
+  <data name="Pl_Step3Text" xml:space="preserve"><value>Wähle alle auf einmal, in beliebiger Reihenfolge: Die Karte verrät, welchen Bildschirm jedes zeigt.</value></data>
+  <data name="Pl_Pick" xml:space="preserve"><value>Fotos auswählen</value></data>
+  <data name="Pl_Sending" xml:space="preserve"><value>Wird gesendet</value></data>
+  <data name="Pl_SendFailed" xml:space="preserve"><value>Senden fehlgeschlagen. Wähle es noch einmal.</value></data>
+  <data name="Pl_TooLarge" xml:space="preserve"><value>Die Datei ist zu groß (höchstens 300 MB).</value></data>
+  <data name="Pl_Lost" xml:space="preserve"><value>Der PC ist nicht erreichbar. Prüfe, ob SoftCal geöffnet und die Verbindung an ist; scanne den QR-Code bei Bedarf noch einmal.</value></data>
+  <data name="Pl_Results" xml:space="preserve"><value>Ergebnis</value></data>
+  <data name="Pl_Photos" xml:space="preserve"><value>Empfangene Fotos</value></data>
+  <data name="Pl_Darker" xml:space="preserve"><value>dunkler</value></data>
+  <data name="Pl_Lighter" xml:space="preserve"><value>heller</value></data>
+  <data name="Pl_Queued" xml:space="preserve"><value>In der Warteschlange</value></data>
+  <data name="Pl_Measuring" xml:space="preserve"><value>Wird gemessen …</value></data>
+  <data name="Pl_Measured" xml:space="preserve"><value>{0}: Gamma {1}</value></data>
+  <data name="Pl_Estimated" xml:space="preserve"><value>{0}: Gamma etwa {1} (Schätzung)</value></data>
+  <data name="Pl_Unusable" xml:space="preserve"><value>Nicht verwendbar</value></data>
+  <data name="Pl_NotRaw" xml:space="preserve"><value>Es kam nicht als RAW an, deshalb ist das nur eine Schätzung. So behebst du es: Öffne in Fotos das RAW, Teilen › In Dateien sichern; sende es dann von dort mit „Datei auswählen“ hier.</value></data>
+  <data name="Pl_More" xml:space="preserve"><value>… und {0} weitere Probleme</value></data>
+  <data name="Pl_Failed" xml:space="preserve"><value>Die Datei konnte nicht gelesen werden: {0}</value></data>
+  <data name="Pl_None" xml:space="preserve"><value>Noch kein Ergebnis</value></data>
+  <data name="Pl_CountMeasured" xml:space="preserve"><value>{0} gemessen</value></data>
+  <data name="Pl_CountEstimated" xml:space="preserve"><value>{0} geschätzt</value></data>
+  <data name="Pl_Steady" xml:space="preserve"><value>Die Aufnahmen stimmen überein (Streuung {0}).</value></data>
+  <data name="Pl_Unsteady" xml:space="preserve"><value>Die Aufnahmen weichen voneinander ab (Streuung {0}): Halte das Handy vor die Mitte des Bildschirms und fotografiere noch einmal.</value></data>
+  <data name="Pl_OnTarget" xml:space="preserve"><value>Die Mitteltöne liegen nah am üblichen Ziel 2,2.</value></data>
+  <data name="Pl_TooLight" xml:space="preserve"><value>Die Mitteltöne sind heller als beim üblichen Ziel 2,2.</value></data>
+  <data name="Pl_TooDark" xml:space="preserve"><value>Die Mitteltöne sind dunkler als beim üblichen Ziel 2,2.</value></data>
+  <data name="Pl_Same" xml:space="preserve"><value>Die Mitteltöne beider Bildschirme liegen sehr nah beieinander (Unterschied {0}).</value></data>
+  <data name="Pl_Different" xml:space="preserve"><value>„{0}“ zeigt hellere Mitteltöne als „{1}“ (Unterschied {2}).</value></data>
+  <data name="Pl_OnlyEstimate" xml:space="preserve"><value>Dieser Vergleich enthält eine Schätzung; für Gewissheit braucht es RAW-Fotos.</value></data>
+  <data name="Main_MatchTitle" xml:space="preserve"><value>Bildschirme einander angleichen</value></data>
+  <data name="Main_MatchHint" xml:space="preserve"><value>Berechnet die Korrektur aus den letzten RAW-Fotos, die du vom Handy gesendet hast (mindestens 2 je Bildschirm), und zeigt eine Vorschau. In diesem Schritt ändert sich keine Einstellung deiner Bildschirme.</value></data>
+  <data name="Main_MatchButton_Content" xml:space="preserve"><value>Korrektur berechnen</value></data>
+  <data name="Main_MatchPreviewButton_Content" xml:space="preserve"><value>Vorschau auf den Bildschirmen</value></data>
+  <data name="Main_MatchPreviewHint" xml:space="preserve"><value>Dasselbe Bild öffnet sich auf beiden Bildschirmen. Leertaste oder Klick wechselt zwischen vorher und nachher, Esc schließt es.</value></data>
+  <data name="Main_MatchTargetList_Name" xml:space="preserve"><value>Woran sich die Bildschirme angleichen sollen</value></data>
+  <data name="Mt_Middle" xml:space="preserve"><value>In der Mitte treffen (empfohlen)</value></data>
+  <data name="Mt_FollowScreen" xml:space="preserve"><value>„{0}“ folgen</value></data>
+  <data name="Mt_Follows" xml:space="preserve"><value>Der Bildschirm, dem gefolgt wird: unverändert.</value></data>
+  <data name="Mt_Tone" xml:space="preserve"><value>Mitteltöne: Gamma {0} → 2,20 (berechnet).</value></data>
+  <data name="Mt_ToneKept" xml:space="preserve"><value>Seine Mitteltöne bleiben (Gamma {0}).</value></data>
+  <data name="Mt_White" xml:space="preserve"><value>Von seinem Weiß weggenommenes Licht: Rot {0} %, Grün {1} %, Blau {2} % (Schätzung).</value></data>
+  <data name="Mt_Light" xml:space="preserve"><value>Seine höchste Helligkeit sinkt um etwa {0} % (Schätzung).</value></data>
+  <data name="Mt_NothingInstalled" xml:space="preserve"><value>Die Korrektur ist bereit. Es wurde nichts installiert.</value></data>
+  <data name="Mt_Measuring" xml:space="preserve"><value>Foto {0} von {1} wird gemessen …</value></data>
+  <data name="Mt_OneScreen" xml:space="preserve"><value>Dafür müssen zwei Bildschirme angeschlossen sein.</value></data>
+  <data name="Mt_Before" xml:space="preserve"><value>VORHER  ·  Leertaste: nachher  ·  Esc: schließen</value></data>
+  <data name="Mt_After" xml:space="preserve"><value>NACHHER  ·  Leertaste: vorher  ·  Esc: schließen</value></data>
+  <data name="En_Sm1" xml:space="preserve"><value>Zum Angleichen braucht es Fotos von zwei Bildschirmen.</value></data>
+  <data name="En_Sm2" xml:space="preserve"><value>Zum Angleichen braucht es mindestens zwei gemessene RAW-Fotos von jedem Bildschirm.</value></data>
+  <data name="En_Sm3" xml:space="preserve"><value>Die Fotos eines Bildschirms widersprechen sich beim Weiß: Halte das Handy vor die Mitte des Bildschirms und fotografiere noch einmal.</value></data>
+  <data name="En_Sm4" xml:space="preserve"><value>Die Farbdaten des Handys passen nicht zu denen des Bildschirms: Das Weiß kann nicht angeglichen werden.</value></data>
+  <data name="En_Sm5" xml:space="preserve"><value>Seine Fotos widersprechen sich bei den Mitteltönen, deshalb wird nur sein Weiß korrigiert.</value></data>
+  <data name="Eq_Title" xml:space="preserve"><value>Gleiche Farben auf beiden Bildschirmen</value></data>
+  <data name="Eq_Lead" xml:space="preserve"><value>Halte dein iPhone auf beide Bildschirme, und SoftCal bringt ihre Farben näher zusammen. Keine Monitortasten nötig, und du kannst es jederzeit rückgängig machen.</value></data>
+  <data name="Eq_Start" xml:space="preserve"><value>Farben angleichen</value></data>
+  <data name="Eq_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Eq_Undo" xml:space="preserve"><value>Korrektur rückgängig</value></data>
+  <data name="Eq_Scan" xml:space="preserve"><value>Scanne den Code mit dem iPhone</value></data>
+  <data name="Eq_ScanText" xml:space="preserve"><value>Öffne auf dem iPhone die Kamera, richte sie auf den Code und tippe auf den Link. Wenn die Seite nicht öffnet, prüfe, ob beide Geräte im selben WLAN sind. Wenn Windows fragt, erlaube den Zugriff.</value></data>
+  <data name="Eq_Ready" xml:space="preserve"><value>Zeige beide Bildschirme zusammen</value></data>
+  <data name="Eq_HowTo" xml:space="preserve"><value>Licht aus. Setz dich dorthin, wo du immer sitzt, halte das Handy quer auf Augenhöhe und nimm beide Bildschirme in ein Foto.</value></data>
+  <data name="Eq_Shoot" xml:space="preserve"><value>Foto aufnehmen</value></data>
+  <data name="Eq_ShowCards" xml:space="preserve"><value>Karten auf den Bildschirmen zeigen</value></data>
+  <data name="Eq_Measuring" xml:space="preserve"><value>Wird gemessen …</value></data>
+  <data name="Eq_Applying" xml:space="preserve"><value>Korrektur wird angewendet …</value></data>
+  <data name="Eq_Again" xml:space="preserve"><value>Farbunterschied {0} %: korrigiert, noch ein Foto</value></data>
+  <data name="Eq_AgainText" xml:space="preserve"><value>Vom selben Platz aus, beide Bildschirme in einem Foto.</value></data>
+  <data name="Eq_Unusable" xml:space="preserve"><value>Dieses Foto war nicht lesbar, bitte noch einmal</value></data>
+  <data name="Eq_PhotoLine" xml:space="preserve"><value>Messung {0}: Die Kamera sieht {1} % Unterschied</value></data>
+  <data name="Eq_Done" xml:space="preserve"><value>Fertig: Die Farben sind jetzt sehr ähnlich</value></data>
+  <data name="Eq_DonePartly" xml:space="preserve"><value>Fertig: Die Farben sind näher</value></data>
+  <data name="Eq_DoneText" xml:space="preserve"><value>Die Korrektur ist aktiv und bleibt auch nach einem Neustart. Deine Augen brauchen vielleicht ein, zwei Minuten, um sich daran zu gewöhnen. Der von der Kamera gesehene Unterschied sank von {0} % auf {1} %.</value></data>
+  <data name="Eq_AlreadySame" xml:space="preserve"><value>Die Farben sind schon sehr ähnlich</value></data>
+  <data name="Eq_AlreadySameText" xml:space="preserve"><value>Die Kamera sieht nur {0} % Unterschied. Es wurde nichts geändert.</value></data>
+  <data name="Eq_NoBetter" xml:space="preserve"><value>Diesmal kein besseres Ergebnis</value></data>
+  <data name="Eq_NoBetterText" xml:space="preserve"><value>Deine Bildschirme sind wie vorher. Schalte das Licht aus, halte das iPhone an derselben Stelle und starte neu.</value></data>
+  <data name="Eq_NotInstalled" xml:space="preserve"><value>Die Korrektur konnte nicht angewendet werden</value></data>
+  <data name="Eq_NotLoaded" xml:space="preserve"><value>Die Grafikkarte hat die Korrektur nicht angenommen, deshalb wurde sie zurückgenommen. Versuche es noch einmal von vorn.</value></data>
+  <data name="Eq_Undone" xml:space="preserve"><value>Rückgängig: Die Farben sind wie vorher</value></data>
+  <data name="Eq_CouldNotStart" xml:space="preserve"><value>Start nicht möglich: {0}</value></data>
+  <data name="Eq_TwoScreens" xml:space="preserve"><value>Dafür müssen zwei Bildschirme angeschlossen sein, beide im Querformat.</value></data>
+  <data name="Eq_NightLight" xml:space="preserve"><value>Der Nachtmodus ist an und färbt die Bildschirme. Schalte ihn in Windows aus und klick noch einmal auf die Schaltfläche.</value></data>
+  <data name="Eq_Hdr" xml:space="preserve"><value>HDR oder die automatische Farbverwaltung ist an. Schalte es in den Anzeigeeinstellungen von Windows aus und klick noch einmal auf die Schaltfläche.</value></data>
+  <data name="En_Pm1" xml:space="preserve"><value>Auf dem Foto wurde kein Bildschirm gefunden: Beide müssen ganz darauf sein, mit allen vier Eckmarken.</value></data>
+  <data name="En_Pm2" xml:space="preserve"><value>Auf dem Foto wurde nur ein Bildschirm gefunden: Beide müssen ganz darauf sein, mit allen vier Eckmarken.</value></data>
+  <data name="En_Pm3" xml:space="preserve"><value>Das Foto ist zu hell: Tippe in der Kamera auf einen Bildschirm, zieh die Sonne etwas nach unten und fotografiere noch einmal.</value></data>
+  <data name="En_Pm4" xml:space="preserve"><value>Eine Spiegelung oder ein Licht fällt auf einen der Bildschirme: Licht aus und noch ein Foto.</value></data>
+  <data name="En_Pm5" xml:space="preserve"><value>Das Foto ist zu dunkel oder zu ungleichmäßig, um die Bildschirme zu vergleichen: Halte das Handy gerade davor und fotografiere noch einmal.</value></data>
+  <data name="Eq_Live" xml:space="preserve"><value>Live scannen</value></data>
+  <data name="Eq_LiveWarning" xml:space="preserve"><value>Dein iPhone meldet jetzt, dass die Verbindung nicht privat ist. Das ist normal: Die Seite kommt von deinem eigenen PC, nicht aus dem Internet. Wenn du den Code vom Bildschirm deines eigenen PCs gescannt hast, tippe auf „Details einblenden“ und dann auf „diese Website besuchen“. Die Bilder bleiben auf deinem PC.</value></data>
+  <data name="Eq_LiveStart" xml:space="preserve"><value>Kamera öffnen</value></data>
+  <data name="Eq_LiveNoCamera" xml:space="preserve"><value>Die Kamera ließ sich nicht öffnen. Erlaube sie, wenn das iPhone fragt, oder nimm Fotos.</value></data>
+  <data name="Eq_OrPhoto" xml:space="preserve"><value>Lieber Fotos verwenden</value></data>
+  <data name="Eq_LivePoint" xml:space="preserve"><value>Richte die Kamera auf die Bildschirme</value></data>
+  <data name="Eq_LivePointText" xml:space="preserve"><value>Halte das Handy quer. Beide Bildschirme auf einmal geht am schnellsten.</value></data>
+  <data name="Eq_LiveBoth" xml:space="preserve"><value>Beide Bildschirme ins Bild</value></data>
+  <data name="Eq_LiveBothText" xml:space="preserve"><value>Geh ein Stück zurück, sodass alle Eckquadrate zu sehen sind. Dieses Handy ändert die Farben von selbst zwischen Bildschirmen, deshalb geht es nicht nacheinander.</value></data>
+  <data name="Eq_LiveOther" xml:space="preserve"><value>{0} ist gelesen</value></data>
+  <data name="Eq_LiveOtherText" xml:space="preserve"><value>Geh jetzt zum anderen Bildschirm.</value></data>
+  <data name="Eq_LiveStay" xml:space="preserve"><value>Bleib auf diesem Bildschirm</value></data>
+  <data name="Eq_LiveStayText" xml:space="preserve"><value>Die Bildschirme werden ein paar Sekunden gelblich. Das ist ein Test: Bewege das iPhone nicht.</value></data>
+  <data name="Eq_LiveLight" xml:space="preserve"><value>Die Grautöne sind nicht lesbar</value></data>
+  <data name="Eq_LiveLightText" xml:space="preserve"><value>Komm näher oder geh etwas zurück und halte Lampen und Fenster von den Bildschirmen fern.</value></data>
+  <data name="Eq_LiveHold" xml:space="preserve"><value>Halte still. Die Bildschirme können mehrmals die Farbe ändern, das ist normal.</value></data>
+  <data name="Eq_LiveFixing" xml:space="preserve"><value>Die Farben werden angenähert (gemessener Unterschied: {0} %)</value></data>
+  <data name="Main_About" xml:space="preserve"><value>Basiert auf Soft Color Calibrator von Alexandre Willame. Freie Software, GPL-3.0; ohne Gewährleistung.</value></data>
+  <data name="Home_Advanced" xml:space="preserve"><value>Erweiterte Werkzeuge</value></data>
+  <data name="Home_Back" xml:space="preserve"><value>Zur Startseite</value></data>
+  <data name="Home_Language" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Home_StepPrepare" xml:space="preserve"><value>Vorbereiten</value></data>
+  <data name="Home_StepScan" xml:space="preserve"><value>Mit iPhone scannen</value></data>
+  <data name="Home_StepDone" xml:space="preserve"><value>Fertig</value></data>
+  <data name="Home_Again" xml:space="preserve"><value>Neu angleichen</value></data>
+  <data name="Home_ReadyLight" xml:space="preserve"><value>Schalte das Raumlicht aus</value></data>
+  <data name="Home_ReadyWifi" xml:space="preserve"><value>Dein iPhone ist im selben WLAN wie dieser PC</value></data>
+  <data name="Home_ReadySeat" xml:space="preserve"><value>Setz dich dorthin, wo du immer sitzt</value></data>
+  <data name="Eq_Paused" xml:space="preserve"><value>Die frühere Korrektur ruht während der Messung, darum haben sich die Farben geändert. Wenn du abbrichst, kommt sie zurück.</value></data>
+  <data name="Eq_Cancelled" xml:space="preserve"><value>Abgebrochen. Die Bildschirme sind wie vor dem Start.</value></data>
+  <data name="Eq_DonePartlyText" xml:space="preserve"><value>Der von der Kamera gesehene Unterschied sank von {0} % auf {1} %, und die Korrektur ist aktiv. So kannst du sie verwenden. Für einen neuen Versuch schalte das Licht aus und zeige beide Bildschirme zusammen.</value></data>
+</root>

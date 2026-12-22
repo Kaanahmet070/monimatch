@@ -8,10 +8,12 @@ using Xunit;
 
 namespace SoftCal.App.Tests;
 
-/// <summary>The on-screen text: every key in both languages, the same placeholders, and no key used that is missing.</summary>
+/// <summary>The on-screen text: every key in every language, the same placeholders, and no key used that is missing.</summary>
 public sealed partial class LocalizationTests
 {
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr");
+
+    public static TheoryData<string> Translations => [.. Loc.SupportedLanguages.Where(l => l != "en")];
 
     private static Dictionary<string, string> Entries(CultureInfo culture)
     {
@@ -25,24 +27,26 @@ public sealed partial class LocalizationTests
         return entries;
     }
 
-    [Fact]
-    public void Every_english_text_has_a_turkish_one_and_back()
+    [Theory]
+    [MemberData(nameof(Translations))]
+    public void Every_english_text_has_a_translation_and_back(string language)
     {
         var english = Entries(CultureInfo.InvariantCulture);
-        var turkish = Entries(Turkish);
+        var translated = Entries(CultureInfo.GetCultureInfo(language));
 
         english.Should().NotBeEmpty();
-        turkish.Keys.Should().BeEquivalentTo(english.Keys);
-        turkish.Where(e => string.IsNullOrWhiteSpace(e.Value)).Select(e => e.Key).Should().BeEmpty();
+        translated.Keys.Should().BeEquivalentTo(english.Keys);
+        translated.Where(e => string.IsNullOrWhiteSpace(e.Value)).Select(e => e.Key).Should().BeEmpty();
     }
 
-    [Fact]
-    public void Translations_keep_the_placeholders()
+    [Theory]
+    [MemberData(nameof(Translations))]
+    public void Translations_keep_the_placeholders(string language)
     {
         var english = Entries(CultureInfo.InvariantCulture);
-        var turkish = Entries(Turkish);
+        var translated = Entries(CultureInfo.GetCultureInfo(language));
         var mismatched = english
-            .Where(e => !Placeholders(e.Value).SetEquals(Placeholders(turkish[e.Key])))
+            .Where(e => !Placeholders(e.Value).SetEquals(Placeholders(translated[e.Key])))
             .Select(e => e.Key)
             .ToList();
 
@@ -76,7 +80,8 @@ public sealed partial class LocalizationTests
     [InlineData("en", null, "en")]
     [InlineData("EN-us", null, "en")]
     [InlineData(null, "en", "en")]
-    [InlineData("de", "en", "en")]
+    [InlineData("fr", "en", "en")]
+    [InlineData("de-AT", "en", "de")]
     [InlineData("tr", "en", "tr")]
     [InlineData("  ", "xx", "tr")]
     public void The_language_comes_from_the_environment_then_the_file(string? environment, string? file, string expected) =>
